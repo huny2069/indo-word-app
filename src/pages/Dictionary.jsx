@@ -34,6 +34,7 @@ import {
   getCategoryDisplayName,
   getSubcategoryDisplayName
 } from '../data/categories';
+import { classifyWordToTheme } from '../data/themeClassifier';
 import { useAuth } from '../contexts/AuthContext';
 import { isAdminUser } from '../config/logConfig';
 
@@ -59,7 +60,7 @@ const Dictionary = () => {
 
   // 오프라인 사전 카테고리 데이터
   const categories = useMemo(() => getOfflineCategories(), []);
-  const [selectedCatId, setSelectedCatId] = useState(categories[0]?.id || 'discourse');
+  const [selectedCatId, setSelectedCatId] = useState(categories[0]?.id || 'human');
   const selectedCategory = useMemo(() => categories.find(c => c.id === selectedCatId) || categories[0], [categories, selectedCatId]);
   const [selectedSubCatId, setSelectedSubCatId] = useState('');
   const [offlineCount, setOfflineCount] = useState(10);
@@ -234,7 +235,7 @@ const Dictionary = () => {
 
   // AI 재생성 오버라이드 및 CSV 신규 단어가 실시간으로 반영된 통합 단어 풀
   const effectiveWords = useMemo(() => {
-    // 1. 기존 ALL_OFFLINE_WORDS에 오버라이드 매핑
+    // 1. 기존 ALL_OFFLINE_WORDS에 오버라이드 매핑 (새 12대 테마 분류 유지)
     const mapped = ALL_OFFLINE_WORDS.map(item => {
       const key = normalizeWord(item.word);
       const override = dictOverrides[key];
@@ -242,6 +243,8 @@ const Dictionary = () => {
         return {
           ...item,
           ...override,
+          category_id: item.category_id,
+          subcategory_id: item.subcategory_id,
           isAiRegenerated: override.isAiRegenerated !== false,
           regeneratedAt: override.regeneratedAt
         };
@@ -249,20 +252,38 @@ const Dictionary = () => {
       return item;
     });
 
-    // 2. ALL_OFFLINE_WORDS에 없는 순수 신규 추가 단어들(CSV 가져오기 단어 등)도 포함!
+    // 2. ALL_OFFLINE_WORDS에 없는 순수 신규 추가 단어들(CSV 가져오기 단어 등)도 12대 테마로 자동 분류
     const existingKeys = new Set(ALL_OFFLINE_WORDS.map(item => normalizeWord(item.word)));
     const extraWords = Object.values(dictOverrides).filter(w => {
       if (!w || !w.word) return false;
       return !existingKeys.has(normalizeWord(w.word));
-    }).map((w, idx) => ({
-      ...w,
-      id: w.id || `custom_dict_${idx}_${normalizeWord(w.word)}`,
-      category_id: w.category_id || selectedCatId || 'discourse',
-      isCustomAdded: true
-    }));
+    }).map((w, idx) => {
+      const classified = classifyWordToTheme(w);
+      return {
+        ...w,
+        id: w.id || `custom_dict_${idx}_${normalizeWord(w.word)}`,
+        category_id: classified.category_id,
+        subcategory_id: classified.subcategory_id,
+        isCustomAdded: true
+      };
+    });
 
     return [...mapped, ...extraWords];
-  }, [dictOverrides, selectedCatId]);
+  }, [dictOverrides]);
+
+  // 테마별 / 세부 유닛별 실시간 단어 수 집계
+  const { themeCounts, subCounts } = useMemo(() => {
+    const tMap = {};
+    const sMap = {};
+    effectiveWords.forEach((w) => {
+      if (w.category_id) tMap[w.category_id] = (tMap[w.category_id] || 0) + 1;
+      if (w.category_id && w.subcategory_id) {
+        const sk = `${w.category_id}:${w.subcategory_id}`;
+        sMap[sk] = (sMap[sk] || 0) + 1;
+      }
+    });
+    return { themeCounts: tMap, subCounts: sMap };
+  }, [effectiveWords]);
 
   // 선택된 카테고리/소분류에 해당하는 전체 오프라인 단어 목록 (오버라이드 적용)
   const currentCategoryWords = useMemo(() => {
@@ -964,73 +985,116 @@ const Dictionary = () => {
           )}
         </div>
 
-        {/* 대분류 카테고리 탭 셀렉터 */}
-        <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '30px', boxShadow: '0 8px 20px rgba(0,0,0,0.03)', border: '2px solid #feca57' }}>
-          <h3 style={{ margin: '0 0 1rem', fontSize: '1.1rem', fontWeight: '900', color: 'var(--nana-dark)' }}>
-            {t('dict_cat_select_title')}
-          </h3>
-          
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.8rem', marginBottom: '1.5rem' }}>
+        {/* 심플한 12대 테마 & 세부 유닛 셀렉터 */}
+        <div style={{ background: '#fff', padding: '1.1rem 1.25rem', borderRadius: '20px', boxShadow: '0 4px 16px rgba(0,0,0,0.03)', border: '1.5px solid #e2e8f0' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <span style={{ fontSize: '0.9rem', fontWeight: '900', color: '#1e293b' }}>
+              📚 테마별 단어 분류 <span style={{ fontSize: '0.78rem', fontWeight: '700', color: '#94a3b8' }}>({categories.length}개 테마 · 총 {effectiveWords.length.toLocaleString()}단어)</span>
+            </span>
+          </div>
+
+          {/* 1단계: 12대 테마 컴팩트 그리드 */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(175px, 1fr))', gap: '0.45rem', marginBottom: '0.9rem' }}>
             {categories.map(cat => {
               const isSelected = selectedCatId === cat.id;
+              const count = themeCounts[cat.id] || 0;
               return (
                 <button
                   key={cat.id}
                   onClick={() => { setSelectedCatId(cat.id); setSelectedSubCatId(''); }}
                   style={{
-                    display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '1rem', borderRadius: '20px', cursor: 'pointer',
-                    border: isSelected ? '3px solid #f6b93b' : '2px solid #f1f3f5',
-                    background: isSelected ? '#fffdf5' : '#fff',
-                    textAlign: 'left', transition: 'all 0.2s ease',
-                    boxShadow: isSelected ? '0 6px 15px rgba(246, 185, 59, 0.2)' : 'none'
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '6px',
+                    padding: '0.55rem 0.75rem',
+                    borderRadius: '11px',
+                    cursor: 'pointer',
+                    border: isSelected ? '1.5px solid #f59e0b' : '1px solid #e2e8f0',
+                    background: isSelected ? '#fffbeb' : '#f8fafc',
+                    textAlign: 'left',
+                    transition: 'all 0.15s ease'
                   }}
                 >
-                  <span style={{ fontSize: '2rem' }}>{cat.icon}</span>
-                  <div>
-                    <div style={{ fontWeight: '900', color: isSelected ? 'var(--nana-dark)' : '#555', fontSize: '0.95rem' }}>{getCategoryDisplayName(cat, userLang)}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#999', marginTop: '2px' }}>{t('dict_subcat_count', { count: cat.subcategories.length })}</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
+                    <span style={{ fontSize: '1rem', flexShrink: 0 }}>{cat.icon}</span>
+                    <span style={{
+                      fontWeight: isSelected ? '900' : '700',
+                      color: isSelected ? '#92400e' : '#334155',
+                      fontSize: '0.82rem',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis'
+                    }}>
+                      {getCategoryDisplayName(cat, userLang)}
+                    </span>
                   </div>
+                  <span style={{
+                    fontSize: '0.72rem',
+                    fontWeight: '800',
+                    color: isSelected ? '#b45309' : '#94a3b8',
+                    background: isSelected ? '#fef3c7' : '#fff',
+                    padding: '1px 6px',
+                    borderRadius: '8px',
+                    flexShrink: 0
+                  }}>
+                    {count.toLocaleString()}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          {/* 소분류 선택 */}
+          {/* 2단계: 선택된 테마의 세부 유닛 심플 필터 바 */}
           {selectedCategory && (
-            <div style={{ background: '#fdfbf7', padding: '1.2rem', borderRadius: '20px', border: '1px dashed #feca57', marginBottom: '1.5rem' }}>
-              <div style={{ fontSize: '0.85rem', fontWeight: '800', color: '#856404', marginBottom: '0.8rem' }}>
-                {t('dict_subcat_label', { name: getCategoryDisplayName(selectedCategory, userLang) })}
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <button
-                  onClick={() => setSelectedSubCatId('')}
-                  style={{
-                    padding: '0.5rem 1rem', borderRadius: '15px', fontSize: '0.85rem', fontWeight: '800', cursor: 'pointer',
-                    background: selectedSubCatId === '' ? '#f6b93b' : '#fff',
-                    color: selectedSubCatId === '' ? '#fff' : '#666',
-                    border: selectedSubCatId === '' ? 'none' : '1px solid #ddd'
-                  }}
-                >
-                  {t('dict_subcat_all')}
-                </button>
-                {selectedCategory.subcategories.map(sub => {
-                  const isSubSelected = selectedSubCatId === sub.id;
-                  return (
-                    <button
-                      key={sub.id}
-                      onClick={() => setSelectedSubCatId(sub.id)}
-                      style={{
-                        padding: '0.5rem 1rem', borderRadius: '15px', fontSize: '0.85rem', fontWeight: '800', cursor: 'pointer',
-                        background: isSubSelected ? '#f6b93b' : '#fff',
-                        color: isSubSelected ? '#fff' : '#666',
-                        border: isSubSelected ? 'none' : '1px solid #ddd'
-                      }}
-                    >
-                      {getSubcategoryDisplayName(sub, userLang)}
-                    </button>
-                  );
-                })}
-              </div>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.4rem',
+              padding: '0.7rem 0.85rem',
+              borderRadius: '12px',
+              background: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              marginBottom: '0.9rem'
+            }}>
+              <button
+                onClick={() => setSelectedSubCatId('')}
+                style={{
+                  padding: '0.35rem 0.75rem',
+                  borderRadius: '999px',
+                  fontSize: '0.78rem',
+                  fontWeight: '800',
+                  cursor: 'pointer',
+                  background: selectedSubCatId === '' ? '#1e293b' : '#fff',
+                  color: selectedSubCatId === '' ? '#fff' : '#475569',
+                  border: selectedSubCatId === '' ? '1px solid #1e293b' : '1px solid #cbd5e1'
+                }}
+              >
+                전체 ({(themeCounts[selectedCategory.id] || 0).toLocaleString()})
+              </button>
+              {selectedCategory.subcategories.map(sub => {
+                const isSubSelected = selectedSubCatId === sub.id;
+                const sCount = subCounts[`${selectedCategory.id}:${sub.id}`] || 0;
+                return (
+                  <button
+                    key={sub.id}
+                    onClick={() => setSelectedSubCatId(sub.id)}
+                    style={{
+                      padding: '0.35rem 0.75rem',
+                      borderRadius: '999px',
+                      fontSize: '0.78rem',
+                      fontWeight: '800',
+                      cursor: 'pointer',
+                      background: isSubSelected ? '#f59e0b' : '#fff',
+                      color: isSubSelected ? '#fff' : '#475569',
+                      border: isSubSelected ? '1px solid #f59e0b' : '1px solid #cbd5e1'
+                    }}
+                  >
+                    {getSubcategoryDisplayName(sub, userLang)} <span style={{ opacity: 0.75, fontSize: '0.72rem' }}>({sCount})</span>
+                  </button>
+                );
+              })}
             </div>
           )}
 

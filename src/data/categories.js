@@ -1,203 +1,210 @@
 /**
- * 인코(Inko) 인도네시아어 오프라인 사전 카테고리 체계
- * 한국어(ko), 인도네시아어(id), 영어(en) 3개 국어 완벽 지원
+ * 인코(Inko) 인도네시아어 1만 단어장 12대 테마 & 42개 세부 유닛 체계
+ * 한국어(ko), 인도네시아어(id), 영어(en) 3개 국어 지원
  */
 
 export const OFFLINE_CATEGORIES = [
   {
-    id: 'discourse',
-    name: '문장 연결 & 담화 표지',
-    name_id: 'Kata Penghubung & Penanda Wacana',
-    name_en: 'Sentence Connectors & Discourse Markers',
+    id: 'human',
+    num: '01',
+    name: '인간 · 신체 · 감정',
+    name_id: 'Manusia & Perasaan',
+    name_en: 'Human, Body & Emotions',
+    icon: '🧑',
+    description: '신체, 가족, 인생, 성격, 외모, 감정 및 일상 생활 어휘',
+    description_id: 'Tubuh manusia, keluarga, kehidupan, sifat, penampilan, dan perasaan',
+    description_en: 'Body, family, life stages, personality, appearance, and emotions',
+    subcategories: [
+      { id: 'body', name: '신체 · 생리', name_id: 'Tubuh & Gejala Tubuh', name_en: 'Body & Physiology' },
+      { id: 'family_life', name: '가족 · 인생 · 결혼', name_id: 'Keluarga, Cinta & Kehidupan', name_en: 'Family, Love & Life' },
+      { id: 'personality', name: '성격 · 태도 · 외모', name_id: 'Sifat, Sikap & Penampilan', name_en: 'Personality & Appearance' },
+      { id: 'emotion', name: '감정 · 심리', name_id: 'Perasaan & Psikologi', name_en: 'Emotions & Psychology' },
+      { id: 'daily_routine', name: '일상 생활', name_id: 'Kehidupan Sehari-hari', name_en: 'Daily Routine' }
+    ]
+  },
+  {
+    id: 'home',
+    num: '02',
+    name: '가정 · 주거 · 생활',
+    name_id: 'Rumah & Kehidupan',
+    name_en: 'Home & Living',
+    icon: '🏠',
+    description: '집, 방, 주방, 욕실, 가구, 가전제품, 공구 및 집안일 어휘',
+    description_id: 'Rumah, ruangan, dapur, kamar mandi, perabot, dan alat-alat',
+    description_en: 'House, rooms, kitchen, furniture, appliances, tools, and chores',
+    subcategories: [
+      { id: 'house_rooms', name: '집 · 방 · 공간', name_id: 'Rumah & Ruangan', name_en: 'House & Rooms' },
+      { id: 'kitchen_tools', name: '주방 · 가전 · 공구', name_id: 'Dapur, Elektronik & Alat', name_en: 'Kitchen, Appliances & Tools' },
+      { id: 'housework', name: '집안일 · 생활용품', name_id: 'Pekerjaan Rumah & Kebutuhan', name_en: 'Housework & Essentials' }
+    ]
+  },
+  {
+    id: 'number_time',
+    num: '03',
+    name: '수 · 시간 · 위치 · 색',
+    name_id: 'Angka, Waktu & Arah',
+    name_en: 'Numbers, Time & Position',
+    icon: '⏰',
+    description: '숫자, 계산, 도형, 달력, 시간, 위치, 방향 및 색깔 어휘',
+    description_id: 'Angka, perhitungan, bentuk, kalender, jam, posisi, dan warna',
+    description_en: 'Numbers, math, shapes, calendar, time, directions, and colors',
+    subcategories: [
+      { id: 'numbers_math', name: '숫자 · 계산 · 도형', name_id: 'Angka, Hitungan & Bentuk', name_en: 'Numbers, Math & Shapes' },
+      { id: 'calendar_time', name: '달력 · 날짜 · 시간', name_id: 'Kalender, Tanggal & Jam', name_en: 'Calendar & Time' },
+      { id: 'position_color', name: '위치 · 방향 · 색 · 크기', name_id: 'Posisi, Arah, Warna & Ukuran', name_en: 'Position, Color & Size' }
+    ]
+  },
+  {
+    id: 'city_medical',
+    num: '04',
+    name: '도시 · 의료 · 교육 · 법',
+    name_id: 'Kota, Medis & Pendidikan',
+    name_en: 'City, Medical & Education',
+    icon: '🏙️',
+    description: '시내 시설, 병원, 약국, 질병, 학교, 경찰, 법률 및 종교 어휘',
+    description_id: 'Fasilitas kota, rumah sakit, penyakit, sekolah, polisi, dan agama',
+    description_en: 'City facilities, hospitals, health, schools, law, and religion',
+    subcategories: [
+      { id: 'city_places', name: '시내 · 은행 · 우체국', name_id: 'Dalam Kota, Bank & Pos', name_en: 'City, Bank & Post' },
+      { id: 'hospital_health', name: '병원 · 약국 · 질병', name_id: 'Rumah Sakit, Apotek & Penyakit', name_en: 'Hospital, Pharmacy & Health' },
+      { id: 'school_study', name: '학교 · 과목 · 교육', name_id: 'Sekolah, Kuliah & Pendidikan', name_en: 'School & Education' },
+      { id: 'law_religion', name: '경찰 · 법률 · 종교', name_id: 'Polisi, Hukum & Agama', name_en: 'Police, Law & Religion' }
+    ]
+  },
+  {
+    id: 'transport',
+    num: '05',
+    name: '교통 · 차량 · 이동',
+    name_id: 'Transportasi',
+    name_en: 'Transportation',
+    icon: '🚗',
+    description: '자동차, 오토바이, 자전거, 도로, 기차, 항구 및 비행기 어휘',
+    description_id: 'Kendaraan, mobil, motor, jalan, kereta api, pelabuhan, dan pesawat',
+    description_en: 'Vehicles, driving, roads, trains, ports, and aviation',
+    subcategories: [
+      { id: 'vehicles', name: '자동차 · 오토바이 · 자전거', name_id: 'Mobil, Motor & Sepeda', name_en: 'Cars, Bikes & Vehicles' },
+      { id: 'road_driving', name: '도로 · 운전 · 교통', name_id: 'Jalan & Lalu Lintas', name_en: 'Roads & Driving' },
+      { id: 'train_ship_air', name: '기차 · 항구 · 비행기', name_id: 'Kereta, Pelabuhan & Pesawat', name_en: 'Train, Ship & Air' }
+    ]
+  },
+  {
+    id: 'work_it',
+    num: '06',
+    name: '업무 · 직업 · IT · 소통',
+    name_id: 'Pekerjaan & IT',
+    name_en: 'Work, Business & IT',
+    icon: '💼',
+    description: '직업, 직위, 사무실, 비즈니스, 컴퓨터, 인터넷 및 의사소통 어휘',
+    description_id: 'Pekerjaan, jabatan, kantor, komputer, internet, dan komunikasi',
+    description_en: 'Jobs, office, economy, computers, internet, and communication',
+    subcategories: [
+      { id: 'jobs_rank', name: '직업 · 직위 · 근로', name_id: 'Pekerjaan, Jabatan & Kerja', name_en: 'Jobs & Positions' },
+      { id: 'office_biz', name: '사무실 · 경영 · 경제', name_id: 'Kantor, Bisnis & Ekonomi', name_en: 'Office, Business & Economy' },
+      { id: 'tech_internet', name: '컴퓨터 · 인터넷 · 기술', name_id: 'Komputer, Internet & Teknologi', name_en: 'Computers, Internet & Tech' },
+      { id: 'communication', name: '의사소통 · 보고 · 문서', name_id: 'Komunikasi & Dokumen', name_en: 'Communication & Documents' }
+    ]
+  },
+  {
+    id: 'shopping_food',
+    num: '07',
+    name: '쇼핑 · 음식 · 패션',
+    name_id: 'Belanja & Kuliner',
+    name_en: 'Shopping, Food & Fashion',
+    icon: '🛍️',
+    description: '백화점, 시장, 음식, 인도네시아 요리, 식당, 의류 및 화장품 어휘',
+    description_id: 'Mal, makanan, restoran, masakan Indonesia, pakaian, dan kosmetik',
+    description_en: 'Shopping, food, Indonesian cuisine, clothing, and cosmetics',
+    subcategories: [
+      { id: 'shopping_mall', name: '백화점 · 시장 · 결제', name_id: 'Mal, Pasar & Pembayaran', name_en: 'Mall, Market & Payment' },
+      { id: 'food_dining', name: '음식 · 식당 · 인니 요리', name_id: 'Makanan, Restoran & Masakan', name_en: 'Food, Dining & Cuisine' },
+      { id: 'fashion_beauty', name: '의류 · 신발 · 화장품', name_id: 'Pakaian, Sepatu & Kosmetik', name_en: 'Fashion & Beauty' }
+    ]
+  },
+  {
+    id: 'hobby_travel',
+    num: '08',
+    name: '스포츠 · 취미 · 여행',
+    name_id: 'Olahraga, Hobi & Wisata',
+    name_en: 'Sports, Hobbies & Travel',
+    icon: '✈️',
+    description: '스포츠, 운동, 취미, 영화, 음악, 공연, 여행 및 호텔 어휘',
+    description_id: 'Olahraga, hobi, film, musik, wisata, hotel, dan hiburan',
+    description_en: 'Sports, fitness, hobbies, arts, entertainment, and travel',
+    subcategories: [
+      { id: 'sports_fitness', name: '스포츠 · 운동 · 헬스', name_id: 'Olahraga & Kebugaran', name_en: 'Sports & Fitness' },
+      { id: 'hobby_arts', name: '취미 · 영화 · 음악 · 게임', name_id: 'Hobi, Film, Musik & Permainan', name_en: 'Hobbies, Film & Music' },
+      { id: 'travel_hotel', name: '여행 · 호텔 · 관광', name_id: 'Wisata, Hotel & Liburan', name_en: 'Travel & Hotel' }
+    ]
+  },
+  {
+    id: 'nature_world',
+    num: '09',
+    name: '자연 · 동식물 · 세계',
+    name_id: 'Alam & Dunia',
+    name_en: 'Nature, Animals & World',
+    icon: '🌿',
+    description: '동물, 과일, 채소, 식물, 날씨, 지구, 우주 및 나라·사회 어휘',
+    description_id: 'Binatang, buah, sayur, tumbuhan, cuaca, bumi, dan negara',
+    description_en: 'Animals, fruits, plants, weather, earth, space, and society',
+    subcategories: [
+      { id: 'animals', name: '동물 · 조류 · 곤충 · 어류', name_id: 'Binatang, Unggas & Ikan', name_en: 'Animals & Wildlife' },
+      { id: 'plants_produce', name: '과일 · 채소 · 식물 · 꽃', name_id: 'Buah, Sayur, Tumbuhan & Bunga', name_en: 'Fruits, Veggies & Plants' },
+      { id: 'weather_earth', name: '날씨 · 풍경 · 지구 · 우주', name_id: 'Cuaca, Pemandangan & Bumi', name_en: 'Weather, Landscape & Earth' },
+      { id: 'world_society', name: '나라 · 사회 · 정치 · 문화', name_id: 'Negara, Sosial & Budaya', name_en: 'World, Society & Culture' }
+    ]
+  },
+  {
+    id: 'core_verbs',
+    num: '10',
+    name: '핵심 동작 · 상태 동사',
+    name_id: 'Kata Kerja Inti',
+    name_en: 'Core Action & State Verbs',
+    icon: '⚡',
+    description: '인도네시아어 필수 동작, 사고, 변화, 관계 및 접사 파생 동사',
+    description_id: 'Kata kerja tindakan, pemikiran, perubahan, dan interaksi sosial',
+    description_en: 'Essential action, cognitive, transformation, and interaction verbs',
+    subcategories: [
+      { id: 'basic_actions', name: '기초 동작 · 이동 · 행위', name_id: 'Tindakan & Gerakan Dasar', name_en: 'Basic Actions & Movement' },
+      { id: 'mental_verbal', name: '생각 · 판단 · 말하기', name_id: 'Berpikir, Menilai & Berbicara', name_en: 'Thinking & Speaking' },
+      { id: 'change_process', name: '변화 · 생성 · 완료 · 해결', name_id: 'Perubahan, Proses & Penyelesaian', name_en: 'Change & Process' },
+      { id: 'social_interaction', name: '관계 · 협력 · 요청 · 전달', name_id: 'Interaksi, Kerja Sama & Permintaan', name_en: 'Social Interaction' }
+    ]
+  },
+  {
+    id: 'connectors_grammar',
+    num: '11',
+    name: '문장 연결 · 부사 · 전치사',
+    name_id: 'Penghubung & Tata Bahasa',
+    name_en: 'Connectors, Adverbs & Prepositions',
     icon: '🔗',
-    description: '말문이 트이고 문장을 자연스럽게 이어주는 접속사, 부사, 전치사, 추임새',
-    description_id: 'Konjungsi, adverbia, preposisi, dan partikel untuk menghubungkan kalimat secara alami',
-    description_en: 'Conjunctions, adverbs, prepositions, and discourse particles for natural conversation',
+    description: '접속사, 시간·빈도·정도 부사, 전치사, 대명사 및 반대말',
+    description_id: 'Konjungsi, adverbia, preposisi, pronomina, dan lawan kata',
+    description_en: 'Conjunctions, adverbs, prepositions, pronouns, and opposites',
     subcategories: [
-      {
-        id: 'logic_connectors',
-        name: '논리 & 인과 접속사 (하지만, 그러므로, 반면에 등)',
-        name_id: 'Konjungsi Logika & Sebab-Akibat (tetapi, oleh karena itu, dll.)',
-        name_en: 'Logical & Causal Conjunctions (however, therefore, whereas, etc.)',
-        tag: '접속사'
-      },
-      {
-        id: 'time_trigger_adverbs',
-        name: '시간, 전환 & 계기 부사 (갑자기, 어쩌다, 원래, 결국 등)',
-        name_id: 'Adverbia Waktu & Transisi (tiba-tiba, kebetulan, awalnya, akhirnya)',
-        name_en: 'Time & Transition Adverbs (suddenly, by chance, originally, eventually)',
-        tag: '부사'
-      },
-      {
-        id: 'frequency_degree_adverbs',
-        name: '빈도, 정도 & 시점 부사 (가끔, 자주, 여전히, 앞으로 등)',
-        name_id: 'Adverbia Frekuensi & Tingkat (kadang, sering, masih, ke depannya)',
-        name_en: 'Frequency & Degree Adverbs (sometimes, often, still, from now on)',
-        tag: '부사'
-      },
-      {
-        id: 'modal_speculation_adverbs',
-        name: '추측, 가정 & 양태 부사 (혹시나, 아마도, 차라리 등)',
-        name_id: 'Adverbia Dugaan & Pengandaian (jangan-jangan, mungkin, lebih baik)',
-        name_en: 'Modal & Speculative Adverbs (perhaps, maybe, rather, etc.)',
-        tag: '부사'
-      },
-      {
-        id: 'prepositions_directions',
-        name: '전치사 & 관계 연결어 (~에 관하여, ~을 통하여 등)',
-        name_id: 'Preposisi & Kata Hubung Relasi (tentang, melalui, terhadap, dll.)',
-        name_en: 'Prepositions & Relational Links (regarding, through, toward, etc.)',
-        tag: '전치사'
-      },
-      {
-        id: 'particles_discourse_markers',
-        name: '인도네시아 만능 추임새 & 조동사 (dong, sih, kok, deh, lho 등)',
-        name_id: 'Partikel & Kata Bantu Percakapan (dong, sih, kok, deh, lho, dll.)',
-        name_en: 'Indonesian Discourse Particles & Auxiliaries (dong, sih, kok, deh, lho)',
-        tag: '감탄사/조동사'
-      }
+      { id: 'conjunctions', name: '접속사 · 논리 연결어', name_id: 'Konjungsi & Logika', name_en: 'Conjunctions & Logic' },
+      { id: 'adverbs_time_freq', name: '시간 · 빈도 · 정도 부사', name_id: 'Adverbia Waktu & Frekuensi', name_en: 'Time & Frequency Adverbs' },
+      { id: 'prepositions_pronouns', name: '전치사 · 대명사 · 반대말', name_id: 'Preposisi, Pronomina & Lawan Kata', name_en: 'Prepositions & Pronouns' }
     ]
   },
   {
-    id: 'emotions_nuances',
-    name: '심리, 감정 & 미세 뉘앙스',
-    name_id: 'Psikologi, Emosi & Nuansa Halus',
-    name_en: 'Psychology, Emotions & Subtle Nuances',
-    icon: '💖',
-    description: '마음의 상태, 미세한 기분, 성격 및 섬세한 뉘앙스를 표현하는 필수 어휘',
-    description_id: 'Kosakata penting untuk mengekspresikan perasaan, suasana hati, dan karakter',
-    description_en: 'Essential vocabulary for states of mind, feelings, personality, and subtle nuances',
-    subcategories: [
-      {
-        id: 'deep_emotions',
-        name: '깊은 심리 & 감정 (사무치다, 아련하다, 서운하다, 뿌듯하다 등)',
-        name_id: 'Psikologi & Emosi Mendalam (terharu, kecewa, bangga, rindu, dll.)',
-        name_en: 'Deep Psychology & Emotions (touched, wistful, hurt, proud, etc.)',
-        tag: '형용사'
-      },
-      {
-        id: 'personality_attitude',
-        name: '성격, 태도 & 인간성 (느긋하다, 꼼꼼하다, 뻔뻔하다, 겸손하다 등)',
-        name_id: 'Kepribadian & Sikap (santai, teliti, rendah hati, dll.)',
-        name_en: 'Personality & Attitude (easygoing, meticulous, humble, etc.)',
-        tag: '형용사'
-      },
-      {
-        id: 'senses_and_states',
-        name: '감각, 맛 & 분위기 (얼큰하다, 쌉싸름하다, 눅눅하다, 쾌적하다 등)',
-        name_id: 'Indra, Rasa & Suasana (pedas segar, pahit, lembap, nyaman, dll.)',
-        name_en: 'Senses, Taste & Atmosphere (spicy-rich, bitter, humid, pleasant, etc.)',
-        tag: '형용사'
-      }
-    ]
-  },
-  {
-    id: 'affix_verbs',
-    name: '어근(Kata Dasar) 접사 파생 동사',
-    name_id: 'Kata Kerja Turunan Berimbuhan (Kata Dasar)',
-    name_en: 'Root (Kata Dasar) & Affix Derived Verbs',
-    icon: '🌳',
-    description: '인도네시아어의 심장인 어근과 접사(me-, di-, ter-, ber-, -kan, -i) 체계',
-    description_id: 'Sistem kata dasar dan imbuhan (me-, di-, ter-, ber-, -kan, -i) Bahasa Indonesia',
-    description_en: 'Core Indonesian root words and affixation system (me-, di-, ter-, ber-, -kan, -i)',
-    subcategories: [
-      {
-        id: 'me_active_verbs',
-        name: 'me-N- 계열 능동 타동사 (행동 주체)',
-        name_id: 'Kata Kerja Aktif Transitif me-N- (Pelaku Tindakan)',
-        name_en: 'me-N- Active Transitive Verbs (Agent of Action)',
-        tag: '동사'
-      },
-      {
-        id: 'di_ter_passive_verbs',
-        name: 'di- / ter- 계열 피동 & 무의식 동사 (나도 모르게 ~되다)',
-        name_id: 'Kata Kerja Pasif & Tak Sengaja di- / ter-',
-        name_en: 'di- / ter- Passive & Accidental Verbs',
-        tag: '동사'
-      },
-      {
-        id: 'ber_intransitive_verbs',
-        name: 'ber- 계열 자동사 & 상호 동사 (서로 ~하다)',
-        name_id: 'Kata Kerja Intransitif & Resiprokal ber-',
-        name_en: 'ber- Intransitive & Reciprocal Verbs',
-        tag: '동사'
-      },
-      {
-        id: 'causative_locative_verbs',
-        name: 'me-kan / me-i 계열 사동 및 처소 동사 (~하게 만들다)',
-        name_id: 'Kata Kerja Kausatif & Lokatif me-kan / me-i',
-        name_en: 'me-kan / me-i Causative & Locative Verbs',
-        tag: '동사'
-      }
-    ]
-  },
-  {
-    id: 'slang_daily_spoken',
-    name: '실전 구어, 슬랭 & 생활 회화',
-    name_id: 'Bahasa Lisan, Gaul (Slang) & Percakapan Harian',
-    name_en: 'Colloquialisms, Slang & Daily Conversation',
+    id: 'slang_spoken',
+    num: '12',
+    name: '실전 구어 · 슬랭 · 회화',
+    name_id: 'Bahasa Gaul & Percakapan',
+    name_en: 'Colloquial, Slang & Phrases',
     icon: '🗣️',
-    description: '현지 인도네시아인들이 일상과 메신저에서 매일 쓰는 실전 표현',
-    description_id: 'Ekspresi nyata yang digunakan penutur asli setiap hari dan di chat',
-    description_en: 'Real-world expressions used daily by locals in speech and messaging',
+    description: '현지 만능 추임새(dong, sih, kok 등), 자카르타 슬랭 및 실전 회화',
+    description_id: 'Partikel percakapan, bahasa gaul Jakarta, dan ungkapan sehari-hari',
+    description_en: 'Discourse particles, Jakarta slang, and survival phrases',
     subcategories: [
-      {
-        id: 'slang_abbreviations',
-        name: '자카르타 슬랭(Bahasa Gaul) & 채팅 줄임말 (gpp, mager, baper 등)',
-        name_id: 'Bahasa Gaul Jakarta & Singkatan Chat (gpp, mager, baper, dll.)',
-        name_en: 'Jakarta Slang (Bahasa Gaul) & Chat Abbreviations (gpp, mager, baper)',
-        tag: '구어'
-      },
-      {
-        id: 'daily_life_survival',
-        name: '식당, 쇼핑, 흥정 & 그랩/고젝 만능 어휘',
-        name_id: 'Kosakata Restoran, Belanja, Tawar-menawar & Grab/Gojek',
-        name_en: 'Dining, Shopping, Bargaining & Grab/Gojek Survival Vocab',
-        tag: '회화'
-      },
-      {
-        id: 'business_office_korea_indo',
-        name: '직장/비즈니스 실무 회화 & 업무 이메일 어휘',
-        name_id: 'Percakapan Bisnis/Kantor & Kosakata Email Kerja',
-        name_en: 'Business/Office Conversation & Work Email Vocabulary',
-        tag: '비즈니스'
-      }
-    ]
-  },
-  {
-    id: 'bipa_levels',
-    name: 'BIPA 공인 등급 & 필수 주제',
-    name_id: 'Tingkatan Resmi BIPA & Topik Esensial',
-    name_en: 'Official BIPA Levels & Essential Topics',
-    icon: '🎓',
-    description: '인도네시아 정부 공인 교육 과정(BIPA 1~6) 및 주제별 핵심 어휘',
-    description_id: 'Kurikulum resmi pemerintah Indonesia (BIPA 1~6) & kosakata inti per topik',
-    description_en: 'Official Indonesian curriculum (BIPA 1–6) & core vocabulary by topic',
-    subcategories: [
-      {
-        id: 'bipa_beginner',
-        name: 'BIPA 1~2 (기초/초급 필수 뼈대 어휘)',
-        name_id: 'BIPA 1~2 (Kosakata Dasar & Pemula)',
-        name_en: 'BIPA 1–2 (Beginner Core Vocabulary)',
-        tag: 'BIPA 초급'
-      },
-      {
-        id: 'bipa_intermediate',
-        name: 'BIPA 3~4 (중급 실전 회화 & 논리 어휘)',
-        name_id: 'BIPA 3~4 (Kosakata Menengah & Percakapan Praktis)',
-        name_en: 'BIPA 3–4 (Intermediate Conversation & Logic Vocab)',
-        tag: 'BIPA 중급'
-      },
-      {
-        id: 'bipa_advanced',
-        name: 'BIPA 5~6 (고급 시사, 학술 & 미디어 어휘)',
-        name_id: 'BIPA 5~6 (Kosakata Lanjutan, Akademik & Media)',
-        name_en: 'BIPA 5–6 (Advanced Current Affairs, Academic & Media)',
-        tag: 'BIPA 고급'
-      }
+      { id: 'particles_fillers', name: '만능 추임새 · 감탄사', name_id: 'Partikel & Kata Seru', name_en: 'Particles & Interjections' },
+      { id: 'jakarta_slang', name: '자카르타 슬랭 · 줄임말', name_id: 'Bahasa Gaul & Singkatan', name_en: 'Jakarta Slang & Chat' },
+      { id: 'survival_phrases', name: '현지 실전 회화 · 관용구', name_id: 'Ungkapan & Percakapan Harian', name_en: 'Survival Phrases & Idioms' }
     ]
   }
 ];
+
+export const VALID_THEME_IDS = new Set(OFFLINE_CATEGORIES.map((c) => c.id));
 
 export const getCategoryDisplayName = (cat, userLang = 'ko') => {
   if (!cat) return '';

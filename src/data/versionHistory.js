@@ -4,17 +4,40 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.33';
+export const CURRENT_VERSION = 'v20.34';
 export const CURRENT_VERSION_DATE = '2026-12-05';
-export const CURRENT_VERSION_SUMMARY = "1만 단어장 GitHub 무료 영구 DB(dict-data 브랜치) 전환 및 기존 보라색 재생성 단어 자동 동기화";
+export const CURRENT_VERSION_SUMMARY = "1만 단어장 12대 테마·42개 세부 유닛 전면 개편, 10,006단어 자동 재분류 및 심플 UI 적용";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Migrasi DB Cloud Gratis Permanen GitHub (cabang dict-data) untuk Kamus 10K & Sinkronisasi Otomatis Kata Regenerasi AI';
-  if (lang === 'en') return 'GitHub Free Permanent Cloud DB (dict-data branch) for 10K Dictionary & Auto Sync of AI-Regenerated Words';
+  if (lang === 'id') return 'Pembaruan 12 Tema Utama & 42 Unit Detail Kamus 10K dengan Klasifikasi Otomatis & UI Simpel';
+  if (lang === 'en') return '10K Dictionary 12-Theme & 42-Unit Taxonomy Redesign, Full 10,006-Word Reclassification & Clean UI';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.34',
+    date: '2026-12-05',
+    badge: 'MAJOR',
+    title: "1만 단어장 12대 테마·42개 세부 유닛 전면 개편, 10,006단어 자동 재분류 및 심플 UI 적용",
+    title_id: "Pembaruan 12 Tema Utama & 42 Unit Detail Kamus 10K dengan Klasifikasi Otomatis & UI Simpel",
+    title_en: "10K Dictionary 12-Theme & 42-Unit Taxonomy Redesign, Full 10,006-Word Reclassification & Clean UI",
+    highlights: [
+      "📚 [12대 테마 & 42개 세부 유닛 체계 구축] 기존 추상적인 5개 분류를 인간·가정·수/시간·도시/의료·교통·업무/IT·쇼핑/음식·스포츠/여행·자연/세계·핵심동사·문장연결·실전구어 등 12대 실생활 테마와 42개 세부 유닛으로 전면 개편했습니다.",
+      "🗂️ [10,006개 전수 단어 테마별 정밀 재분류] 단어 경계(\b)와 정밀 한국어 키워드 분류 엔진(themeClassifier.js)을 적용해 기존 10,006개 단어 및 보라색 AI 재생성 단어까지 모두 알맞은 테마와 유닛으로 정리했습니다.",
+      "✨ [심플·컴팩트 카테고리 UI] 거대하고 복잡한 기존 카드 박스를 제거하고, 테마별·유닛별 실제 단어 수가 한눈에 보이는 깔끔한 2단 컴팩트 셀렉터로 개편했습니다."
+    ],
+    highlights_id: [
+      "📚 [12 Tema Utama & 42 Unit Detail] Merancang ulang kategori Kamus 10K menjadi 12 tema kehidupan nyata dan 42 unit tematik yang terstruktur.",
+      "🗂️ [Klasifikasi Ulang 10.006 Kata] Seluruh 10.006 kosakata beserta kata hasil regenerasi AI kini dikelompokkan otomatis ke tema dan unit yang tepat.",
+      "✨ [UI Kategori Simpel & Ringkas] Mengganti kotak kategori lama yang besar dengan pemilih tema dan unit 2 tingkat yang bersih beserta jumlah kata real-time."
+    ],
+    highlights_en: [
+      "📚 [12 Core Themes & 42 Detailed Units] Redesigned the 10K Dictionary taxonomy into 12 practical real-life themes and 42 focused study units.",
+      "🗂️ [Full 10,006-Word Thematic Reclassification] Built a precision classifier (`themeClassifier.js`) to organize all 10,006 words and AI-regenerated overrides cleanly into their proper themes and units.",
+      "✨ [Simple, Compact Category UI] Replaced bulky cards with a clean 2-tier theme grid and unit pill filter displaying live word counts."
+    ]
+  },
   {
     version: 'v20.33',
     date: '2026-12-05',

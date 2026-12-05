@@ -51,7 +51,7 @@ const WordGenerate = () => {
 
   // --- [오프라인 모드 State] ---
   const categories = useMemo(() => getOfflineCategories(), []);
-  const [selectedCatId, setSelectedCatId] = useState(categories[0]?.id || 'discourse');
+  const [selectedCatId, setSelectedCatId] = useState(categories[0]?.id || 'human');
   const selectedCategory = useMemo(() => categories.find(c => c.id === selectedCatId) || categories[0], [categories, selectedCatId]);
   const [selectedSubCatId, setSelectedSubCatId] = useState('');
   const [offlineCount, setOfflineCount] = useState(10);

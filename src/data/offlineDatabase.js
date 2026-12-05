@@ -3,6 +3,7 @@
  */
 
 import { OFFLINE_CATEGORIES } from './categories';
+import { classifyWordToTheme } from './themeClassifier';
 import { discourseConnectors } from './discourseConnectors';
 import { emotionsNuances } from './emotionsNuances';
 import { affixVerbs } from './affixVerbs';
@@ -10,8 +11,8 @@ import { slangDailySpoken } from './slangDailySpoken';
 import { dailyLivingVocab } from './dailyLivingVocab';
 import { bipaTopics } from './bipaTopics';
 
-// 전체 오프라인 단어 통합 풀
-export const ALL_OFFLINE_WORDS = [
+// 전체 오프라인 단어 통합 풀 (12대 테마 & 42개 세부 유닛으로 자동 정렬)
+const RAW_OFFLINE_WORDS = [
   ...discourseConnectors,
   ...emotionsNuances,
   ...affixVerbs,
@@ -19,6 +20,15 @@ export const ALL_OFFLINE_WORDS = [
   ...dailyLivingVocab,
   ...bipaTopics
 ];
+
+export const ALL_OFFLINE_WORDS = RAW_OFFLINE_WORDS.map((item) => {
+  const { category_id, subcategory_id } = classifyWordToTheme(item);
+  return {
+    ...item,
+    category_id,
+    subcategory_id
+  };
+});
 
 /**
  * 카테고리 메타데이터 반환
