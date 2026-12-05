@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getWords, getFolders, addWord, addFolder } from '../db/database';
-import { fetchGeminiModels, CURATED_MODELS } from '../api/geminiApi';
+import { fetchGeminiModels, CURATED_MODELS, isDeprecatedOrUnsupportedModel } from '../api/geminiApi';
 import { convertToCSV, parseCSV } from '../api/csvApi';
 import { ALL_OFFLINE_WORDS } from '../data/offlineDatabase';
 import { OFFLINE_CATEGORIES, getCategoryDisplayName } from '../data/categories';
@@ -94,62 +94,55 @@ const Settings = () => {
       .replace(/[^a-zA-Z0-9]/g, '_');
   };
 
-  // 사용자 선택 언어(ko, id, en)에 맞는 모델 정보 필드를 가져오는 헬퍼
+  // 모델 정보 필드를 가져오는 헬퍼 (구글 API 공식 메타데이터 우선)
   const getModelField = (model, field) => {
     if (!model) return '';
-    const normKey = normalizeModelKey(model.id);
-
-    // 1. translations[userLang]에서 model_${normKey}_${field} 조회
-    const transKey = `model_${normKey}_${field}`;
-    const transVal = t(transKey);
-    if (transVal && transVal !== transKey) return transVal;
-
-    // 2. translations[userLang]에서 model_gemini_${normKey}_${field} 조회
-    const transGeminiKey = `model_gemini_${normKey}_${field}`;
-    const transGeminiVal = t(transGeminiKey);
-    if (transGeminiVal && transGeminiVal !== transGeminiKey) return transGeminiVal;
-
-    // 3. CURATED_MODELS 큐레이션 매칭
-    const curated = CURATED_MODELS.find(c => c.id === model.id || model.id.includes(c.id));
-    if (curated && curated[field]) return curated[field];
-
-    // 4. 모델 자체 정의 필드
     if (model[field]) return model[field];
-
+    const curated = CURATED_MODELS.find(c => c.id === model.id);
+    if (curated && curated[field]) return curated[field];
     return '';
   };
 
-  // API를 통해 동적으로 가져온 modelList가 있는 경우 이를 우선 렌더링 대상으로 지정 (하이브리드 방식)
+  // API를 통해 동적으로 가져온 modelList가 있는 경우 이를 우선 렌더링 대상으로 지정
   const displayModels = React.useMemo(() => {
     if (modelList && modelList.length > 0) {
       return modelList.map(item => {
         const modelId = typeof item === 'string' ? item : item.id;
+        const lowerId = modelId.toLowerCase();
         const normKey = normalizeModelKey(modelId);
-        const curated = CURATED_MODELS.find(m => m.id === modelId || modelId.includes(m.id) || m.id.includes(modelId));
-        
-        const isPro = modelId.includes('pro');
-        const isLite = modelId.includes('lite') || modelId.includes('8b');
-        const cleanName = typeof item === 'object' && item?.displayName 
-          ? item.displayName 
+        const curated = CURATED_MODELS.find(m => m.id === modelId);
+
+        const isPro = lowerId.includes('pro') || lowerId.includes('carbon');
+        const isLite = lowerId.includes('lite') || lowerId.includes('8b');
+        const cleanName = typeof item === 'object' && (item?.displayName || item?.name)
+          ? (item.displayName || item.name)
           : modelId.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+
+        const googleDesc = (typeof item === 'object' ? (item.googleDescription || item.description || '') : '').trim()
+          || curated?.googleDescription
+          || '';
+        const shortDesc = (typeof item === 'object' ? item.shortDesc : '')
+          || curated?.shortDesc
+          || '';
 
         return {
           id: modelId,
           t_key: normKey,
-          name: curated?.name || cleanName,
-          shortDesc: curated?.shortDesc || (isPro ? '🧠 [최상위] 심층 추론 분석' : isLite ? '🚀 [가성비] 모바일 초고속 최저비용' : '⚡ [최신] 고속 표준 생성 모델'),
-          speed: curated?.speed || (isPro ? '🐢 느림' : isLite ? '🚀 매우 빠름' : '⚡ 빠름'),
-          speed_key: curated?.speed_key || (isPro ? 'slow' : isLite ? 'very_fast' : 'fast'),
-          tokens: curated?.tokens || (isPro ? '💎 높음' : isLite ? '📉 매우 낮음' : '📉 낮음'),
-          tokens_key: curated?.tokens_key || (isPro ? 'high' : isLite ? 'very_low' : 'low'),
-          pros: curated?.pros || (userLang === 'id' ? 'Model AI generasi terbaru yang aktif via Google API.' : userLang === 'en' ? 'Latest official Google AI model available via API.' : '구글 API를 통해 실시간 활성화된 공식 최신 모델입니다.'),
-          cons: curated?.cons || (userLang === 'id' ? 'Model standar.' : userLang === 'en' ? 'Standard model.' : '표준 모델입니다.')
+          name: cleanName,
+          shortDesc,
+          googleDescription: googleDesc,
+          speed: (typeof item === 'object' && item.speed) || curated?.speed || (isPro ? '🐢 느림' : isLite ? '🚀 매우 빠름' : '⚡ 빠름'),
+          speed_key: (typeof item === 'object' && item.speed_key) || curated?.speed_key || (isPro ? 'slow' : isLite ? 'very_fast' : 'fast'),
+          tokens: (typeof item === 'object' && item.tokens) || curated?.tokens || (isPro ? '💎 높음' : isLite ? '📉 매우 낮음' : '📉 낮음'),
+          tokens_key: (typeof item === 'object' && item.tokens_key) || curated?.tokens_key || (isPro ? 'high' : isLite ? 'very_low' : 'low'),
+          inputTokenLimit: typeof item === 'object' ? item.inputTokenLimit : undefined,
+          outputTokenLimit: typeof item === 'object' ? item.outputTokenLimit : undefined
         };
       });
     }
-    // API 갱신 전이거나 목록이 없는 경우 최신 추천 목록(CURATED_MODELS)을 디폴트로 표시
+    // API 갱신 전이거나 목록이 없는 경우 기본 폴백 목록(CURATED_MODELS) 표시
     return CURATED_MODELS;
-  }, [modelList, userLang]);
+  }, [modelList]);
 
   // 선택된 모델의 상세 정보를 콤팩트 카드에 바인딩하기 위해 색출하는 훅
   const selectedModelInfo = React.useMemo(() => {
@@ -207,8 +200,8 @@ const Settings = () => {
 
     let savedModel = localStorage.getItem('selectedGeminiModel');
     // 사용 불가능한 1.x 및 2.x 전 기종 자동 마이그레이션
-    if (!savedModel || savedModel.includes('1.') || savedModel.includes('2.') || savedModel === 'gemini-pro' || savedModel === 'gemini-ultra') {
-      savedModel = 'gemini-3.8-flash';
+    if (!savedModel || isDeprecatedOrUnsupportedModel(savedModel)) {
+      savedModel = 'gemini-4-hydrogen';
       localStorage.setItem('selectedGeminiModel', savedModel);
     }
     setSelectedGeminiModel(savedModel);
@@ -217,10 +210,11 @@ const Settings = () => {
     if (savedList) {
       try {
         const parsed = JSON.parse(savedList);
-        // 캐시된 목록 중 사용 불가능한 1.x, 2.x 모델 완전 삭제
+        // 캐시된 목록 중 사용 불가능한 구형/비텍스트 모델 완전 삭제
         const cleaned = parsed.filter(item => {
           const id = typeof item === 'string' ? item : item.id;
-          return id && !id.startsWith('gemini-1.') && !id.startsWith('gemini-2.') && id !== 'gemini-pro' && id !== 'gemini-ultra';
+          const desc = typeof item === 'object' ? (item.googleDescription || item.description || '') : '';
+          return id && !isDeprecatedOrUnsupportedModel(id, desc);
         });
         setModelList(cleaned);
       } catch (e) {}
@@ -579,14 +573,12 @@ const Settings = () => {
       const validIds = fetched.map(m => typeof m === 'string' ? m : m.id);
       let targetModel = selectedGeminiModel;
       
-      // 구형 1.x 및 2.x 모델이거나 지원되지 않는 모델일 경우 최신 플래그십(3.8 Flash)으로 자동 교체
-      const isOutdated = !targetModel || !validIds.includes(targetModel) || targetModel.includes('1.') || targetModel.includes('2.');
+      // 구형/지원 종료 모델이거나 현재 목록에 없는 모델일 경우 최신 대표 모델로 자동 승계
+      const isOutdated = !targetModel || !validIds.includes(targetModel) || isDeprecatedOrUnsupportedModel(targetModel);
       if (isOutdated) {
-        const bestModel = validIds.find(id => id.includes('3.8-flash')) ||
-                          validIds.find(id => id.includes('3.7-flash')) ||
-                          validIds.find(id => id.includes('3.5-flash')) ||
+        const bestModel = validIds.find(id => id.includes('hydrogen') || (id.includes('flash') && !id.includes('lite'))) ||
                           validIds[0] ||
-                          'gemini-3.8-flash';
+                          'gemini-4-hydrogen';
         targetModel = bestModel;
         setSelectedGeminiModel(targetModel);
       }
@@ -991,28 +983,23 @@ const Settings = () => {
                         <span style={{ fontSize: '0.75rem', background: '#fff', border: '1px solid #e2e8f0', padding: '3px 8px', borderRadius: '6px', fontWeight: '800', color: '#475569' }}>
                             {t(`model_tokens_${selectedModelInfo.tokens_key}`) || selectedModelInfo.tokens}
                         </span>
-                        {selectedModelInfo.id.includes('3.8-flash') && (
+                        {displayModels[0]?.id === selectedModelInfo.id && (
                             <span style={{ fontSize: '0.75rem', background: '#fef3c7', border: '1px solid #fde68a', padding: '3px 8px', borderRadius: '6px', fontWeight: '900', color: '#b45309' }}>
-                                ⭐ {userLang === 'id' ? 'Rekomendasi Utama' : userLang === 'en' ? 'Recommended' : '공식 추천'}
+                                ⭐ {userLang === 'id' ? 'Rekomendasi Utama' : userLang === 'en' ? 'Recommended' : '최신 기본 추천'}
+                            </span>
+                        )}
+                        {selectedModelInfo.inputTokenLimit && (
+                            <span style={{ fontSize: '0.75rem', background: '#fff', border: '1px solid #e2e8f0', padding: '3px 8px', borderRadius: '6px', fontWeight: '700', color: '#64748b' }}>
+                                컨텍스트 {Math.round(selectedModelInfo.inputTokenLimit / 1000).toLocaleString()}K
                             </span>
                         )}
                     </div>
                     
                     <div style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.6', background: '#fff', padding: '0.9rem', borderRadius: '10px', border: '1px solid #f1f5f9' }}>
-                        <div style={{ marginBottom: '6px' }}>
-                            <strong style={{ color: '#059669', marginRight: '4px' }}>
-                                💡 {t('model_label_pros') || '핵심 특징'}:
-                            </strong> 
-                            {getModelField(selectedModelInfo, 'pros')}
-                        </div>
-                        {getModelField(selectedModelInfo, 'cons') && (
-                            <div>
-                                <strong style={{ color: '#e11d48', marginRight: '4px' }}>
-                                    ⚠️ {t('model_label_cons') || '주의점'}:
-                                </strong> 
-                                {getModelField(selectedModelInfo, 'cons')}
-                            </div>
-                        )}
+                        <strong style={{ color: '#2563eb', marginRight: '6px' }}>
+                            ✨ Google 공식 안내:
+                        </strong>
+                        {getModelField(selectedModelInfo, 'googleDescription') || 'Google Gemini API를 통해 실시간으로 제공되는 공식 모델입니다.'}
                     </div>
                 </div>
             )}

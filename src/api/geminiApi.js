@@ -532,236 +532,224 @@ export const regenerateWordData = async (wordObj, apiKey, modelName = 'gemini-3.
 
 /**
  * 인코 서비스에 최적화된 구글 공식 최신 AI 모델 라인업 (Gemini 3.x 제품군 및 차세대 플래그십)
- * 구글에서 이미 지원 중단/폐기된 구형 1.x 및 2.x 버전은 완전히 삭제 및 영구 배제되었습니다.
+/**
+ * [기본 폴백 목록] API 갱신 전 오프라인/초기 상태에서 표시할 최신 공식 모델 목록
+ * - 실제 API 연결 확인 및 모델 갱신 시 구글 API(v1beta/models) 응답으로 즉시 대체됩니다.
  */
 export const CURATED_MODELS = [
-  { 
-    id: 'gemini-3.8-flash', 
+  {
+    id: 'gemini-4-hydrogen',
+    t_key: '4_hydrogen',
+    name: 'Gemini 4 Hydrogen',
+    shortDesc: 'Balanced, efficient Gemini 4 model for multimodal tasks',
+    googleDescription: 'A balanced, highly efficient Gemini 4 model suited for general multimodal tasks and fast iteration.',
+    speed: '🚀 매우 빠름', speed_key: 'very_fast',
+    tokens: '📉 낮음', tokens_key: 'low'
+  },
+  {
+    id: 'gemini-4-neon',
+    t_key: '4_neon',
+    name: 'Gemini 4 Neon',
+    shortDesc: 'High-speed, deep analytical workflows and multi-step execution',
+    googleDescription: 'Optimized for high-speed, deep analytical workflows and complex multi-step execution.',
+    speed: '⚡ 빠름', speed_key: 'fast',
+    tokens: '⚖️ 보통', tokens_key: 'normal'
+  },
+  {
+    id: 'gemini-4-carbon',
+    t_key: '4_carbon',
+    name: 'Gemini 4 Carbon',
+    shortDesc: 'Highest-tier reasoning model for complex tasks',
+    googleDescription: 'Google\'s highest-tier reasoning model built for complex engineering, advanced reasoning, and deep analysis.',
+    speed: '🐢 느림', speed_key: 'slow',
+    tokens: '💎 높음', tokens_key: 'high'
+  },
+  {
+    id: 'gemini-3.8-flash',
     t_key: '3_8_flash',
-    name: 'Gemini 3.8 Flash (공식 추천)', 
-    shortDesc: '⚡ [공식 추천] 차세대 플래그십 고지능 Flash 모델',
+    name: 'Gemini 3.8 Flash',
+    shortDesc: 'Cost-effective, high-speed model with adjustable thinking',
+    googleDescription: 'A cost-effective, high-speed workhorse model featuring adjustable thinking capabilities to balance latency, reasoning depth, and price.',
     speed: '🚀 매우 빠름', speed_key: 'very_fast',
-    tokens: '📉 낮음', tokens_key: 'low',
-    pros: '장기 소프트웨어 엔지니어링, 자율 에이전트, 복잡한 엔터프라이즈 워크플로를 위해 설계된 고지능 Flash 모델로, 탁월한 속도와 비용 효율성의 균형을 제공합니다.',
-    cons: '표준 요금제는 2026년 12월 31일까지 프로모션 할인가($0.75/$3.75)가 적용되며, 이후 정가($1.50/$7.50)로 전환됩니다.'
+    tokens: '📉 낮음', tokens_key: 'low'
   },
-  { 
-    id: 'gemini-3.7-flash', 
-    t_key: '3_7_flash',
-    name: 'Gemini 3.7 Flash (고성능 검증 모델)', 
-    shortDesc: '⚡ [안정성] 복합 다국어 및 에이전트 워크플로 표준',
+  {
+    id: 'gemini-3.6-flash',
+    t_key: '3_6_flash',
+    name: 'Gemini 3.6 Flash',
+    shortDesc: 'Stable Flash tier option for everyday multimodal workloads',
+    googleDescription: 'Stable Flash tier option for everyday multimodal workloads.',
     speed: '⚡ 빠름', speed_key: 'fast',
-    tokens: '📉 낮음', tokens_key: 'low',
-    pros: '고도화된 코딩, 복합 추론 및 다국어 텍스트 이해에 최적화되어 폭넓은 개발 워크플로에서 안정성이 검증된 고속 모델입니다.',
-    cons: '최신 3.8 Flash 대비 자율 에이전트 장기 실행 효율이 소폭 차이날 수 있습니다.'
-  },
-  { 
-    id: 'gemini-3.5-pro', 
-    t_key: '3_5_pro',
-    name: 'Gemini 3.5 Pro (최상위 심층 추론 모델)', 
-    shortDesc: '🧠 [최상위] 고난도 다단계 추론 및 심층 언어 분석',
-    speed: '🐢 느림', speed_key: 'slow',
-    tokens: '💎 매우 높음', tokens_key: 'very_high',
-    pros: 'Gemini 3 Pro 제품군의 주력 모델로, 복잡한 문제 해결, 다단계 심층 추론(Deep Thinking), 고난도 논리 구성 및 언어 분석에서 업계 최고의 성능을 발휘합니다.',
-    cons: '심층 추론 연산 특성상 생성 지연 시간(Latency)이 발생하며, 1M 토큰당 비용($2.00 / $12.00)이 Flash 모델 대비 높습니다.'
-  },
-  { 
-    id: 'gemini-3.5-flash', 
-    t_key: '3_5_flash',
-    name: 'Gemini 3.5 Flash (고효율 표준 모델)', 
-    shortDesc: '⚡ [고효율] 100만 컨텍스트 및 프론티어급 실무 지능',
-    speed: '🚀 매우 빠름', speed_key: 'very_fast',
-    tokens: '📉 낮음', tokens_key: 'low',
-    pros: '더 빠른 처리 속도와 절감된 비용으로 실제 작업에 최적화된 프론티어급 최고 수준의 지능을 지속적으로 제공하며, 100만 토큰 대규모 컨텍스트를 지원합니다.',
-    cons: '고난도 심층 추론 전용 작업에서는 3.5 Pro에 비해 추론 깊이가 제한될 수 있습니다.'
-  },
-  { 
-    id: 'gemini-3.5-flash-lite', 
-    t_key: '3_5_flash_lite',
-    name: 'Gemini 3.5 Flash-Lite (초저지연 대량 처리 모델)', 
-    shortDesc: '🚀 [초가성비] 서브에이전트 및 고처리량 최저 비용 실행',
-    speed: '🚀 매우 빠름', speed_key: 'very_fast',
-    tokens: '📉 매우 낮음', tokens_key: 'very_low',
-    pros: '서브에이전트 작업 및 대용량 문서 파싱을 위해 설계된 고처리량, 최저 비용 실행에 최적화된 초저지연·초가성비 멀티모달 모델입니다.',
-    cons: '복잡한 뉘앙스 설명이나 긴 강의 대본 생성 시 세부 묘사가 축약될 수 있습니다.'
-  },
-  { 
-    id: 'gemini-3.1-pro', 
-    t_key: '3_1_pro',
-    name: 'Gemini 3.1 Pro (정밀 추론 및 그라운딩)', 
-    shortDesc: '🧠 [정밀] 향상된 사고(Thinking) 및 토큰 효율성',
-    speed: '🐢 느림', speed_key: 'slow',
-    tokens: '💎 매우 높음', tokens_key: 'very_high',
-    pros: 'Gemini 3 Pro 시리즈의 성능과 신뢰성을 한층 더 정교하게 다듬어, 향상된 심층 추론(Thinking), 뛰어난 토큰 효율성 및 그라운딩을 제공합니다.',
-    cons: '최신 Flash 기종 대비 응답 대기 시간이 길며, 비용이 다소 높습니다.'
-  },
-  { 
-    id: 'gemini-3.1-flash-lite', 
-    t_key: '3_1_flash_lite',
-    name: 'Gemini 3.1 Flash-Lite (초경량 초고속 모델)', 
-    shortDesc: '🚀 [초경량] 고빈도 경량 작업 및 최저 비용 데이터 추출',
-    speed: '🚀 매우 빠름', speed_key: 'very_fast',
-    tokens: '📉 매우 낮음', tokens_key: 'very_low',
-    pros: '대규모 에이전트 워크플로 및 고속 데이터 추출 등 빈번하고 가벼운 작업에 최적화된 초저지연·초가성비 멀티모달 모델입니다.',
-    cons: '방대한 어휘 간의 심층적인 상호 비교 설명에는 한계가 있을 수 있습니다.'
-  },
-  { 
-    id: 'gemini-3.0-flash', 
-    t_key: '3_0_flash',
-    name: 'Gemini 3.0 Flash (3.0 기본 속도형)', 
-    shortDesc: '⚡ [기본형] 3.0 세대 표준 멀티모달 모델',
-    speed: '⚡ 빠름', speed_key: 'fast',
-    tokens: '⚖️ 보통', tokens_key: 'normal',
-    pros: '빠른 응답성과 보편적인 다국어 처리 영역에서 높은 신뢰도를 갖춘 3.0 세대 표준형 모델입니다.',
-    cons: '최신 3.8 모델에 비해 토큰 효율과 장기 문맥 일관성이 떨어질 수 있습니다.'
-  },
-  { 
-    id: 'gemini-2.5-pro', 
-    t_key: '2_5_pro',
-    name: 'Gemini 2.5 Pro (고도화 심층 분석)', 
-    shortDesc: '🧠 [고도화] 복잡한 작업을 위한 심층 추론 및 코딩',
-    speed: '🐢 느림', speed_key: 'slow',
-    tokens: '💎 높음', tokens_key: 'high',
-    pros: 'Gemini 2.5 제품군 중 가장 진보된 최상위 모델로, 복잡한 작업을 위한 심층 추론 및 고도화된 코딩 역량을 갖추고 있습니다.',
-    cons: '구글 공식 정책상 장기 운영 후 3.x 세대로의 마이그레이션이 권장됩니다.'
-  },
-  { 
-    id: 'gemini-2.5-flash', 
-    t_key: '2_5_flash',
-    name: 'Gemini 2.5 Flash (균형 잡힌 멀티모달)', 
-    shortDesc: '⚡ [균형] 속도와 추론력의 완벽한 조화',
-    speed: '⚡ 빠름', speed_key: 'fast',
-    tokens: '📉 낮음', tokens_key: 'low',
-    pros: '텍스트, 이미지, 비디오, 오디오 입력을 폭넓게 지원하며 속도와 추론력의 완벽한 균형에 최적화된 고성능 멀티모달 모델입니다.',
-    cons: '2.5세대 모델로 최신 3.8 Flash 대비 에이전트 도구 연동 성능 차이가 있습니다.'
-  },
-  { 
-    id: 'gemini-2.0-flash', 
-    t_key: '2_0_flash',
-    name: 'Gemini 2.0 Flash (차세대 기본 고속형)', 
-    shortDesc: '⚡ [기본 고속] 대규모 고빈도 작업을 위한 저지연 모델',
-    speed: '🚀 매우 빠름', speed_key: 'very_fast',
-    tokens: '📉 매우 낮음', tokens_key: 'very_low',
-    pros: '낮은 지연 시간과 강력한 멀티모달 기능으로 대규모 고빈도 작업에 최적화된 차세대 고속 모델입니다.',
-    cons: '복잡한 언어 문법 생성 시 3.x 세대에 비해 설명 깊이가 얕을 수 있습니다.'
+    tokens: '📉 낮음', tokens_key: 'low'
   }
 ];
 
 /**
- * 모델 ID 기반 우선순위 점수 계산 (최신 3.8 플래그십 모델이 최상단에 위치)
+ * 사용 제한/폐기된 구형 모델 또는 비텍스트 특수 모델 여부 판별
+ */
+export const isDeprecatedOrUnsupportedModel = (modelId, description = '') => {
+  const id = (modelId || '').toLowerCase();
+  if (!id) return true;
+
+  // 지원 종료 및 구형 1.x / 2.x 세대 완전 제외
+  if (/^gemini-[12](?:\.|-|$)/.test(id) || id === 'gemini-pro' || id === 'gemini-pro-vision' || id === 'gemini-ultra') {
+    return true;
+  }
+
+  // 비텍스트 / 음성 / 이미지 / 특수 목적 모델 제외
+  const blacklist = [
+    'vision', 'embedding', 'imagen', 'aqa', 'tts',
+    'whisper', 'audio', 'veo', 'learnlm', 'computer-use',
+    'bison', 'robotics', 'live', 'transcribe', 'decision',
+    'gecko', 'nano-banana', 'image-generation'
+  ];
+  if (blacklist.some(term => id.includes(term))) return true;
+
+  // 구글 API 설명에 해당 모델 자체의 폐기/지원 중단이 명시된 경우 제외
+  const desc = (description || '').trim();
+  if (desc && (/\b(is|was|has been|will be)\s+(deprecated|discontinued|shut\s*down|turned\s*down|retired)\b/i.test(desc) || /^deprecated[:\s]/i.test(desc))) {
+    return true;
+  }
+
+  return false;
+};
+
+/**
+ * Gemini 3.x 이상 및 최신 별칭(-latest) 모델인지 판별 (4.x, 5.x 등 차세대 자동 수용)
+ */
+const isModernGeminiModel = (modelId) => {
+  const id = (modelId || '').toLowerCase();
+  if (!id.startsWith('gemini-')) return false;
+  if (id.endsWith('-latest')) return true;
+  const genMatch = id.match(/^gemini-(\d+)/);
+  return genMatch ? parseInt(genMatch[1], 10) >= 3 : false;
+};
+
+/**
+ * 모델 ID 기반 동적 우선순위 점수 계산 (최신 세대 및 표준/고속 모델이 상단에 위치)
  */
 const getModelPriority = (modelId) => {
-  const id = modelId.toLowerCase();
-  if (id === 'gemini-3.8-flash') return 100; // 최신 3.8 플래그십 (1순위 추천)
-  if (id.includes('3.8-flash')) return 98;
-  if (id === 'gemini-3.7-flash') return 95;
-  if (id === 'gemini-3.5-pro') return 92;
-  if (id === 'gemini-3.5-flash') return 90;
-  if (id === 'gemini-3.5-flash-lite') return 88;
-  if (id.includes('3.8')) return 96;
-  if (id.includes('3.7')) return 94;
-  if (id.includes('3.5')) return 87;
-  if (id === 'gemini-3.1-pro') return 80;
-  if (id === 'gemini-3.1-flash-lite') return 78;
-  if (id === 'gemini-3.0-flash') return 75;
-  if (id.includes('4.')) return 110; // 미래 4.x 세대 대응
-  if (id.includes('3.')) return 70;
-  return 10;
+  const id = (modelId || '').toLowerCase();
+
+  if (id === 'gemini-flash-latest') return 395;
+  if (id === 'gemini-pro-latest') return 390;
+  if (id === 'gemini-flash-lite-latest') return 385;
+
+  const verMatch = id.match(/^gemini-(\d+)(?:\.(\d+))?/);
+  const major = verMatch ? parseInt(verMatch[1], 10) : 0;
+  const minor = verMatch && verMatch[2] ? parseInt(verMatch[2], 10) : 0;
+
+  let score = major * 100 + minor * 5;
+
+  if (major >= 4) {
+    if (id.includes('hydrogen')) score += 35;
+    else if (id.includes('neon')) score += 30;
+    else if (id.includes('carbon')) score += 25;
+    else if (id.includes('argon')) score += 20;
+    else if (id.includes('flash') && !id.includes('lite')) score += 28;
+    else if (id.includes('pro')) score += 24;
+    else if (id.includes('lite')) score += 20;
+    else score += 15;
+  } else if (major === 3) {
+    if (id.includes('flash') && !id.includes('lite')) score += 25;
+    else if (id.includes('pro')) score += 20;
+    else if (id.includes('lite')) score += 15;
+  }
+
+  // 프리뷰/실험/날짜 스냅샷 버전은 정식 대표 모델보다 약간 후순위로 배치
+  if (id.includes('-exp')) score -= 15;
+  if (id.includes('-preview')) score -= 5;
+  if (/-\d{3}$/.test(id) || /-\d{2}-\d{4}$/.test(id)) score -= 3;
+
+  return score;
+};
+
+/**
+ * Google 설명 문장에서 드롭다운용 한 줄 요약 추출
+ */
+const extractShortPromo = (description) => {
+  if (!description) return '';
+  const cleaned = description.replace(/\s+/g, ' ').trim();
+  const firstSentence = cleaned.split(/(?<=[.!?])\s+/)[0] || cleaned;
+  return firstSentence.length > 75 ? `${firstSentence.slice(0, 72)}...` : firstSentence;
 };
 
 /**
  * Google Gemini API에서 현재 실제로 사용 가능한 최신 모델 목록을 비동기로 불러오는 함수
- * - 지원 중단/폐기된 구형 1.x 및 2.x 전 기종 완전 삭제
- * - 텍스트 생성(generateContent)을 지원하지 않거나 오디오/비전/임베딩 모델 철저히 배제
- * - 현재 공식 지원되는 최신 Gemini 3.x (및 차세대 4.x 이상) 모델만 엄격 선별
+ * - 페이지네이션(nextPageToken)까지 모두 조회하여 누락되는 최신 모델이 없도록 처리
+ * - 지원 중단/폐기된 구형(1.x, 2.x 등) 및 비텍스트 모델 배제
+ * - Gemini 3.x / 4.x(hydrogen, neon, carbon 등) 및 차세대(-latest 등) 모델 자동 인식
+ * - 구글 API가 제공하는 공식 displayName / description을 그대로 표기
  */
 export const fetchGeminiModels = async (apiKey) => {
   if (!apiKey || !apiKey.trim()) return [];
   const cleanKey = apiKey.trim();
 
   try {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${cleanKey}`);
-    if (!response.ok) {
-      const err = await response.json().catch(() => ({}));
-      throw new Error(err.error?.message || `구글 API 응답 에러 (${response.status})`);
-    }
-    const data = await response.json();
-    if (!data.models || !Array.isArray(data.models)) return [];
+    let allModels = [];
+    let pageToken = '';
+    let pageCount = 0;
 
-    // 1. 구글 최신 실사용 3.x 및 차세대 텍스트 생성 모델만 필터링
-    const filtered = data.models.filter(m => {
+    do {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${cleanKey}&pageSize=1000${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`;
+      const response = await fetch(url);
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.error?.message || `구글 API 응답 에러 (${response.status})`);
+      }
+      const data = await response.json();
+      if (Array.isArray(data.models)) {
+        allModels = allModels.concat(data.models);
+      }
+      pageToken = data.nextPageToken || '';
+      pageCount += 1;
+    } while (pageToken && pageCount < 5);
+
+    if (allModels.length === 0) return [];
+
+    // 1. 사용 가능한 최신 텍스트/멀티모달 생성 모델만 필터링
+    const filtered = allModels.filter(m => {
       const id = (m.name || '').replace('models/', '').toLowerCase();
 
-      // generateContent 미지원 모델 제외
-      const supportsGen = Array.isArray(m.supportedGenerationMethods) && 
+      const supportsGen = Array.isArray(m.supportedGenerationMethods) &&
                           m.supportedGenerationMethods.includes('generateContent');
       if (!supportsGen) return false;
 
-      // [핵심] 지원 종료/사용 불가능한 1.x 및 2.x 세대 모델 완전 삭제
-      if (id.startsWith('gemini-1.') || id.startsWith('gemini-2.') || id === 'gemini-pro' || id === 'gemini-ultra') {
-        return false;
-      }
+      if (isDeprecatedOrUnsupportedModel(id, m.description)) return false;
 
-      // 비텍스트 / 음성 / 특수 목적 모델 제외
-      const blacklist = [
-        'vision', 'embedding', 'imagen', 'aqa', 'tts', 
-        'whisper', 'audio', 'veo', 'learnlm', 'computer-use', 
-        'bison', 'robotics', 'live', 'transcribe'
-      ];
-      if (blacklist.some(term => id.includes(term))) return false;
-
-      // 현재 공식 서비스 중인 최신 Gemini 3.x 및 차세대 모델만 통과
-      const isModern = id.startsWith('gemini-') && (
-        id.includes('3.') || 
-        id.includes('4.')
-      );
-
-      return isModern;
+      return isModernGeminiModel(id);
     });
 
-    // 2. 모델 우선순위 정렬 (최신 3.8 Flash가 최상단에 노출)
+    // 2. 모델 우선순위 정렬 (최신 세대 및 대표 모델이 최상단)
     filtered.sort((a, b) => {
       const idA = a.name.replace('models/', '');
       const idB = b.name.replace('models/', '');
       return getModelPriority(idB) - getModelPriority(idA);
     });
 
-    // 3. 모델 ID 및 구글 제공 메타데이터(displayName, description) 추출 및 특징 정비
+    // 3. 구글 API 공식 메타데이터(displayName, description, 토큰 제한) 그대로 매핑
     return filtered.map(m => {
       const id = m.name.replace('models/', '');
-      const curated = CURATED_MODELS.find(c => c.id === id || id.startsWith(c.id));
+      const lowerId = id.toLowerCase();
+      const isPro = lowerId.includes('pro') || lowerId.includes('carbon');
+      const isLite = lowerId.includes('lite') || lowerId.includes('8b');
+      const isFast = lowerId.includes('flash') || lowerId.includes('hydrogen') || lowerId.includes('neon');
 
-      // 이미 큐레이션된 정보가 있으면 우선 활용
-      if (curated) {
-        return {
-          ...curated,
-          id, // 실제 반환된 id 유지 (버전 서픽스 포함 시 안전)
-          displayName: m.displayName || curated.name,
-          googleDescription: m.description || '',
-          inputTokenLimit: m.inputTokenLimit,
-          outputTokenLimit: m.outputTokenLimit
-        };
-      }
-
-      // 3.x 신규 파생 모델의 경우 동적으로 스마트 특징 구성
-      const isPro = id.includes('pro');
-      const isLite = id.includes('lite') || id.includes('8b');
       const cleanName = m.displayName || id.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
-      const shortDesc = isPro ? '🧠 [고성능] 심층 추론 및 정밀 분석' : isLite ? '🚀 [가성비] 모바일 초고속 최저비용' : '⚡ [최신] 실시간 표준 모델';
+      const googleDescription = (m.description || '').trim();
+      const shortDesc = extractShortPromo(googleDescription);
 
       return {
         id,
         t_key: id.replace(/[^a-zA-Z0-9]/g, '_'),
         name: cleanName,
+        displayName: cleanName,
         shortDesc,
-        displayName: m.displayName || cleanName,
-        googleDescription: m.description || '',
-        speed: isPro ? '🐢 느림' : isLite ? '🚀 매우 빠름' : '⚡ 빠름',
+        googleDescription,
+        speed: isPro ? '🐢 느림' : isLite ? '🚀 매우 빠름' : isFast ? '⚡ 빠름' : '⚡ 표준',
         speed_key: isPro ? 'slow' : isLite ? 'very_fast' : 'fast',
         tokens: isPro ? '💎 높음' : isLite ? '📉 매우 낮음' : '📉 낮음',
         tokens_key: isPro ? 'high' : isLite ? 'very_low' : 'low',
-        pros: m.description || 'Google API를 통해 실시간 활성화되어 즉시 사용 가능한 공식 최신 모델입니다.',
-        cons: isPro ? '정밀한 연산으로 대기 시간이 약간 발생할 수 있습니다.' : isLite ? '심화 어근 해설 시 설명이 축약될 수 있습니다.' : '표준적인 속도와 성능을 제공합니다.',
         inputTokenLimit: m.inputTokenLimit,
         outputTokenLimit: m.outputTokenLimit
       };
