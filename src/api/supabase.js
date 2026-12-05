@@ -172,3 +172,180 @@ export const saveSharedWords = async (words) => {
     console.error('Supabase Shared Words Save Exception:', err);
   }
 };
+
+// =========================================================================
+// [1만 단어 사전 AI 정밀 재생성 클라우드 자동 동기화 (관리자 업로드 / 전 기기 자동 반영)]
+// =========================================================================
+export const DICT_SYNC_TOPIC_PREFIX = '__DICT10K__:';
+
+const normalizeDictSyncKey = (str) => (str || '').split('[[')[0].trim().toLowerCase();
+
+/**
+ * shared_words 테이블 스키마에 정확히 맞는 컬럼만 정제 (알 수 없는 컬럼 오류 원천 차단)
+ */
+const sanitizeDictWordForSupabase = (w, userLang = 'ko', studyLang = 'id') => {
+  const cleanWord = (w.word || '').split('[[')[0].trim();
+  if (!cleanWord) return null;
+
+  const catTag = (w.category_id && String(w.category_id).trim()) || 'all';
+  return {
+    word: cleanWord,
+    meaning: w.meaning || '',
+    pos: w.pos || '',
+    root: studyLang === 'id' ? (w.root || '') : '',
+    example_formal: w.example_formal || '',
+    example_formal_kr: w.example_formal_kr || '',
+    example_casual: w.example_casual || '',
+    example_casual_kr: w.example_casual_kr || '',
+    antonym: w.antonym || '',
+    synonym: w.synonym || '',
+    context: w.context || '',
+    caution: w.caution || '',
+    related: w.related || '',
+    grammar_rule: w.grammar_rule || '',
+    word_breakdown: Array.isArray(w.word_breakdown) ? w.word_breakdown : [],
+    topic: `${DICT_SYNC_TOPIC_PREFIX}${catTag}`,
+    user_lang: w.user_lang || userLang,
+    study_lang: w.study_lang || studyLang
+  };
+};
+
+/**
+ * [관리자 전용] 1만 단어장 AI 정밀 재생성 단어를 Supabase에 배치 업로드(upsert)
+ */
+export const uploadDictOverridesToSupabase = async (wordsArray, userLang = 'ko', studyLang = 'id') => {
+  if (!supabase) return { success: false, uploadedCount: 0, error: 'Supabase가 설정되지 않았습니다.' };
+  if (!Array.isArray(wordsArray) || wordsArray.length === 0) {
+    return { success: true, uploadedCount: 0 };
+  }
+
+  try {
+    // 단어별 중복 제거 후 스키마 정제
+    const dedupMap = new Map();
+    wordsArray.forEach((w) => {
+      if (!w || !w.word) return;
+      const sanitized = sanitizeDictWordForSupabase(w, userLang, studyLang);
+      if (sanitized) {
+        dedupMap.set(normalizeDictSyncKey(sanitized.word), sanitized);
+      }
+    });
+
+    const payload = Array.from(dedupMap.values());
+    if (payload.length === 0) return { success: true, uploadedCount: 0 };
+
+    const BATCH_SIZE = 50;
+    let uploadedCount = 0;
+
+    for (let i = 0; i < payload.length; i += BATCH_SIZE) {
+      const batch = payload.slice(i, i + BATCH_SIZE);
+      const { error } = await supabase
+        .from('shared_words')
+        .upsert(batch, { onConflict: 'word, user_lang, study_lang' });
+
+      if (error) {
+        console.error('Supabase Dict Override Upsert Error:', error);
+        return { success: false, uploadedCount, error: error.message };
+      }
+      uploadedCount += batch.length;
+    }
+
+    return { success: true, uploadedCount };
+  } catch (err) {
+    console.error('Supabase Dict Override Upsert Exception:', err);
+    return { success: false, uploadedCount: 0, error: err.message };
+  }
+};
+
+/**
+ * [전 기기 공용] Supabase에 업로드된 1만 단어장 AI 정밀 재생성 단어 전체 조회 (페이지네이션 지원)
+ */
+export const fetchDictOverridesFromSupabase = async (userLang = 'ko', studyLang = 'id') => {
+  if (!supabase) return { success: false, overridesMap: {}, count: 0, error: 'Supabase 미연결' };
+
+  try {
+    const PAGE_SIZE = 1000;
+    let from = 0;
+    let allRows = [];
+
+    while (true) {
+      const { data, error } = await supabase
+        .from('shared_words')
+        .select('*')
+        .like('topic', `${DICT_SYNC_TOPIC_PREFIX}%`)
+        .eq('user_lang', userLang)
+        .eq('study_lang', studyLang)
+        .range(from, from + PAGE_SIZE - 1);
+
+      if (error) {
+        console.error('Supabase Dict Override Fetch Error:', error);
+        return { success: false, overridesMap: {}, count: 0, error: error.message };
+      }
+
+      if (!data || data.length === 0) break;
+      allRows = allRows.concat(data);
+      if (data.length < PAGE_SIZE) break;
+      from += PAGE_SIZE;
+    }
+
+    const overridesMap = {};
+    allRows.forEach((row) => {
+      const key = normalizeDictSyncKey(row.word);
+      if (!key) return;
+      const rawCat = (row.topic || '').replace(DICT_SYNC_TOPIC_PREFIX, '').trim();
+      overridesMap[key] = {
+        word: row.word,
+        meaning: row.meaning || '',
+        pos: row.pos || '',
+        root: row.root || '',
+        example_formal: row.example_formal || '',
+        example_formal_kr: row.example_formal_kr || '',
+        example_casual: row.example_casual || '',
+        example_casual_kr: row.example_casual_kr || '',
+        antonym: row.antonym || '',
+        synonym: row.synonym || '',
+        context: row.context || '',
+        caution: row.caution || '',
+        related: row.related || '',
+        grammar_rule: row.grammar_rule || '',
+        word_breakdown: Array.isArray(row.word_breakdown) ? row.word_breakdown : [],
+        user_lang: row.user_lang || userLang,
+        study_lang: row.study_lang || studyLang,
+        ...(rawCat && rawCat !== 'all' ? { category_id: rawCat } : {}),
+        isAiRegenerated: true,
+        syncedFromCloud: true,
+        regeneratedAt: row.created_at || new Date().toISOString()
+      };
+    });
+
+    return { success: true, overridesMap, count: Object.keys(overridesMap).length };
+  } catch (err) {
+    console.error('Supabase Dict Override Fetch Exception:', err);
+    return { success: false, overridesMap: {}, count: 0, error: err.message };
+  }
+};
+
+/**
+ * [관리자 전용] 1만 단어장 재생성 원복 시 Supabase에서도 해당 오버라이드 삭제
+ */
+export const deleteDictOverrideFromSupabase = async (word, userLang = 'ko', studyLang = 'id') => {
+  if (!supabase || !word) return { success: false };
+  try {
+    const cleanWord = (word || '').split('[[')[0].trim();
+    const { error } = await supabase
+      .from('shared_words')
+      .delete()
+      .eq('word', cleanWord)
+      .eq('user_lang', userLang)
+      .eq('study_lang', studyLang)
+      .like('topic', `${DICT_SYNC_TOPIC_PREFIX}%`);
+
+    if (error) {
+      console.error('Supabase Dict Override Delete Error:', error);
+      return { success: false, error: error.message };
+    }
+    return { success: true };
+  } catch (err) {
+    console.error('Supabase Dict Override Delete Exception:', err);
+    return { success: false, error: err.message };
+  }
+};

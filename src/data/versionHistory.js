@@ -4,17 +4,40 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.30';
-export const CURRENT_VERSION_DATE = '2026-11-01';
-export const CURRENT_VERSION_SUMMARY = "예문 문장 통째 링크 뭉침 현상 원천 차단 및 1:1 개별 낱단어 툴팁 분리 체계 구축";
+export const CURRENT_VERSION = 'v20.31';
+export const CURRENT_VERSION_DATE = '2026-12-05';
+export const CURRENT_VERSION_SUMMARY = "1만 단어장 AI 정밀 재생성 관리자 자동 클라우드 동기화 및 최신 Gemini 4/차세대 모델 동적 갱신 지원";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Eliminasi Total Penggabungan Seluruh Kalimat & Sistem Tooltip 1:1 Mandiri Per Kata pada Kalimat Contoh';
-  if (lang === 'en') return 'Total Elimination of Sentence-Level Clumping & 1:1 Standalone Word-by-Word Tooltip Architecture';
+  if (lang === 'id') return 'Sinkronisasi Cloud Otomatis Admin untuk Regenerasi AI Kamus 10K & Pembaruan Model Gemini 4 Terbaru';
+  if (lang === 'en') return 'Admin-Only Auto Cloud Sync for 10K Dictionary AI Regeneration & Dynamic Gemini 4+ Model Discovery';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.31',
+    date: '2026-12-05',
+    badge: 'MAJOR',
+    title: "1만 단어장 AI 정밀 재생성 관리자 자동 클라우드 동기화 및 최신 Gemini 4/차세대 모델 동적 갱신 지원",
+    title_id: "Sinkronisasi Cloud Otomatis Admin untuk Regenerasi AI Kamus 10K & Pembaruan Model Gemini 4 Terbaru",
+    title_en: "Admin-Only Auto Cloud Sync for 10K Dictionary AI Regeneration & Dynamic Gemini 4+ Model Discovery",
+    highlights: [
+      "☁️ [관리자 전용 1만 단어장 자동 클라우드 동기화] 관리자 계정으로 1만 단어장에서 AI 정밀 재생성(단일/선택 일괄)을 완료하면 즉시 Supabase 공용 DB에 자동 업로드되어 스마트폰·태블릿·다른 PC 등 어느 기기에서 접속해도 최신 재생성 단어가 자동 반영됩니다.",
+      "📦 [기존 PC 재생성 단어 자동/일괄 업로드] 내 PC 브라우저에 이미 재생성해 둔 단어들도 1만 단어장 접속 시 자동으로 서버와 비교해 누락분을 자동 업로드하며, 상단 관리자 동기화 바에서 원클릭 전체 업로드 및 새로고침이 가능합니다.",
+      "🤖 [최신 Gemini 4 및 차세대 모델 동적 갱신] 설정의 '연결 확인 및 모델 갱신'에서 Gemini 4 계열(Hydrogen, Neon, Carbon 등)과 차세대 모델이 누락되던 필터를 전면 개선하고, 임의 하드코딩 설명 대신 Google API 공식 모델 설명을 간결하게 표기하도록 개편했습니다."
+    ],
+    highlights_id: [
+      "☁️ [Sinkronisasi Cloud Otomatis Khusus Admin] Kata yang diregenerasi AI oleh admin di Kamus 10K otomatis diunggah ke Supabase dan langsung tampil di semua perangkat.",
+      "📦 [Unggah Otomatis Data Lokal Lama] Kata hasil regenerasi AI yang sudah ada di browser PC admin otomatis disinkronkan ke server, lengkap dengan tombol unggah massal satu klik.",
+      "🤖 [Pembaruan Model Gemini 4+ Dinamis] Memperbaiki filter penyegaran model agar seluruh seri Gemini 4 dan generasi berikutnya muncul otomatis dengan deskripsi resmi dari Google API."
+    ],
+    highlights_en: [
+      "☁️ [Admin-Only Auto Cloud Sync for 10K Dictionary] AI-regenerated words by admin automatically upload to Supabase and reflect across all devices immediately.",
+      "📦 [Automatic & Bulk Upload of Existing Local Words] Previously regenerated words on the admin's PC automatically sync to the server on load, with a one-click bulk upload button.",
+      "🤖 [Dynamic Gemini 4+ Model Discovery] Fixed model refresh filtering to include Gemini 4 (Hydrogen, Neon, Carbon) and future models, displaying Google's official API descriptions."
+    ]
+  },
   {
     version: 'v20.30',
     date: '2026-11-01',

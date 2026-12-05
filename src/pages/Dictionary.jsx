@@ -3,9 +3,16 @@ import { addWord, updateWord, getWords } from '../db/database';
 import { playAudio } from '../api/ttsApi';
 import { regenerateWordData } from '../api/geminiApi';
 import { convertToCSV } from '../api/csvApi';
+import {
+  supabase,
+  fetchDictOverridesFromSupabase,
+  uploadDictOverridesToSupabase,
+  deleteDictOverrideFromSupabase
+} from '../api/supabase';
 import { 
   BookOpen, Search, Volume2, BookmarkPlus, CheckSquare, Square, 
-  ChevronDown, ChevronUp, Sparkles, CheckCircle2, Layers, Loader2, ArrowRight, RotateCcw, FileDown
+  ChevronDown, ChevronUp, Sparkles, CheckCircle2, Layers, Loader2, ArrowRight, RotateCcw, FileDown,
+  Cloud, CloudUpload, RefreshCw
 } from 'lucide-react';
 import InteractiveSentence from '../components/InteractiveSentence';
 import { 
@@ -71,6 +78,86 @@ const Dictionary = () => {
   const [isRegenerating, setIsRegenerating] = useState(false);
   const [regenStatus, setRegenStatus] = useState({ current: 0, total: 0, currentWord: '' });
 
+  // [관리자 전용 업로드 / 전 기기 자동 수신] Supabase 클라우드 동기화 State
+  const [cloudSyncStatus, setCloudSyncStatus] = useState('idle'); // 'idle' | 'syncing' | 'synced' | 'error'
+  const [cloudServerCount, setCloudServerCount] = useState(0);
+  const [cloudSyncMsg, setCloudSyncMsg] = useState('');
+
+  // Supabase 서버와 1만 단어장 AI 재생성 데이터 양방향 동기화
+  const syncDictionaryWithCloud = async (forceUploadAllLocal = false) => {
+    if (!supabase) return;
+    setCloudSyncStatus('syncing');
+    setCloudSyncMsg(forceUploadAllLocal ? '내 PC 재생성 단어 전체를 서버에 업로드 중...' : '서버 최신 재생성 단어 동기화 중...');
+
+    try {
+      const activeStudyLang = studyLang || 'id';
+      const activeUserLang = userLang || 'ko';
+
+      // 1. 서버에서 공용 AI 재생성 단어 목록 조회
+      const fetchRes = await fetchDictOverridesFromSupabase(activeUserLang, activeStudyLang);
+      const remoteMap = fetchRes.success ? (fetchRes.overridesMap || {}) : {};
+
+      // 2. 현재 브라우저 로컬 오버라이드 로드
+      let localMap = {};
+      try {
+        const saved = localStorage.getItem('inko_dict_overrides');
+        localMap = saved ? JSON.parse(saved) : {};
+      } catch (e) {
+        localMap = {};
+      }
+
+      // 3. 병합 (서버 데이터 바탕 위에 로컬 최신 데이터 유지)
+      const mergedMap = { ...remoteMap, ...localMap };
+      if (Object.keys(mergedMap).length > 0) {
+        setDictOverrides(mergedMap);
+        localStorage.setItem('inko_dict_overrides', JSON.stringify(mergedMap));
+      }
+
+      let finalServerCount = Object.keys(remoteMap).length;
+
+      // 4. [관리자 전용] 내 PC에 이미 재생성되어 있던 로컬 단어들을 서버로 자동 업로드
+      if (isAdmin) {
+        const wordsToUpload = Object.entries(localMap)
+          .filter(([key, val]) => {
+            if (!val || !val.word) return false;
+            if (forceUploadAllLocal) return true;
+            // 아직 서버에 없는 기존 로컬 재생성 단어만 자동 업로드
+            return !remoteMap[key];
+          })
+          .map(([, val]) => val);
+
+        if (wordsToUpload.length > 0) {
+          const uploadRes = await uploadDictOverridesToSupabase(wordsToUpload, activeUserLang, activeStudyLang);
+          if (uploadRes.success) {
+            finalServerCount = Object.keys({ ...remoteMap, ...localMap }).length;
+            setCloudServerCount(finalServerCount);
+            setCloudSyncStatus('synced');
+            setCloudSyncMsg(`서버 동기화 완료 (신규 ${uploadRes.uploadedCount}개 자동 업로드 · 전체 ${finalServerCount}개)`);
+            if (forceUploadAllLocal) {
+              alert(`☁️ 내 PC의 AI 재생성 단어 ${uploadRes.uploadedCount}개를 서버에 모두 업로드했습니다!\n이제 다른 기기에서 접속해도 방금 올린 최신 단어가 자동으로 표시됩니다.`);
+            }
+            return;
+          } else {
+            throw new Error(uploadRes.error || '서버 업로드 실패');
+          }
+        } else if (forceUploadAllLocal) {
+          alert('업로드할 로컬 AI 재생성 단어가 없습니다.');
+        }
+      }
+
+      setCloudServerCount(finalServerCount);
+      setCloudSyncStatus('synced');
+      setCloudSyncMsg(`서버 동기화 완료 (전 기기 공유 ${finalServerCount}개 반영됨)`);
+    } catch (err) {
+      console.error('클라우드 동기화 오류:', err);
+      setCloudSyncStatus('error');
+      setCloudSyncMsg(`동기화 오류: ${err.message || '서버 연결 실패'}`);
+      if (forceUploadAllLocal) {
+        alert(`❌ 서버 일괄 업로드 실패:\n${err.message || 'Supabase 연결 상태를 확인해주세요.'}`);
+      }
+    }
+  };
+
   // 로컬 단어장 목록 로드
   const refreshLocalWords = async () => {
     try {
@@ -87,6 +174,7 @@ const Dictionary = () => {
 
   useEffect(() => {
     refreshLocalWords();
+    syncDictionaryWithCloud(false);
 
     const handleOverridesUpdate = () => {
       try {
@@ -105,7 +193,7 @@ const Dictionary = () => {
       window.removeEventListener('dict_overrides_updated', handleOverridesUpdate);
       window.removeEventListener('storage', handleOverridesUpdate);
     };
-  }, []);
+  }, [userLang, studyLang, isAdmin]);
 
   // AI 재생성 오버라이드 및 CSV 신규 단어가 실시간으로 반영된 통합 단어 풀
   const effectiveWords = useMemo(() => {
@@ -335,6 +423,7 @@ const Dictionary = () => {
     let successCount = 0;
     let lastRegenUsage = null;
     const newOverrides = { ...dictOverrides };
+    const regeneratedBatchForCloud = [];
 
     try {
       for (let i = 0; i < targetWords.length; i++) {
@@ -356,11 +445,14 @@ const Dictionary = () => {
           }
 
           const cleanKey = normalizeWord(item.word);
-          newOverrides[cleanKey] = {
+          const enrichedEntry = {
             ...regenerated,
+            category_id: item.category_id || selectedCatId || 'all',
             isAiRegenerated: true,
             regeneratedAt: new Date().toISOString()
           };
+          newOverrides[cleanKey] = enrichedEntry;
+          regeneratedBatchForCloud.push(enrichedEntry);
 
           // 로컬 단어장(IndexedDB)에도 동기화
           const existing = existingWordMap.get(cleanKey);
@@ -378,6 +470,24 @@ const Dictionary = () => {
       // 화면에 즉각 반영하기 위해 State 및 localStorage 업데이트
       setDictOverrides(newOverrides);
       localStorage.setItem('inko_dict_overrides', JSON.stringify(newOverrides));
+
+      // [관리자 전용] 재생성 완료된 단어들을 Supabase 서버에 자동 업로드하여 전 기기 즉시 반영
+      if (isAdmin && supabase && regeneratedBatchForCloud.length > 0) {
+        setCloudSyncStatus('syncing');
+        const cloudRes = await uploadDictOverridesToSupabase(
+          regeneratedBatchForCloud,
+          userLang || 'ko',
+          studyLang || 'id'
+        );
+        if (cloudRes.success) {
+          setCloudServerCount(prev => Math.max(prev, Object.keys(newOverrides).length));
+          setCloudSyncStatus('synced');
+          setCloudSyncMsg(`방금 재생성한 ${cloudRes.uploadedCount}개 서버 자동 업로드 완료`);
+        } else {
+          setCloudSyncStatus('error');
+          setCloudSyncMsg(`자동 업로드 실패: ${cloudRes.error || '서버 오류'}`);
+        }
+      }
 
       await refreshLocalWords();
       setSelectedOfflineIds(new Set());
@@ -436,16 +546,36 @@ const Dictionary = () => {
       const cleanKey = normalizeWord(item.word);
       
       // 1. 사전 화면에 즉시 표시되도록 오버라이드 State와 localStorage 갱신
+      const enrichedSingle = {
+        ...regenerated,
+        category_id: item.category_id || selectedCatId || 'all',
+        isAiRegenerated: true,
+        regeneratedAt: new Date().toISOString()
+      };
       const newOverrides = {
         ...dictOverrides,
-        [cleanKey]: {
-          ...regenerated,
-          isAiRegenerated: true,
-          regeneratedAt: new Date().toISOString()
-        }
+        [cleanKey]: enrichedSingle
       };
       setDictOverrides(newOverrides);
       localStorage.setItem('inko_dict_overrides', JSON.stringify(newOverrides));
+
+      // [관리자 전용] 단일 재생성 완료 즉시 Supabase 서버에 자동 업로드 (전 기기 반영)
+      if (isAdmin && supabase) {
+        setCloudSyncStatus('syncing');
+        const cloudRes = await uploadDictOverridesToSupabase(
+          [enrichedSingle],
+          userLang || 'ko',
+          item.study_lang || studyLang || 'id'
+        );
+        if (cloudRes.success) {
+          setCloudServerCount(prev => Math.max(prev, Object.keys(newOverrides).length));
+          setCloudSyncStatus('synced');
+          setCloudSyncMsg(`'${item.word}' 서버 자동 업로드 완료`);
+        } else {
+          setCloudSyncStatus('error');
+          setCloudSyncMsg(`자동 업로드 실패: ${cloudRes.error || '서버 오류'}`);
+        }
+      }
 
       // 2. 단어장 DB(IndexedDB)에도 동시 저장/업데이트
       const existing = existingWordMap.get(cleanKey);
@@ -485,6 +615,9 @@ const Dictionary = () => {
       delete newOverrides[cleanKey];
       setDictOverrides(newOverrides);
       localStorage.setItem('inko_dict_overrides', JSON.stringify(newOverrides));
+      if (isAdmin && supabase) {
+        deleteDictOverrideFromSupabase(item.word, userLang || 'ko', item.study_lang || studyLang || 'id');
+      }
       alert(t('dict_msg_reset_done', { word: item.word }));
     }
   };
@@ -574,6 +707,66 @@ const Dictionary = () => {
           {t('dict_goto_my_words')} <ArrowRight size={16} />
         </button>
       </div>
+
+      {/* [관리자 전용] 1만 단어장 클라우드 자동 동기화 상태 및 일괄 업로드 바 */}
+      {isAdmin && supabase && (
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '0.8rem',
+          padding: '0.85rem 1.2rem',
+          marginBottom: '1.2rem',
+          borderRadius: '18px',
+          background: cloudSyncStatus === 'error' ? '#fef2f2' : 'linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%)',
+          border: cloudSyncStatus === 'error' ? '1.5px solid #fecaca' : '1.5px solid #c7d2fe',
+          boxShadow: '0 4px 12px rgba(99, 102, 241, 0.06)'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', fontWeight: '800', color: cloudSyncStatus === 'error' ? '#dc2626' : '#3730a3' }}>
+            {cloudSyncStatus === 'syncing' ? (
+              <Loader2 size={16} className="spin" />
+            ) : (
+              <Cloud size={17} color={cloudSyncStatus === 'error' ? '#dc2626' : '#4f46e5'} />
+            )}
+            <span>
+              [관리자 자동 동기화] {cloudSyncMsg || `서버 공유 ${cloudServerCount}개 · 재생성 시 전 기기 자동 반영`}
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <button
+              onClick={() => syncDictionaryWithCloud(false)}
+              disabled={cloudSyncStatus === 'syncing'}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '5px',
+                padding: '0.45rem 0.9rem', borderRadius: '12px',
+                border: '1.5px solid #c7d2fe', background: '#fff', color: '#4338ca',
+                fontSize: '0.78rem', fontWeight: '800', cursor: cloudSyncStatus === 'syncing' ? 'default' : 'pointer'
+              }}
+            >
+              <RefreshCw size={13} className={cloudSyncStatus === 'syncing' ? 'spin' : ''} />
+              서버 새로고침
+            </button>
+            <button
+              onClick={() => syncDictionaryWithCloud(true)}
+              disabled={cloudSyncStatus === 'syncing' || Object.keys(dictOverrides).length === 0}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '5px',
+                padding: '0.45rem 0.95rem', borderRadius: '12px',
+                border: 'none',
+                background: Object.keys(dictOverrides).length === 0 ? '#cbd5e1' : 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+                color: '#fff', fontSize: '0.78rem', fontWeight: '900',
+                cursor: (cloudSyncStatus === 'syncing' || Object.keys(dictOverrides).length === 0) ? 'default' : 'pointer',
+                boxShadow: '0 2px 8px rgba(79, 70, 229, 0.25)'
+              }}
+            >
+              <CloudUpload size={14} />
+              내 PC 재생성 단어 전체 업로드 ({Object.keys(dictOverrides).length}개)
+            </button>
+          </div>
+        </div>
+      )}
 
       <div style={{ display: 'grid', gap: '1.5rem' }}>
         {/* 사전 실시간 검색 바 */}
