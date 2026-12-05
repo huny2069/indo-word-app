@@ -10430,5 +10430,3526 @@
     "updated_at": "2026-12-05T04:03:30.646Z",
     "isAiRegenerated": true,
     "regeneratedAt": "2026-12-05T04:03:30.646Z"
+  },
+  "berdengar": {
+    "id": "word_1787138733781_9inmw",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "berdengar",
+    "meaning": "들리다, 소리가 나다",
+    "pos": "동사",
+    "root": "dengar",
+    "affix_logic": "어근 'dengar'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'dengar'(듣다)에 상태나 행위의 소유/유발을 나타내는 접사 'ber-'가 결합된 형태입니다. 문법적으로는 자동사로 기능하며, 주어가 소리를 내어 들리게 하는 상태를 나타냅니다.",
+    "synonym": "terdengar (들리다)",
+    "antonym": "",
+    "context": "주로 소리나 음악 등이 귀에 감지되어 들릴 때 사용하는 표현입니다. 일상 대화나 공식적인 자리 모두에서 소리의 청취 여부를 말할 때 자연스럽게 쓰입니다.",
+    "caution": "인도네시아어에서 '듣다'라는 능동적 행위는 보통 'mendengar'를 쓰며, 'berdengar'는 소리가 주체가 되어 '들리는' 상태를 나타낼 때 드물게 쓰입니다. 일상 회화에서는 주로 수동/가능의 의미를 담은 'terdengar'를 훨씬 더 많이 사용하므로 주의하세요.",
+    "related": "1타 강사 꿀팁: 'dengar(듣다)'라는 어근에 접사 'ber-'가 붙은 형태입니다. 내가 직접 귀를 기울여 듣는 것은 'mendengar', 소리가 저절로 들려오는 것은 'terdengar'나 'berdengar'로 구분해서 기억하면 완벽합니다!",
+    "example_formal": "Suara itu terdengar sangat jelas dari sini.",
+    "example_formal_kr": "그 소리가 여기서 아주 선명하게 들립니다.",
+    "example_casual": "Suaranya kok nggak berdengar ya?",
+    "example_casual_kr": "소리가 왜 안 들리지?",
+    "word_breakdown": [
+      {
+        "word": "Suara",
+        "meaning": "소리"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "terdengar",
+        "meaning": "들리다"
+      },
+      {
+        "word": "sangat",
+        "meaning": "매우"
+      },
+      {
+        "word": "jelas",
+        "meaning": "선명한, 분명한"
+      },
+      {
+        "word": "dari",
+        "meaning": "~로부터, 에서"
+      },
+      {
+        "word": "sini",
+        "meaning": "여기"
+      },
+      {
+        "word": "Suaranya",
+        "meaning": "그 소리가"
+      },
+      {
+        "word": "kok",
+        "meaning": "왜, 어째서 (의외의 뉘앙스)"
+      },
+      {
+        "word": "nggak",
+        "meaning": "~않다 (구어체)"
+      },
+      {
+        "word": "berdengar",
+        "meaning": "들리다"
+      },
+      {
+        "word": "ya",
+        "meaning": "~지, ~네 (어조사)"
+      }
+    ],
+    "pronunciation": "브르등아르",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:05:14.518Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:05:14.518Z"
+  },
+  "mendengar": {
+    "id": "word_1787138733781_1yq93",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "mendengar",
+    "meaning": "듣다, 청취하다",
+    "pos": "동사",
+    "root": "dengar",
+    "affix_logic": "어근 'dengar'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'dengar'는 모음이나 유성음(d)으로 시작하므로, meN- 접사가 'men-' 형태로 결합하여 'mendengar'가 완성되었습니다. 이는 단어의 발음과 가독성을 부드럽게 만들어주는 인도네시아어의 대표적인 형태론적 결합 규칙입니다.",
+    "synonym": "mendengarkan (경청하다)",
+    "antonym": "mengabaikan (무시하다)",
+    "context": "일상 대화나 공식적인 자리 모두에서 소리나 뉴스, 타인의 말을 귀담아 듣는 상황에 폭넓게 쓰입니다.",
+    "caution": "명령형이나 목적어가 붙을 때는 보통 파생 동사인 'mendengarkan(경청하다, ~을 듣다)'을 더 자주 사용하므로 이 둘의 미세한 뉘앙스 차이를 구분해야 합니다.",
+    "related": "어근 'dengar' 앞에 능동태 접사 'meN-'이 붙어 'mendengar'가 되었습니다. 명사형인 'pendengar(청취자)'와 함께 외우면 어휘력이 배가 됩니다!",
+    "example_formal": "Saya mendengarkan penjelasan dari guru dengan seksama.",
+    "example_formal_kr": "저는 선생님의 설명을 주의 깊게 듣습니다.",
+    "example_casual": "Aku dengar kabar itu kemarin.",
+    "example_casual_kr": "나 어제 그 소식 들었어.",
+    "word_breakdown": [
+      {
+        "word": "Saya",
+        "meaning": "저, 나"
+      },
+      {
+        "word": "mendengarkan",
+        "meaning": "경청하다, 귀 기울여 듣다"
+      },
+      {
+        "word": "penjelasan",
+        "meaning": "설명"
+      },
+      {
+        "word": "dari",
+        "meaning": "~로부터, 의"
+      },
+      {
+        "word": "guru",
+        "meaning": "선생님"
+      },
+      {
+        "word": "dengan",
+        "meaning": "~와 함께, ~로"
+      },
+      {
+        "word": "seksama",
+        "meaning": "주의 깊게, 면밀히"
+      },
+      {
+        "word": "Aku",
+        "meaning": "나 (친근한 말)"
+      },
+      {
+        "word": "dengar",
+        "meaning": "듣다 (어근)"
+      },
+      {
+        "word": "kabar",
+        "meaning": "소식, 뉴스"
+      },
+      {
+        "word": "itu",
+        "meaning": "그, 저것"
+      },
+      {
+        "word": "kemarin",
+        "meaning": "어제"
+      }
+    ],
+    "pronunciation": "믄등아르",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:05:19.067Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:05:19.067Z"
+  },
+  "didengar": {
+    "id": "word_1787138733781_54kv3",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "didengar",
+    "meaning": "들리다, 청취되다 (수동태)",
+    "pos": "동사",
+    "root": "dengar",
+    "affix_logic": "어근 'dengar'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'dengar'에 수동태를 만드는 접두사 'di-'가 결합하여 'di- + dengar = didengar(듣다의 수동태: 들리다)' 형태의 파생동사가 되었습니다. 능동태 'mendengar'와 대조되는 수동태 문형에서 필수적으로 사용됩니다.",
+    "synonym": "terdengar (들리다)",
+    "antonym": "tidak didengar (들리지 않다)",
+    "context": "공식적인 발표나 회의 석상에서 어떤 소리나 의견이 상대방에게 '들려지다'라는 수동의 의미를 나타낼 때 주로 격식 있게 사용됩니다. 일상 회화에서는 보통 'terdengar'를 더 자주 씁니다.",
+    "caution": "능동태인 'mendengar(듣다)'와 형태 및 의미를 혼동하지 않도록 주의하세요. 'didengar'는 주어가 행동을 하는 것이 아니라 타인에 의해 '듣게 되다/들리다'라는 수동태입니다.",
+    "related": "어근 dengar(듣다) 앞에 수동접두사 di-가 붙어 '듣다'가 '들리다'로 바뀐다는 것을 기억하면 아주 쉽게 암기할 수 있습니다!",
+    "example_formal": "Suara itu didengar oleh semua peserta rapat.",
+    "example_formal_kr": "그 소리는 모든 회의 참석자들에게 들렸습니다.",
+    "example_casual": "Suara kamu enggak didengar dari sini.",
+    "example_casual_kr": "너 목소리 여기서 안 들려.",
+    "word_breakdown": [
+      {
+        "word": "Suara",
+        "meaning": "소리, 목소리"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "didengar",
+        "meaning": "들리다, 청취되다"
+      },
+      {
+        "word": "oleh",
+        "meaning": "~에 의해"
+      },
+      {
+        "word": "semua",
+        "meaning": "모든"
+      },
+      {
+        "word": "peserta",
+        "meaning": "참가자"
+      },
+      {
+        "word": "rapat.",
+        "meaning": "회의"
+      }
+    ],
+    "pronunciation": "디등아르",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:05:24.127Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:05:24.127Z"
+  },
+  "terdengar": {
+    "id": "word_1787138733781_mmpbk",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "terdengar",
+    "meaning": "들리다, 나도 모르게 들려오다, 청취되다",
+    "pos": "동사",
+    "root": "dengar",
+    "affix_logic": "어근 'dengar'에 기반한 동사, 형용사 파생 표현",
+    "grammar_rule": "어근 'dengar'(듣다)에 상태나 결과를 나타내는 수동/우발 접사 'ter-'가 결합하여 '저절로 들리게 된 상태'를 나타내는 자동사가 되었습니다. 별도의 행위자 없이 소리 자체가 주어로 올 때 주로 사용됩니다.",
+    "synonym": "kedengaran (들린다)",
+    "antonym": "terlihat (보이다)",
+    "context": "소리나 음향이 물리적으로 귀에 도달하여 우연히 혹은 자연스럽게 들릴 때 사용하는 일상적이고 자연스러운 표현입니다. 의도적으로 귀를 기울여 듣는 것이 아니라, 소리가 저절로 들려오는 상황에 최적화되어 있습니다.",
+    "caution": "의도적으로 '듣다'라는 의미의 'mendengar'와 혼동하지 마세요. 'terdengar'는 내 의지와 상관없이 소리가 '들려오는' 수동적/결과적 뉘앙스를 가집니다.",
+    "related": "어근 dengar(듣다) 앞에 ter- 접사가 붙으면 '저절로 ~되다'라는 우발적/가능의 의미가 완성됩니다. 소리가 내 귀에 꽂히듯 '들리다'로 기억하세요!",
+    "example_formal": "Suara musik itu terdengar dari ruang sebelah.",
+    "example_formal_kr": "그 음악 소리가 옆방에서 들립니다.",
+    "example_casual": "Suara kamu enggak terdengar jelas.",
+    "example_casual_kr": "너 목소리가 잘 안 들려.",
+    "word_breakdown": [
+      {
+        "word": "Suara",
+        "meaning": "소리, 목소리"
+      },
+      {
+        "word": "musik",
+        "meaning": "음악"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "terdengar",
+        "meaning": "들리다"
+      },
+      {
+        "word": "dari",
+        "meaning": "~로부터, 에서"
+      },
+      {
+        "word": "ruang",
+        "meaning": "방"
+      },
+      {
+        "word": "sebelah",
+        "meaning": "옆의, 이웃한"
+      },
+      {
+        "word": "kamu",
+        "meaning": "너"
+      },
+      {
+        "word": "enggak",
+        "meaning": "~아니다, 않다 (비격식)"
+      },
+      {
+        "word": "jelas",
+        "meaning": "분명한, 선명한"
+      }
+    ],
+    "pronunciation": "떨든가르",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:05:29.259Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:05:29.259Z"
+  },
+  "beringat": {
+    "id": "word_1787138733781_u09az",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "beringat",
+    "meaning": "조심하다, 마음을 가라앉히다, 자중하다, 기억을 되살리다",
+    "pos": "동사",
+    "root": "ingat",
+    "affix_logic": "어근 'ingat'에 기반한 동사 파생 표현",
+    "grammar_rule": "명사나 형용사, 동사 어근 'ingat'에 상태나 행위의 주체/유지를 나타내는 접두사 'ber-'가 결합하여 만들어진 자동사 파생 형태입니다. 'ber-' 접사가 붙으면서 '기억(ingat)을 지닌 상태로 있다'에서 '마음을 다잡다, 조심하다'라는 뜻으로 확장되었습니다.",
+    "synonym": "berhati-hati (조심하다)",
+    "antonym": "ceroboh (경솔한, 덜렁대는)",
+    "context": "주로 일상 대화나 진지한 조언을 할 때 상대방에게 경각심을 주거나 주의를 당부하는 상황에서 사용됩니다. 행동이나 결정을 내리기 전에 신중하게 생각하라는 의미를 담고 있습니다.",
+    "caution": "단순히 물리적인 위험을 피하는 조심(hati-hati)보다는, 마음가짐을 바르게 하고 실수나 방심을 경계하는 '자중'과 '성찰'의 뉘앙스가 강하므로 문맥에 맞게 잘 구별해서 써야 합니다.",
+    "related": "어근 'ingat(기억하다, 생각하다)' 앞에 접사 'ber-'가 붙어 '기억을 품다, 생각하는 상태가 되다'라는 원리에서 '조심하다, 자중하다'라는 뜻으로 발전했습니다. 'ingat'을 떠올리면 쉽게 암기할 수 있습니다!",
+    "example_formal": "Kita harus beringat dalam mengambil setiap keputusan penting.",
+    "example_formal_kr": "우리는 모든 중요한 결정을 내릴 때 조심해야 합니다.",
+    "example_casual": "Lu harus beringat supaya nggak salah langkah.",
+    "example_casual_kr": "너 실수 안 하려면 조심해야 해.",
+    "word_breakdown": [
+      {
+        "word": "Kita",
+        "meaning": "우리 (청자 포함)"
+      },
+      {
+        "word": "harus",
+        "meaning": "~해야 한다"
+      },
+      {
+        "word": "beringat",
+        "meaning": "조심하다"
+      },
+      {
+        "word": "dalam",
+        "meaning": "~에서, 안에서, ~할 때"
+      },
+      {
+        "word": "mengambil",
+        "meaning": "취하다, 가져오다"
+      },
+      {
+        "word": "setiap",
+        "meaning": "모든, 각각의"
+      },
+      {
+        "word": "keputusan",
+        "meaning": "결정"
+      },
+      {
+        "word": "penting.",
+        "meaning": "중요한"
+      },
+      {
+        "word": "Lu",
+        "meaning": "너 (비격식)"
+      },
+      {
+        "word": "harus",
+        "meaning": "~해야 한다"
+      },
+      {
+        "word": "beringat",
+        "meaning": "자중하다, 조심하다"
+      },
+      {
+        "word": "supaya",
+        "meaning": "~하도록"
+      },
+      {
+        "word": "nggak",
+        "meaning": "~않다 (구어체 부정)"
+      },
+      {
+        "word": "salah",
+        "meaning": "틀린, 잘못된"
+      },
+      {
+        "word": "langkah.",
+        "meaning": "걸음, 조치"
+      }
+    ],
+    "pronunciation": "브링앗",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:05:39.808Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:05:39.808Z"
+  },
+  "mengingat": {
+    "id": "word_1787138733781_51g77",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "mengingat",
+    "meaning": "~을 고려하여, ~라는 점을 생각하면, 기억하다",
+    "pos": "동사",
+    "root": "ingat",
+    "affix_logic": "어근 'ingat'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'ingat'은 모음으로 시작하므로 meN- 접사가 결합할 때 비음 규칙에 따라 'meng-'으로 변형되어 'mengingat'이 됩니다. 타동사로서 목적어를 바로 취하며, 문두에 와서 '~라는 점을 고려할 때'라는 부사절을 이끄는 전치사구 역할로도 자주 쓰입니다.",
+    "synonym": "memperhatikan ( 주목하다, 고려하다 )",
+    "antonym": "mengabaikan (무시하다)",
+    "context": "공식적인 발표나 비즈니스 상황에서 어떤 상황이나 이유를 '고려하여(전치사적 의미)' 판단을 내릴 때 자주 쓰이며, 일상 대화에서는 상대방의 상황을 '생각하여' 배려할 때도 사용됩니다.",
+    "caution": "단순히 '기억하다'라는 뜻의 mengingat 외에도 문맥에 따라 '~을 염두에 두고, ~라는 점을 감안할 때'라는 전치사적 접속 표현으로 아주 많이 쓰이므로 문장 전체의 흐름을 파악해야 합니다.",
+    "related": "어근 'ingat(기억하다)' 앞에 능동접사 meN-이 붙어 타동사가 되었으며, 뒤에 -an이 붙으면 'peringatan(경고, 기념)'이라는 명사가 됩니다. 'ingat' 하나만 외워두면 파생어 확장이 아주 쉬워요!",
+    "example_formal": "Mengingat cuaca yang buruk, penerbangan ditunda.",
+    "example_formal_kr": "나쁜 날씨를 고려하여, 항공편이 연기되었습니다.",
+    "example_casual": "Mengingat kamu sibuk, aku enggak jadi minta bantuan.",
+    "example_casual_kr": "네가 바쁘다는 걸 생각해서, 나 도움 안 요청하기로 했어.",
+    "word_breakdown": [
+      {
+        "word": "Mengingat",
+        "meaning": "고려하여"
+      },
+      {
+        "word": "cuaca",
+        "meaning": "날씨"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는"
+      },
+      {
+        "word": "buruk,",
+        "meaning": "나쁜,"
+      },
+      {
+        "word": "penerbangan",
+        "meaning": "항공편"
+      },
+      {
+        "word": "ditunda.",
+        "meaning": "연기되었습니다."
+      }
+    ],
+    "pronunciation": "므로닝앗",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:05:44.093Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:05:44.094Z"
+  },
+  "diingat": {
+    "id": "word_1787138733781_rn1aw",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "diingat",
+    "meaning": "기억되다, 생각나다 (수동태)",
+    "pos": "동사",
+    "root": "ingat",
+    "affix_logic": "어근 'ingat'에 기반한 동사 파생 표현",
+    "grammar_rule": "인도네시아어 수동태 접사 'di-'가 어근 동사 'ingat' 앞에 결합하여 타동사의 수동태 형태를 완성합니다. 능동태 형태인 'mengingat(기억하다)'의 목적어가 수동태 문장의 주어로 이동하면서 'di- + 어근' 형태로 전환되는 표준적인 파생 메커니즘을 따릅니다.",
+    "synonym": "dikenang (기억되다, 추억되다)",
+    "antonym": "dilupakan (잊혀지다)",
+    "context": "주로 공식적인 발표, 교육적 환경, 또는 감동적인 상황에서 누군가에 의해 어떤 사실이나 조언이 '마음에 새겨지거나 기억되는' 수동적 상황을 나타낼 때 사용됩니다.",
+    "caution": "능동태 동사 'mengingat(기억하다)'과 형태 및 주어의 입장이 완전히 달라지므로 문맥상 행위의 주체와 대상이 뒤바뀌지 않도록 주의해야 합니다.",
+    "related": "수동접사 di-가 붙어 '기억하다(mengingat)'가 '기억되다(diingat)'로 바뀐 형태입니다. 'ingat' 어근 하나만 알면생성되는 파생어(mengingat, diingat, peringatan 등)를 한 번에 정복할 수 있습니다!",
+    "example_formal": "Pesan dari guru harus selalu diingat oleh para siswa.",
+    "example_formal_kr": "선생님의 말씀은 학생들이 항상 기억해야 합니다.",
+    "example_casual": "Nasihatmu selalu diingat sama aku.",
+    "example_casual_kr": "네 조언은 내가 항상 기억하고 있어.",
+    "word_breakdown": [
+      {
+        "word": "Pesan",
+        "meaning": "메시지, 말씀, 조언"
+      },
+      {
+        "word": "dari",
+        "meaning": "~로부터, 의"
+      },
+      {
+        "word": "guru",
+        "meaning": "선생님"
+      },
+      {
+        "word": "harus",
+        "meaning": "~해야 한다"
+      },
+      {
+        "word": "selalu",
+        "meaning": "항상, 늘"
+      },
+      {
+        "word": "diingat",
+        "meaning": "기억되다"
+      },
+      {
+        "word": "oleh",
+        "meaning": "~에 의해"
+      },
+      {
+        "word": "para",
+        "meaning": "복수 접두사 (~들)"
+      },
+      {
+        "word": "siswa",
+        "meaning": "학생"
+      },
+      {
+        "word": "Nasihatmu",
+        "meaning": "너의 조언"
+      },
+      {
+        "word": "selalu",
+        "meaning": "항상, 늘"
+      },
+      {
+        "word": "diingat",
+        "meaning": "기억되다"
+      },
+      {
+        "word": "sama",
+        "meaning": "~와, ~에게 (~에 의해의 구어체 표현)"
+      },
+      {
+        "word": "aku",
+        "meaning": "나"
+      }
+    ],
+    "pronunciation": "디잉앗",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:05:48.364Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:05:48.364Z"
+  },
+  "teringat": {
+    "id": "word_1787138733781_o9edb",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "teringat",
+    "meaning": "문득 생각나다, 나도 모르게 기억나다, 떠오르다",
+    "pos": "동사",
+    "root": "ingat",
+    "affix_logic": "어근 'ingat'에 기반한 동사, 형용사 파생 표현",
+    "grammar_rule": "어근 ingat(기억하다)에 결과나 우연성을 나타내는 접두사 ter-가 결합한 파생 동사입니다. ter- 접사는 의도치 않게 어떤 상태에 도달하거나 우발적으로 행위가 일어났음을 나타내는 문법적 기능을 합니다.",
+    "synonym": "terkenang (추억되다, 회상되다)",
+    "antonym": "terlupakan (잊혀진)",
+    "context": "과거의 일이나 사람이 의도하지 않았는데 우연히 머릿속에 떠오를 때 사용하는 일상적이고 감성적인 표현입니다. 주로 회상에 잠기거나 그리움을 느낄 때 자주 쓰입니다.",
+    "caution": "의도적으로 무엇을 기억해 내려 애쓰는 능동적인 행위가 아니라, 무언가 계기로 인해 '저절로 생각나는' 수동적/무의식적 상태를 나타내므로 주의해야 합니다. 능동적으로 기억할 때는 동사 'mengingat'이나 'ingat'을 씁니다.",
+    "related": "1타 강사 암기 팁! 접두사 ter-는 '우연히, 저절로'라는 뜻을 더해줍니다. 기본 단어 ingat(기억하다) 앞에 ter-가 붙어 '저절로 기억이 튀어나오다' 즉 '문득 생각나다'가 되는 원리입니다. '터(ter-)! 기억(ingat)이 터져 나오네!'로 암기하세요!",
+    "example_formal": "Saya teringat akan masa lalu ketika melihat foto itu.",
+    "example_formal_kr": "그 사진을 볼 때 나는 과거의 시절이 문득 생각났다.",
+    "example_casual": "Teringat masa kecilku waktu main di kampung.",
+    "example_casual_kr": "시골에서 놀던 내 어릴 적 시절이 문득 떠오르네.",
+    "word_breakdown": [
+      {
+        "word": "Saya",
+        "meaning": "나, 저는"
+      },
+      {
+        "word": "teringat",
+        "meaning": "문득 생각났다"
+      },
+      {
+        "word": "akan",
+        "meaning": "~에 대하여"
+      },
+      {
+        "word": "masa",
+        "meaning": "시기, 때"
+      },
+      {
+        "word": "lalu",
+        "meaning": "지난, 지나간"
+      },
+      {
+        "word": "ketika",
+        "meaning": "~할 때"
+      },
+      {
+        "word": "melihat",
+        "meaning": "보다"
+      },
+      {
+        "word": "foto",
+        "meaning": "사진"
+      },
+      {
+        "word": "itu",
+        "meaning": "그, 저"
+      },
+      {
+        "word": "Teringat",
+        "meaning": "문득 떠오르다"
+      },
+      {
+        "word": "masa",
+        "meaning": "시기"
+      },
+      {
+        "word": "kecilku",
+        "meaning": "나의 어린 시절"
+      },
+      {
+        "word": "waktu",
+        "meaning": "~할 때, 시간"
+      },
+      {
+        "word": "main",
+        "meaning": "놀다"
+      },
+      {
+        "word": "di",
+        "meaning": "~에서"
+      },
+      {
+        "word": "kampung",
+        "meaning": "시골, 고향 동네"
+      }
+    ],
+    "pronunciation": "뜨링앗",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:05:52.709Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:05:52.709Z"
+  },
+  "berjanji": {
+    "id": "word_1787138733781_3tnc7",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "berjanji",
+    "meaning": "약속하다",
+    "pos": "동사",
+    "root": "janji",
+    "affix_logic": "어근 'janji'에 기반한 동사 파생 표현",
+    "grammar_rule": "명사 어근 'janji(약속)'에 주어의 행위나 상태를 나타내는 동사 파생 접사 'ber-'가 결합하여 '~한 상태에 있다, ~을 행하다'라는 의미의 자동사 'berjanji(약속하다)'가 만들어졌습니다.",
+    "synonym": "berkomitmen (약속하다, 전념하다)",
+    "antonym": "mengingkari (약속을 어기다)",
+    "context": "비즈니스 미팅, 공식적인 계약, 혹은 일상적인 친구 관계 등 신뢰와 약속이 필요한 모든 상황에서 널리 쓰입니다. 진중한 태도로 자신의 의지를 상대방에게 전달할 때 아주 적합한 표현입니다.",
+    "caution": "회화체나 친한 사이에서는 앞에 붙은 접사 'ber-'를 생략하고 단순히 'janji'만 사용하여 '약속해!'라는 뜻으로 자주 쓰이므로 문맥에 따라 형태를 유연하게 파악해야 합니다.",
+    "related": "명사회인 'janji(약속)' 앞에 상태나 행동을 나타내는 접사 'ber-'가 붙어 '약속을 하다'라는 동사가 되었다고 연상하면 아주 쉽게 외워집니다. 명사형인 'perjanjian(계약, 협정)'과 함께 세트로 외워두면 어휘력이 단숨에 폭발합니다!",
+    "example_formal": "Saya berjanji akan datang tepat waktu besok.",
+    "example_formal_kr": "저는 내일 제시간에 오겠다고 약속합니다.",
+    "example_casual": "Aku janji bakal traktir kamu.",
+    "example_casual_kr": "너한테 한턱내겠다고 약속할게.",
+    "word_breakdown": [
+      {
+        "word": "Saya",
+        "meaning": "저, 나"
+      },
+      {
+        "word": "berjanji",
+        "meaning": "약속하다"
+      },
+      {
+        "word": "akan",
+        "meaning": "~할 것이다"
+      },
+      {
+        "word": "datang",
+        "meaning": "오다"
+      },
+      {
+        "word": "tepat",
+        "meaning": "정각의, 알맞은"
+      },
+      {
+        "word": "waktu",
+        "meaning": "시간"
+      },
+      {
+        "word": "besok",
+        "meaning": "내일"
+      },
+      {
+        "word": "janji",
+        "meaning": "어근: janji"
+      }
+    ],
+    "pronunciation": "브르잔지",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:05:57.446Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:05:57.446Z"
+  },
+  "berlihat": {
+    "id": "word_1787138733781_pfcvc",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "berlihat",
+    "meaning": "보이다, 시선이 향하다, 구경하는 상태에 있다",
+    "pos": "동사",
+    "root": "lihat",
+    "affix_logic": "어근 'lihat'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'lihat'(보다/보다의 대상)에 상태나 행동의 유무/주체적 상태를 나타내는 접사 'ber-'가 결합하여 '~한 상태를 가지다' 또는 '~처럼 보이다'라는 자동사적 의미의 파생어가 형성된 형태입니다. 현대 인도네시아어에서는 주로 'terlihat' 형태로 수동태적 느낌의 '눈에 띄다, 보이다'로 더 빈번하게 쓰입니다.",
+    "synonym": "tampak (보이다), kelihatan (눈에 띄다)",
+    "antonym": "tersembunyi (숨겨진)",
+    "context": "주로 어떤 상태나 모습이 눈에 띄거나 시각적으로 포착될 때, 또는 어떤 인상을 줄 때 사용되는 일상적이고 자연스러운 표현입니다.",
+    "caution": "주의할 점은 'berlihat'는 표준 인도네시아어에서 접사 규칙상 종종 'terlihat' 형태로 더 자주 쓰이며, 문맥에 따라 어색할 수 있으므로 'terlihat'나 'tampak'을 대체재로 기억하는 것이 좋습니다.",
+    "related": "1타 강사의 암기 팁! 어근 'lihat'(보다)에 접사 'ber-'가 붙어 '보이는 상태를 갖추다'라는 의미로 확장된 것입니다. 'terlihat'와 함께 세트로 외워두세요!",
+    "example_formal": "Pemandangan dari puncak gunung tersebut terlihat sangat indah.",
+    "example_formal_kr": "그 산 정상에서의 풍경이 매우 아름다워 보인다.",
+    "example_casual": "Bajumu terlihat keren banget hari ini!",
+    "example_casual_kr": "오늘 너 옷 진짜 멋져 보인다!",
+    "word_breakdown": [
+      {
+        "word": "Pemandangan",
+        "meaning": "풍경"
+      },
+      {
+        "word": "dari",
+        "meaning": "~에서"
+      },
+      {
+        "word": "puncak",
+        "meaning": "정상"
+      },
+      {
+        "word": "gunung",
+        "meaning": "산"
+      },
+      {
+        "word": "tersebut",
+        "meaning": "그"
+      },
+      {
+        "word": "terlihat",
+        "meaning": "보이다"
+      },
+      {
+        "word": "sangat",
+        "meaning": "매우"
+      },
+      {
+        "word": "indah.",
+        "meaning": "아름다운"
+      },
+      {
+        "word": "Bajumu",
+        "meaning": "너의 옷"
+      },
+      {
+        "word": "terlihat",
+        "meaning": "보이다"
+      },
+      {
+        "word": "keren",
+        "meaning": "멋진"
+      },
+      {
+        "word": "banget",
+        "meaning": "아주, 정말"
+      },
+      {
+        "word": "hari",
+        "meaning": "날"
+      },
+      {
+        "word": "ini!",
+        "meaning": "오늘"
+      }
+    ],
+    "pronunciation": "[벌리핫]",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:02.182Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:02.182Z"
+  },
+  "melihat": {
+    "id": "word_1787138733781_9dw38",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "melihat",
+    "meaning": "보다, 구경하다, 시선을 행하다",
+    "pos": "동사",
+    "root": "lihat",
+    "affix_logic": "어근 'lihat'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'lihat'에 능동태 주어의 행위를 나타내는 접두사 'me-'가 결합하여 타동사 'melihat'가 되었습니다. 자음 l로 시작하는 어근은 'me-' 접사가 그대로 붙어 형태 변화 없이 발음됩니다.",
+    "synonym": "menonton (구경하다, 시청하다), memandang (바라보다)",
+    "antonym": "menutup mata (눈을 감다), mengabaikan (무시하다)",
+    "context": "일상 대화, 비즈니스, 여행 등 시각적으로 무언가를 인지하거나 관찰하는 모든 상황에서 가장 기본적이고 널리 쓰이는 격식 및 비격식 표현입니다.",
+    "caution": "어근 'lihat' 앞에 능동태 접사 'me-'가 붙을 때, l로 시작하는 어근은 탈락이나 비음화 없이 그대로 'melihat'가 됩니다. 단, 대상을 직접 주시하는 것 외에도 '상황을 파악하다'라는 추상적 의미로도 쓰이니 문맥을 잘 살펴야 합니다.",
+    "related": "1타 강사의 암기 비법: '물리'학을 '핫'하게 'melihat(본다)'라고 외워보세요! 눈으로 직접 보고 관찰하는 물리적 행위를 연상하면 절대 잊어버리지 않습니다.",
+    "example_formal": "Saya melihat pemandangan yang indah dari jendela.",
+    "example_formal_kr": "저는 창밖에서 아름다운 풍경을 봅니다.",
+    "example_casual": "Aku lihat kamu kemarin di mall.",
+    "example_casual_kr": "나 어제 쇼핑몰에서 너 봤어.",
+    "word_breakdown": [
+      {
+        "word": "Saya",
+        "meaning": "저, 나"
+      },
+      {
+        "word": "melihat",
+        "meaning": "보다"
+      },
+      {
+        "word": "pemandangan",
+        "meaning": "풍경"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는 (관계대명사)"
+      },
+      {
+        "word": "indah",
+        "meaning": "아름다운"
+      },
+      {
+        "word": "dari",
+        "meaning": "~로부터, 에서"
+      },
+      {
+        "word": "jendela.",
+        "meaning": "창문"
+      },
+      {
+        "word": "Aku",
+        "meaning": "나 (친근한 말)"
+      },
+      {
+        "word": "lihat",
+        "meaning": "보다 (어근, 구어체에서 접사 생략)"
+      },
+      {
+        "word": "kamu",
+        "meaning": "너"
+      },
+      {
+        "word": "kemarin",
+        "meaning": "어제"
+      },
+      {
+        "word": "di",
+        "meaning": "~에서"
+      },
+      {
+        "word": "mall.",
+        "meaning": "쇼핑몰"
+      }
+    ],
+    "pronunciation": "[믈리핫]",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:05.357Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:05.358Z"
+  },
+  "dilihat": {
+    "id": "word_1787138733781_wntp5",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "dilihat",
+    "meaning": "보여지다, 목격되다, 간주되다",
+    "pos": "동사",
+    "root": "lihat",
+    "affix_logic": "어근 'lihat'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'lihat(보다)'에 수동태를 만드는 접두사 'di-'가 결합하여 파생된 수동동사입니다. 인도네시아어의 수동태 접사 'di-'는 행위의 대상이 주어가 되는 문장을 만들 때 사용되며, 동사의 의미를 피동/수동으로 전환하는 핵심 문법 요소입니다.",
+    "synonym": "dipandang (바라보여지다), ditonton (관람되다)",
+    "antonym": "",
+    "context": "주어가 직접 보는 행위를 하는 것이 아니라, 제3자나 사물에 의해 '보여지는' 객관적 상황이나 수동적인 상태를 전달할 때 사용합니다. 공식적인 발표나 일상 대화 모두에서 폭넓게 쓰입니다.",
+    "caution": "행위의 주체(누가 보았는지)를 명시하고 싶을 때는 'oleh'를 붙여서 'dilihat oleh ~ (~에 의해 보여지다)' 형태로 써야 합니다. 능동태 'melihat'와 혼동하지 않도록 주의하세요.",
+    "related": "1타 강사 꿀팁: 인도네시아어 수동태의 핵심은 접두사 'di-'입니다! 능동태 어근 앞에 'di-'만 붙이면 '~당하다, ~되다'라는 수동의 마법이 걸립니다. 'lihat(보다)' + 'di-' = 'dilihat(보여지다)' 구조를 공식처럼 외우세요!",
+    "example_formal": "Pemandangan dari puncak gunung itu dapat dilihat dengan jelas saat cuaca cerah.",
+    "example_formal_kr": "날씨가 맑을 때 그 산 정상에서 경치가 선명하게 보입니다.",
+    "example_casual": "Foto itu sudah dilihat banyak orang di media sosial.",
+    "example_casual_kr": "그 사진은 소셜 미디어에서 이미 많은 사람들에게 보여졌어(많은 사람들이 봤어).",
+    "word_breakdown": [
+      {
+        "word": "Pemandangan",
+        "meaning": "경치, 풍경"
+      },
+      {
+        "word": "dari",
+        "meaning": "~로부터, 의"
+      },
+      {
+        "word": "puncak",
+        "meaning": "정상, 꼭대기"
+      },
+      {
+        "word": "gunung",
+        "meaning": "산"
+      },
+      {
+        "word": "itu",
+        "meaning": "그, 저"
+      },
+      {
+        "word": "dapat",
+        "meaning": "~할 수 있다"
+      },
+      {
+        "word": "dilihat",
+        "meaning": "보여지다"
+      },
+      {
+        "word": "dengan",
+        "meaning": "~와 함께, ~로"
+      },
+      {
+        "word": "jelas",
+        "meaning": "명확한, 선명한"
+      },
+      {
+        "word": "saat",
+        "meaning": "~할 때"
+      },
+      {
+        "word": "cuaca",
+        "meaning": "날씨"
+      },
+      {
+        "word": "cerah",
+        "meaning": "맑은, 화창한"
+      },
+      {
+        "word": "Foto",
+        "meaning": "사진"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "sudah",
+        "meaning": "이미, 벌써"
+      },
+      {
+        "word": "dilihat",
+        "meaning": "보여졌다"
+      },
+      {
+        "word": "banyak",
+        "meaning": "많은"
+      },
+      {
+        "word": "orang",
+        "meaning": "사람"
+      },
+      {
+        "word": "di",
+        "meaning": "~에"
+      },
+      {
+        "word": "media",
+        "meaning": "미디어"
+      },
+      {
+        "word": "sosial",
+        "meaning": "사회적인, 소셜"
+      }
+    ],
+    "pronunciation": "디리핫",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:12.482Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:12.482Z"
+  },
+  "terlihat": {
+    "id": "word_1787138733781_nd5fq",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "terlihat",
+    "meaning": "보이다, 눈에 띄다, 언뜻 보이다",
+    "pos": "동사",
+    "root": "lihat",
+    "affix_logic": "어근 'lihat'에 기반한 동사, 형용사 파생 표현",
+    "grammar_rule": "어근 'lihat(보다)'에 상태나 우연적 결과를 나타내는 접사 'ter-'가 결합하여 자동사 파생어가 되었습니다. 능동의 의미가 아닌, 주어의 상태나 자연스러운 시각적 노출을 나타내는 형태입니다.",
+    "synonym": "tampak (보이다), kelihatan (눈에 띄다)",
+    "antonym": "tersembunyi (숨겨진, 감춰진)",
+    "context": "시각적으로 어떤 대상이 눈에 들어오거나, 사람이나 사물의 상태·모습이 겉으로 드러나 보일 때 두루 쓰입니다. 일상 회화에서 상대방의 표정이나 기분을 말할 때(예: 슬퍼 보인다, 피곤해 보인다) 매우 자주 사용되는 필수 표현입니다.",
+    "caution": "단순히 '보다'라는 뜻의 능동사 'melihat'와 혼동하지 마세요. 'terlihat'는 의도치 않게 눈에 보이거나 상태가 드러나는 수동/자발의 의미를 가집니다.",
+    "related": "어근 'lihat(보다)'에 접사 'ter-'가 붙어 '저절로 보여지다'라는 상태를 나타냅니다. 'ter-' 접사의 '우연히, 저절로'라는 뉘앙스를 기억하면 암기가 훨씬 쉬워집니다!",
+    "example_formal": "Gunung itu terlihat jelas dari kejauhan.",
+    "example_formal_kr": "그 산은 멀리서도 선명하게 보입니다.",
+    "example_casual": "Mukamu terlihat lelah hari ini.",
+    "example_casual_kr": "너 오늘 얼굴이 피곤해 보여.",
+    "word_breakdown": [
+      {
+        "word": "Gunung",
+        "meaning": "산"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "terlihat",
+        "meaning": "보이다"
+      },
+      {
+        "word": "jelas",
+        "meaning": "선명한, 분명한"
+      },
+      {
+        "word": "dari",
+        "meaning": "~로부터"
+      },
+      {
+        "word": "kejauhan.",
+        "meaning": "멀리, 먼 곳"
+      }
+    ],
+    "pronunciation": "[뗠리핫]",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:20.043Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:20.043Z"
+  },
+  "berpilih": {
+    "id": "word_1787138733781_mx8pa",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "berpilih",
+    "meaning": "선택권을 가진, 가려 뽑는, 선택하는",
+    "pos": "동사",
+    "root": "pilih",
+    "affix_logic": "어근 'pilih'에 기반한 동사 파생 표현",
+    "grammar_rule": "명사나 어근 'pilih'에 접두사 'ber-'가 결합하여 동사로 파생된 형태입니다. 'ber-'는 상태를 유지하거나 행위를 수행함을 나타내는 접사로, 어근의 기본 의미를 살리면서 주어가 선택을 행하거나 선택권을 지닌 상태임을 나타내는 문법적 특징을 갖습니다.",
+    "synonym": "memilih (선택하다)",
+    "antonym": "berpasrah (모든 것을 맡기는, 순응하는)",
+    "context": "주로 공식적이거나 일반적인 문맥에서 '선택하다' 또는 '선택하는 상태에 있다'라는 의미로 사용됩니다. 일상 회화보다는 글이나 공식 석상에서 주어가 스스로 결정을 내리거나 선택권을 행사할 때 종종 등장합니다.",
+    "caution": "어근 'pilih'에 접두사 'ber-'가 결합된 형태입니다. 능동 의미의 타동사로 주로 쓰이는 'memilih'와 달리, 'berpilih'는 '선택하는 행위 자체를 하다' 혹은 '선택권을 갖다'라는 상태적 뉘앙스가 강하므로 문맥에 맞게 구별하여 사용해야 합니다.",
+    "related": "인도네시아어 핵심 어근인 pilih(선택)에 ber-가 붙으면 '선택하다, 고르다'라는 의미의 자동사적/상태적 표현이 됩니다. 명사형인 pilihan(선택, 선택사항)과 함께 외우면 어휘력이 단숨에 폭발합니다!",
+    "example_formal": "Masyarakat mempunyai hak untuk berpilih dalam pemilihan umum.",
+    "example_formal_kr": "국민은 총선거에서 선택할 권리를 가지고 있습니다.",
+    "example_casual": "Kita nggak bisa berpilih karena semuanya sudah ditentukan.",
+    "example_casual_kr": "모든 것이 이미 결정되었기 때문에 우리는 선택할 수가 없어.",
+    "word_breakdown": [
+      {
+        "word": "Masyarakat",
+        "meaning": "사회, 국민"
+      },
+      {
+        "word": "mempunyai",
+        "meaning": "가지다"
+      },
+      {
+        "word": "hak",
+        "meaning": "권리"
+      },
+      {
+        "word": "untuk",
+        "meaning": "~을 위하여, ~할"
+      },
+      {
+        "word": "berpilih",
+        "meaning": "선택하다, 선택권을 갖다"
+      },
+      {
+        "word": "dalam",
+        "meaning": "~안에서, ~에 있어서"
+      },
+      {
+        "word": "pemilihan",
+        "meaning": "선거, 선발"
+      },
+      {
+        "word": "umum.",
+        "meaning": "일반의, 공공의, 총-"
+      },
+      {
+        "word": "Kita",
+        "meaning": "우리 (듣는이 포함)"
+      },
+      {
+        "word": "nggak",
+        "meaning": "아니다, 않다 (구어체)"
+      },
+      {
+        "word": "bisa",
+        "meaning": "~할 수 있다"
+      },
+      {
+        "word": "berpilih",
+        "meaning": "선택하다"
+      },
+      {
+        "word": "karena",
+        "meaning": "~vì, ~때문에"
+      },
+      {
+        "word": "semuanya",
+        "meaning": "모든 것"
+      },
+      {
+        "word": "sudah",
+        "meaning": "이미, 벌써"
+      },
+      {
+        "word": "ditentukan.",
+        "meaning": "결정되다"
+      }
+    ],
+    "pronunciation": "버필리h",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:26.942Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:26.942Z"
+  },
+  "mempilih": {
+    "id": "word_1787138733781_5tz9i",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "mempilih",
+    "meaning": "선택하다, 뽑다, 선발하다",
+    "pos": "동사",
+    "root": "pilih",
+    "affix_logic": "어근 'pilih'에 기반한 동사 파생 표현",
+    "grammar_rule": "인도네시아어의 능동태 접사 규칙 중 'p'로 시작하는 어근에 'meN-'이 붙을 때, 첫소리 자음 'p'는 탈락하고 비음 'm'으로 대체되어 'mem-' 접두사가 완성되는 대표적인 규칙(p탈락 비음화 현상)이 적용된 파생 동사입니다.",
+    "synonym": "menyeleksi (선발하다, 선별하다)",
+    "antonym": "menolak (거절하다, 거부하다)",
+    "context": "선거에서 투표를 할 때, 물건이나 사람을 고를 때, 여러 대안 중 하나를 결정할 때 일상과 공식적인 자리 모두에서 매우 빈번하게 사용됩니다.",
+    "caution": "어근 'pilih'에 능동태 접사 'meN-'이 결합할 때, 첫소리 'p'가 비음화 규칙에 의해 탈락하고 'mem-'으로 바뀌어 'mempilih'가 된다는 점을 유의하세요. 발음 시 어말의 'h' 소리는 묵음처럼 부드럽게 처리됩니다.",
+    "related": "명사형인 'pemilihan'(선거, 선택)과 형용사형인 'pilihan'(선택된, 엄선된)을 함께 외우면 어휘력이 3배로 폭발합니다!",
+    "example_formal": "Para pemilih harus memilih pemimpin yang jujur dan bertanggung jawab.",
+    "example_formal_kr": "유권자들은 정직하고 책임감 있는 지도자를 선택해야 합니다.",
+    "example_casual": "Kamu mau pilih baju yang mana?",
+    "example_casual_kr": "너 어떤 옷 고를래?",
+    "word_breakdown": [
+      {
+        "word": "Para",
+        "meaning": "들 (복수를 나타내는 접두어)"
+      },
+      {
+        "word": "pemilih",
+        "meaning": "유권자, 선택하는 사람"
+      },
+      {
+        "word": "harus",
+        "meaning": "~해야 한다"
+      },
+      {
+        "word": "memilih",
+        "meaning": "선택하다, 뽑다"
+      },
+      {
+        "word": "pemimpin",
+        "meaning": "지도자, 리더"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는 (관계대명사)"
+      },
+      {
+        "word": "jujur",
+        "meaning": "정직한"
+      },
+      {
+        "word": "dan",
+        "meaning": "그리고"
+      },
+      {
+        "word": "bertanggung",
+        "meaning": "책임을 지다"
+      },
+      {
+        "word": "jawab.",
+        "meaning": "대답하다, 책임"
+      },
+      {
+        "word": "Kamu",
+        "meaning": "너"
+      },
+      {
+        "word": "mau",
+        "meaning": "~하고 싶다, ~할 것이다"
+      },
+      {
+        "word": "pilih",
+        "meaning": "고르다, 선택하다"
+      },
+      {
+        "word": "baju",
+        "meaning": "옷"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는"
+      },
+      {
+        "word": "mana?",
+        "meaning": "어느 것?"
+      }
+    ],
+    "pronunciation": "멤버-릴릿 (mĕm-pi-lih)",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:30.927Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:30.927Z"
+  },
+  "dipilih": {
+    "id": "word_1787138733781_9fv5c",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "dipilih",
+    "meaning": "선택되다, 뽑히다",
+    "pos": "동사",
+    "root": "pilih",
+    "affix_logic": "어근 'pilih'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'pilih(선택)'에 수동태를 만드는 접두사 'di-'가 결합하여 '선택되다'라는 의미의 수동태 동사 'dipilih'가 되었습니다. 행위의 주체를 나타낼 때는 전치사 'oleh(~에 의해)'를 뒤에 붙여 표현합니다.",
+    "synonym": "disaring (선발되다, 걸러지다)",
+    "antonym": "ditolak (거절당하다, 거부되다)",
+    "context": "면접, 선거, 경연 대회 등 공식적이거나 일상적인 상황에서 어떤 대상이 여러 대안 중에서 골라잡혀졌거나 당선되었을 때 수동태 형태로 사용됩니다.",
+    "caution": "능동태인 'memilih(선택하다)'와 수동태인 'dipilih(선택되다)'의 주어와 목적어 관계가 뒤바뀌므로 문장 구조를 짤 때 행위의 주체(oleh)와 대상의 위치를 혼동하지 않도록 주의해야 합니다.",
+    "related": "어근 'pilih' 앞에 수동태 접사 'di-'가 붙어 '~가 선택되다'라는 뜻이 완성됩니다. 'di-' 시리즈 수동태는 회화에서 정말 많이 쓰이므로 능동태와 짝을 지어 세트로 외우면 암기 효과가 2배가 됩니다!",
+    "example_formal": "Kandidat terbaik dipilih oleh dewan juri.",
+    "example_formal_kr": "최고의 후보자가 심사위원단에 의해 선택되었습니다.",
+    "example_casual": "Siapa yang dipilih untuk proyek ini?",
+    "example_casual_kr": "이 프로젝트에 누가 뽑혔어?",
+    "word_breakdown": [
+      {
+        "word": "Kandidat",
+        "meaning": "후보자"
+      },
+      {
+        "word": "terbaik",
+        "meaning": "최고의"
+      },
+      {
+        "word": "dipilih",
+        "meaning": "선택되다"
+      },
+      {
+        "word": "oleh",
+        "meaning": "~에 의해"
+      },
+      {
+        "word": "dewan",
+        "meaning": "위원회, 의회"
+      },
+      {
+        "word": "juri.",
+        "meaning": "심사위원단"
+      },
+      {
+        "word": "Siapa",
+        "meaning": "누구"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는"
+      },
+      {
+        "word": "dipilih",
+        "meaning": "뽑히다"
+      },
+      {
+        "word": "untuk",
+        "meaning": "~를 위해"
+      },
+      {
+        "word": "proyek",
+        "meaning": "프로젝트"
+      },
+      {
+        "word": "ini?",
+        "meaning": "이"
+      }
+    ],
+    "pronunciation": "디필리",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:35.732Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:35.732Z"
+  },
+  "terpilih": {
+    "id": "word_1787138733781_aockf",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "terpilih",
+    "meaning": "선택된, 뽑힌, 당선된",
+    "pos": "형용사",
+    "root": "pilih",
+    "affix_logic": "어근 'pilih'에 기반한 동사, 형용사 파생 표현",
+    "grammar_rule": "어근 'pilih'(선택하다)에 상태 및 우연·완료를 나타내는 접두사 'ter-'가 결합하여, 의도하지 않았거나 과정이 완료되어 '선택된' 상태를 나타내는 형용사(분사)로 파생된 형태입니다.",
+    "synonym": "terseleksi (선발된)",
+    "antonym": "terabaikan (무시된, 방치된)",
+    "context": "선거 결과, 오디션 합격, 공모전 당선, 입사 최종 합격 등 공식적이거나 비공식적인 자리에서 경쟁을 거쳐 누군가 뽑혔을 때 주로 사용되는 매우 빈출 단어입니다.",
+    "caution": "'memilih'는 '선택하다(능동)'라는 동사이지만, 'terpilih'는 'ter-' 접사가 붙어 '나도 모르게/결과적으로 선택되어진 상태'라는 수동태 또는 결과 상태를 나타내므로 문맥에 맞게 구별해 써야 합니다.",
+    "related": "어근 'pilih(선택)' 앞에 수동·완료를 뜻하는 접사 'ter-'가 붙어 '완전히 뽑힌 상태'가 되었다고 연상하면 1초 만에 머릿속에 각인됩니다!",
+    "example_formal": "Kandidat yang terbaik telah terpilih untuk posisi tersebut.",
+    "example_formal_kr": "최고의 후보자가 해당 직위에 최종 선발되었습니다.",
+    "example_casual": "Aku gak nyangka bisa terpilih jadi ketua.",
+    "example_casual_kr": "내가 회장으로 뽑힐 줄은 몰랐어.",
+    "word_breakdown": [
+      {
+        "word": "Kandidat",
+        "meaning": "후보자"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는 (관계대명사)"
+      },
+      {
+        "word": "terbaik",
+        "meaning": "가장 좋은, 최고의"
+      },
+      {
+        "word": "telah",
+        "meaning": "~했다 (완료)"
+      },
+      {
+        "word": "terpilih",
+        "meaning": "선택된, 뽑힌"
+      },
+      {
+        "word": "untuk",
+        "meaning": "~를 위해"
+      },
+      {
+        "word": "posisi",
+        "meaning": "자리, 직위, 위치"
+      },
+      {
+        "word": "tersebut",
+        "meaning": "그, 저 (앞서 언급된)"
+      },
+      {
+        "word": "Aku",
+        "meaning": "나 (비격식)"
+      },
+      {
+        "word": "gak",
+        "meaning": "아니다 (tidak의 구어체)"
+      },
+      {
+        "word": "nyangka",
+        "meaning": "예상하다, 생각하다 (menyangka의 구어체)"
+      },
+      {
+        "word": "bisa",
+        "meaning": "~할 수 있다"
+      },
+      {
+        "word": "terpilih",
+        "meaning": "선택된, 뽑힌"
+      },
+      {
+        "word": "jadi",
+        "meaning": "~가 되다"
+      },
+      {
+        "word": "ketua",
+        "meaning": "회장, 대표, 장"
+      }
+    ],
+    "pronunciation": "떨삘릿",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:41.428Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:41.428Z"
+  },
+  "bertolak": {
+    "id": "word_1787138780732_oeczz",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "bertolak",
+    "meaning": "출발하다, 떠나다; 밀쳐내다",
+    "pos": "동사",
+    "root": "tolak",
+    "affix_logic": "어근 'tolak'에 기반한 동사 파생 표현",
+    "grammar_rule": "이 단어는 어근 'tolak(밀다, 거절하다)'에 주어나 행위자가 스스로 동작을 수행함을 나타내는 접두사 'ber-'가 결합된 형태입니다. 'ber-' + 'tolak'이 만나 'bertolak'이 되며, 기본적으로 자동사로 기능하여 '출발하다'라는 상태나 동작을 나타내게 됩니다.",
+    "synonym": "berangkat (출발하다), pergi (가다)",
+    "antonym": "tiba (도착하다), sampai (도착하다)",
+    "context": "주로 배나 비행기, 기차 등의 교통수단이나 사람이 어떤 장소에서 목적지를 향해 '출발하다'라는 의미로 공식적이고 격식 있는 자리(비즈니스, 공공 발표)뿐만 아니라 일상 회화에서도 널리 쓰입니다. 또한 원뜻인 '밀쳐내다'라는 물리적 동작이나 거절의 의미를 내포할 때도 활용됩니다.",
+    "caution": "탈것의 출발을 나타낼 때 'berangkat'과 매우 유사하게 쓰이지만, 'bertolak'은 어근 'tolak(밀다)'에서 유래하여 무언가를 밀어내며 자리를 뜬다는 뉘앙스가 원초적으로 담겨 있습니다. 또한 'tolak'은 '거절하다'라는 뜻도 가지므로 문맥에 따라 의미를 정확히 파악해야 합니다.",
+    "related": "1타 강사의 암기 꿀팁! '토락토락' 걸어서 집을 '출발하다' 또는 배가 물을 '밀어내며(tolak)' 항구를 '출발하다'로 연상하면 절대 잊어버리지 않습니다. 파생어인 'menolak(거절하다, 밀어내다)'과 함께 묶어서 외우면 어휘력이 두 배로 늘어납니다!",
+    "example_formal": "Kapal itu akan bertolak dari pelabuhan pada pukul delapan pagi.",
+    "example_formal_kr": "그 배는 아침 여덟 시에 항구에서 출발할 것입니다.",
+    "example_casual": "Kami udah bertolak ke bandara sejak tadi pagi.",
+    "example_casual_kr": "우리는 오늘 아침 일찍 공항으로 출발했어.",
+    "word_breakdown": [
+      {
+        "word": "Kapal",
+        "meaning": "배"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "akan",
+        "meaning": "~할 것이다"
+      },
+      {
+        "word": "bertolak",
+        "meaning": "출발하다"
+      },
+      {
+        "word": "dari",
+        "meaning": "~로부터"
+      },
+      {
+        "word": "pelabuhan",
+        "meaning": "항구"
+      },
+      {
+        "word": "pada",
+        "meaning": "~에"
+      },
+      {
+        "word": "pukul",
+        "meaning": "시 (시간 단위)"
+      },
+      {
+        "word": "delapan",
+        "meaning": "여덟"
+      },
+      {
+        "word": "pagi",
+        "meaning": "아침"
+      }
+    ],
+    "pronunciation": "버똘락",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:45.686Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:45.686Z"
+  },
+  "metolak": {
+    "id": "word_1787138780732_eyuqr",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "metolak",
+    "meaning": "거절하다, 밀쳐내다",
+    "pos": "동사",
+    "root": "tolak",
+    "affix_logic": "어근 'tolak'에 기반한 동사 파생 표현",
+    "grammar_rule": "인도네시아어의 능동태 접사 meN-이 어근 'tolak'과 결합할 때, 어근의 첫글자 t는 meN-의 비음(N)과 만나 탈락하지 않고 그대로 유지되어 'menolak'이 되는 것이 원칙입니다. 본 단어 'metolak'은 t가 탈락하지 않고 me-가 그대로 붙은 형태 혹은 구어체적 변형으로 이해할 수 있습니다.",
+    "synonym": "menolak (거절하다)",
+    "antonym": "menerima (받아들이다, 수락하다)",
+    "context": "공적인 비즈니스 상황에서 제안이나 요구를 거절할 때뿐만 아니라, 일상 대화에서 상대방의 부탁이나 초대를 거부할 때 두루 쓰이는 행동 동사입니다.",
+    "caution": "어근 'tolak'에 능동태 접사 'me-'가 결합할 때, 어근의 첫소리 't'는 자음 동화 규칙에 의해 탈락하지 않고 그대로 유지되므로 'menolak'이 표준어입니다. 'metolak'은 구어체나 비표준적 표현일 수 있으므로 공식 석상이나 문어체에서는 'menolak'을 사용하는 것이 정확합니다.",
+    "related": "거절하다의 '토락(tolak)'! '토해내다'를 연상하며 뱉어내듯 거절하고 밀쳐내는 모습을 떠올리면 절대 잊어버리지 않습니다.",
+    "example_formal": "Pemerintah memutuskan untuk metolak usulan tersebut demi kepentingan publik.",
+    "example_formal_kr": "정부는 공공의 이익을 위해 그 제안을 거절하기로 결정했습니다.",
+    "example_casual": "Gue mau metolak ajakan dia karena capek.",
+    "example_casual_kr": "나 피곤해서 그(녀)의 제안 거절하려고 해.",
+    "word_breakdown": [
+      {
+        "word": "Pemerintah",
+        "meaning": "정부"
+      },
+      {
+        "word": "memutuskan",
+        "meaning": "결정하다"
+      },
+      {
+        "word": "untuk",
+        "meaning": "~하기 위해"
+      },
+      {
+        "word": "metolak",
+        "meaning": "거절하다"
+      },
+      {
+        "word": "usulan",
+        "meaning": "제안"
+      },
+      {
+        "word": "tersebut",
+        "meaning": "그"
+      },
+      {
+        "word": "demi",
+        "meaning": "위하여"
+      },
+      {
+        "word": "kepentingan",
+        "meaning": "이익, 중요성"
+      },
+      {
+        "word": "publik",
+        "meaning": "공공"
+      },
+      {
+        "word": "Gue",
+        "meaning": "나 (비격식)"
+      },
+      {
+        "word": "mau",
+        "meaning": "~하고 싶다"
+      },
+      {
+        "word": "metolak",
+        "meaning": "거절하다"
+      },
+      {
+        "word": "ajakan",
+        "meaning": "초대, 권유"
+      },
+      {
+        "word": "dia",
+        "meaning": "그, 그녀"
+      },
+      {
+        "word": "karena",
+        "meaning": "왜냐하면"
+      },
+      {
+        "word": "capek",
+        "meaning": "피곤한"
+      }
+    ],
+    "pronunciation": "므로-락",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:50.537Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:50.537Z"
+  },
+  "ditolak": {
+    "id": "word_1787138780732_hztz3",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "ditolak",
+    "meaning": "거절당하다, 기각되다, 거부되다",
+    "pos": "동사",
+    "root": "tolak",
+    "affix_logic": "어근 'tolak'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'tolak'(동사: 거절하다, 밀다)에 수동태를 만드는 접두사 'di-'가 결합하여 'ditolak'(거절당하다, 밀쳐내어지다)이라는 제3자(수동) 주어 중심의 파생 동사가 완성되었습니다. 인도네시아어의 가장 기본적인 수동태 형성 규칙 중 하나입니다.",
+    "synonym": "dihیraikan (기각되다), ditolak mentah-mentah (단칼에 거절당하다)",
+    "antonym": "diterima (수락되다, 받아들여지다)",
+    "context": "공적인 비자 신청, 입찰, 제안서(Proposal) 등이 거절되거나 기각되었을 때 주로 쓰이며, 일상 대화에서는 부탁이나 고백 등을 거절당했을 때도 수동태 형태로 자주 사용됩니다.",
+    "caution": "어근 'tolak'은 능동태로 쓸 때 'menolak'(거절하다)이 되므로, 주어가 거절을 '하는' 것인지 거절을 '당하는(수동)' 것인지에 따라 di- 접사가 붙은 'ditolak'과 구분해서 사용해야 합니다.",
+    "related": "인도네시아어 수동태의 핵심! 주어가 행동을 '받는' 대상일 때 동사 앞에 'di-'를 붙입니다. 'tolak(밀다, 거절하다)'에 'di-'가 붙어 '거절당하다'라는 수동태가 된 것으로 이해하면 절대 잊어버리지 않아요!",
+    "example_formal": "Permohonan visa saya ditolak oleh kedutaan besar kemarin.",
+    "example_formal_kr": "나의 비자 신청이 어제 대사관에 의해 거절되었습니다.",
+    "example_casual": "Proposal kamu ditolak sama bos?",
+    "example_casual_kr": "너 제안서 상사한테 거절당했어?",
+    "word_breakdown": [
+      {
+        "word": "Permohonan",
+        "meaning": "신청, 청원"
+      },
+      {
+        "word": "visa",
+        "meaning": "비자"
+      },
+      {
+        "word": "saya",
+        "meaning": "나의"
+      },
+      {
+        "word": "ditolak",
+        "meaning": "거절당하다"
+      },
+      {
+        "word": "oleh",
+        "meaning": "~에 의해"
+      },
+      {
+        "word": "kedutaan",
+        "meaning": "대사관"
+      },
+      {
+        "word": "besar",
+        "meaning": "큰"
+      },
+      {
+        "word": "kemarin",
+        "meaning": "어제"
+      },
+      {
+        "word": "Proposal",
+        "meaning": "제안서"
+      },
+      {
+        "word": "kamu",
+        "meaning": "너의"
+      },
+      {
+        "word": "sama",
+        "meaning": "~에게 (~와, 같은)"
+      },
+      {
+        "word": "bos",
+        "meaning": "상사, 보스"
+      }
+    ],
+    "pronunciation": "디똘락",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:55.545Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:55.545Z"
+  },
+  "tertolak": {
+    "id": "word_1787138780732_9kuxc",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "tertolak",
+    "meaning": "거절된, 밀쳐진, 치워진, (의견이나 신청 등이) 받아들여지지 않은",
+    "pos": "동사",
+    "root": "tolak",
+    "affix_logic": "어근 'tolak'에 기반한 동사, 형용사 파생 표현",
+    "grammar_rule": "어근 'tolak(밀다, 거절하다)'에 결과나 우연한 상태를 나타내는 수동/상태 접사 'ter-'가 결합하여 '거절된 상태가 되다'라는 뜻의 파생동사가 되었습니다. 'ter-' 접사는 행위의 우연성이나 완료된 상태를 나타내는 데 탁월한 역할을 합니다.",
+    "synonym": "ditolak (거부된, 거절된)",
+    "antonym": "diterima (받아들여진, 승인된)",
+    "context": "공식적인 서류, 신청, 제안, 아이디어 등이 거부되거나 기각되었을 때 주로 사용됩니다. 단순한 거절의 행동(ditolak)보다는 '거절당한 상태가 완료되어 버린 결과'에 초점을 맞추어 비즈니스나 공공 기관 관련 대화에서 자주 쓰입니다.",
+    "caution": "행위의 주체(누가 거절했는지)를 강조하는 수동태 'ditolak'과 달리, 'tertolak'은 의도치 않게 혹은 자연스럽게 '거절된 상태가 되어버림'을 뜻하는 결과·상태의 의미가 강하므로 문맥에 맞게 구별해 써야 합니다.",
+    "related": "1타 강사의 암기 비법: 어근 'tolak(밀다)' 앞에 접사 'ter-'가 붙어 '밀려나다 -> 거절당하다'로 기억하세요! '터(ter)져서 똘락(tolak, 떨어진)'으로 연상하면 절대 잊어버리지 않습니다.",
+    "example_formal": "Permohonan cuti saya tertolak karena kurangnya staf di kantor.",
+    "example_formal_kr": "사내 인력 부족으로 인해 저의 휴가 신청이 거절되었습니다.",
+    "example_casual": "Usulannya langsung tertolak tanpa dibahas lagi.",
+    "example_casual_kr": "그의 제안은 더 이상 논의되지도 않고 바로 거절당했어.",
+    "word_breakdown": [
+      {
+        "word": "Usulannya",
+        "meaning": "그의 제안은"
+      },
+      {
+        "word": "langsung",
+        "meaning": "곧바로, 즉시"
+      },
+      {
+        "word": "tertolak",
+        "meaning": "거절당했다"
+      },
+      {
+        "word": "tanpa",
+        "meaning": "~없이"
+      },
+      {
+        "word": "dibahas",
+        "meaning": "논의되는"
+      },
+      {
+        "word": "lagi.",
+        "meaning": "다시"
+      }
+    ],
+    "pronunciation": "떠르똘락",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:06:59.070Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:06:59.070Z"
+  },
+  "berduga": {
+    "id": "word_1787138780733_92peq",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "berduga",
+    "meaning": "추측하다, 짐작하다, 생각하다",
+    "pos": "동사",
+    "root": "duga",
+    "affix_logic": "어근 'duga'에 기반한 동사 파생 표현",
+    "grammar_rule": "명사 또는 어근 'duga'에 상태나 행위의 소유/발동을 나타내는 접두사 'ber-'가 결합하여 '~한 상태에 있다', '~를 행하다'라는 뜻의 동사 'berduga'가 되었습니다.",
+    "synonym": "menaksir (추산하다), memperkirakan (예상하다)",
+    "antonym": "mengetahui (알다)",
+    "context": "격식 및 일상 대화에서 어떤 사실이나 상황을 확실히 알지 못한 채 짐작하거나 추측할 때 사용합니다.",
+    "caution": "어근 duga에 접두사 ber-가 붙은 형태로, 명사적 의미의 '의심'이나 '추측'을 뜻하는 dugaan과 혼동하지 않도록 주의하세요.",
+    "related": "어근 'duga(추측, 짐작)'에 접두사 'ber-'가 붙어 '~를 하다'라는 의미의 자동사가 되었습니다. 명사형인 'dugaan(추측)'과 함께 외우면 어휘력이 두 배로 늘어납니다!",
+    "example_formal": "Kita tidak boleh berduga tanpa bukti yang jelas.",
+    "example_formal_kr": "우리는 명확한 증거 없이 추측해서는 안 됩니다.",
+    "example_casual": "Jangan asal berduga kalau belum tahu.",
+    "example_casual_kr": "아직 모른다면 함부로 짐작하지 마.",
+    "word_breakdown": [
+      {
+        "word": "Kita",
+        "meaning": "우리 (청자 포함)"
+      },
+      {
+        "word": "tidak",
+        "meaning": "~아니다"
+      },
+      {
+        "word": "boleh",
+        "meaning": "~해도 좋다, 할 수 있다"
+      },
+      {
+        "word": "berduga",
+        "meaning": "추측하다"
+      },
+      {
+        "word": "tanpa",
+        "meaning": "~없이"
+      },
+      {
+        "word": "bukti",
+        "meaning": "증거"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는 (관계대명사)"
+      },
+      {
+        "word": "jelas",
+        "meaning": "명확한"
+      },
+      {
+        "word": "Jangan",
+        "meaning": "~하지 마라"
+      },
+      {
+        "word": "asal",
+        "meaning": "함부로, 대충"
+      },
+      {
+        "word": "berduga",
+        "meaning": "추측하다"
+      },
+      {
+        "word": "kalau",
+        "meaning": "~라면"
+      },
+      {
+        "word": "belum",
+        "meaning": "아직 ~않았다"
+      },
+      {
+        "word": "tahu",
+        "meaning": "알다"
+      }
+    ],
+    "pronunciation": "버두가",
+    "example_casual_": "",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:06.630Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:06.630Z"
+  },
+  "menduga": {
+    "id": "word_1787138780733_ntuft",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "menduga",
+    "meaning": "추측하다, 짐작하다",
+    "pos": "동사",
+    "root": "duga",
+    "affix_logic": "어근 'duga'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'duga'(추측)에 능동태 주어 일치 접두사 'me-'가 결합하여 'menduga'(추측하다)라는 타동사가 되었습니다. 자음 d는 me- 접사와 결합할 때 형태 변화가 일어나지 않고 그대로 유지됩니다.",
+    "synonym": "memperkirakan (예상하다, 추정하다)",
+    "antonym": "mengetahui (알다)",
+    "context": "어떤 상황이나 사실에 대해 확실하지 않지만 정황을 바탕으로 짐작하거나 추측할 때 사용하는 단어입니다. 비즈니스 보고서나 뉴스 같은 격식 있는 상황부터 일상 대화까지 두루 쓰입니다.",
+    "caution": "명사형인 'dugaan(추측, 혐의)'과 혼동하지 않도록 주의하세요. 'menduga'는 행동을 나타내는 동사입니다.",
+    "related": "어근 'duga' 앞에 능동태 접사 'me-'가 붙은 형태입니다. '무언가를 머릿속으로 두드려(duga) 짐작한다'고 연상하면 쉽게 외울 수 있습니다!",
+    "example_formal": "Polisi menduga bahwa kebakaran itu disebabkan oleh korsleting listrik.",
+    "example_formal_kr": "경찰은 그 화재가 전기 합선으로 인해 발생한 것으로 추측합니다.",
+    "example_casual": "Aku menduga dia akan datang terlambat hari ini.",
+    "example_casual_kr": "나는 그가 오늘 늦게 올 거라고 짐작했어.",
+    "word_breakdown": [
+      {
+        "word": "Polisi",
+        "meaning": "경찰"
+      },
+      {
+        "word": "menduga",
+        "meaning": "추측하다"
+      },
+      {
+        "word": "bahwa",
+        "meaning": "~라는 것"
+      },
+      {
+        "word": "kebakaran",
+        "meaning": "화재"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "disebabkan",
+        "meaning": "야기되다"
+      },
+      {
+        "word": "oleh",
+        "meaning": "~에 의해"
+      },
+      {
+        "word": "korsleting",
+        "meaning": "합선, 쇼트"
+      },
+      {
+        "word": "listrik",
+        "meaning": "전기"
+      },
+      {
+        "word": "Aku",
+        "meaning": "나 (비격식)"
+      },
+      {
+        "word": "menduga",
+        "meaning": "짐작하다"
+      },
+      {
+        "word": "dia",
+        "meaning": "그, 그녀"
+      },
+      {
+        "word": "akan",
+        "meaning": "~할 것이다"
+      },
+      {
+        "word": "datang",
+        "meaning": "오다"
+      },
+      {
+        "word": "terlambat",
+        "meaning": "늦은"
+      },
+      {
+        "word": "hari",
+        "meaning": "날"
+      },
+      {
+        "word": "ini",
+        "meaning": "이, 오늘"
+      }
+    ],
+    "pronunciation": "믄두가",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:12.101Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:12.101Z"
+  },
+  "diduga": {
+    "id": "word_1787138780733_mtq77",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "diduga",
+    "meaning": "추정된다, ~인 것으로 여겨지다",
+    "pos": "동사",
+    "root": "duga",
+    "affix_logic": "어근 'duga'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'duga' (추측하다)에 수동태를 만드는 접두사 'di-'가 결합하여 'diduga(추측된다, ~인 것으로 여겨지다)'라는 수동태 동사가 되었습니다. 행위의 주체보다는 객관적인 사실이나 정황에 초점을 맞출 때 사용합니다.",
+    "synonym": "disangkakan (의심되는, 혐의가 있는)",
+    "antonym": "dipastikan (확실시되는)",
+    "context": "뉴스 기사, 경찰 발표, 공식적인 보도 자료 등에서 아직 확실하게 밝혀지지 않은 사실이나 사건의 원인, 범인을 추측할 때 주로 사용하는 격식 있고 객관적인 표현입니다.",
+    "caution": "확정된 사실이 아닌 '추측'이나 '의혹' 단계의 보도나 진술에 쓰이므로, 무고한 사람에게 사용할 경우 명예훼손 등의 법적 문제가 생길 수 있는 민감한 단어입니다.",
+    "related": "어근 'duga(추측하다)' 앞에 수동접두사 'di-'가 붙어 '추측되다, 여겨지다'라는 수동태가 된 형태입니다. 뉴스에서 가장 많이 쓰이는 단골 단어 중 하나입니다!",
+    "example_formal": "Penyebab kebakaran tersebut diduga akibat korsleting listrik.",
+    "example_formal_kr": "그 화재의 원인은 전기 합선에 의한 것으로 추정됩니다.",
+    "example_casual": "Pelaku pencurian itu diduga lari ke arah hutan.",
+    "example_casual_kr": "그 절도범은 숲 쪽으로 도망친 것으로 여겨진다.",
+    "word_breakdown": [
+      {
+        "word": "Penyebab",
+        "meaning": "원인"
+      },
+      {
+        "word": "kebakaran",
+        "meaning": "화재"
+      },
+      {
+        "word": "tersebut",
+        "meaning": "그, 저"
+      },
+      {
+        "word": "diduga",
+        "meaning": "추정된다"
+      },
+      {
+        "word": "akibat",
+        "meaning": "~로 인한"
+      },
+      {
+        "word": "korsleting",
+        "meaning": "합선, 쇼트"
+      },
+      {
+        "word": "listrik.",
+        "meaning": "전기"
+      },
+      {
+        "word": "Pelaku",
+        "meaning": "범인, 행위자"
+      },
+      {
+        "word": "pencurian",
+        "meaning": "절도"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "diduga",
+        "meaning": "여겨진다"
+      },
+      {
+        "word": "lari",
+        "meaning": "달리다, 도망치다"
+      },
+      {
+        "word": "ke",
+        "meaning": "~로"
+      },
+      {
+        "word": "arah",
+        "meaning": "방향"
+      },
+      {
+        "word": "hutan.",
+        "meaning": "숲"
+      }
+    ],
+    "pronunciation": "디두가",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:15.830Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:15.830Z"
+  },
+  "terduga": {
+    "id": "word_1787138780733_rjxl3",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "terduga",
+    "meaning": "예상된, 나도 모르게 생각된, 짐작된",
+    "pos": "형용사",
+    "root": "duga",
+    "affix_logic": "어근 'duga'에 기반한 동사, 형용사 파생 표현",
+    "grammar_rule": "동사/명사 어근 'duga'에 피동 및 완료 상태를 만드는 접두사 'ter-'가 결합하여 형용사로 파생되었습니다. 'ter-'는 주체의 의도와 상관없이 어떤 상태에 도달했거나 그러한 성질을 가지게 되었음을 나타내며, 여기서는 '추측(duga)된 상태'라는 의미를 갖습니다.",
+    "synonym": "disangka (추정된, 짐작된)",
+    "antonym": "tidak terduga (예상치 못한, 뜻밖의)",
+    "context": "어떤 일이나 결과가 이미 예상되었거나 짐작되었던 상황에서 주로 사용됩니다. 비즈니스 리포트나 뉴스 같은 격식 있는 자리부터 일상 대화까지 폭넓게 쓰이며, 대개 긍정적이나 중립적인 뉘앙스로 예측 가능했던 범주 안의 일을 나타낼 때 유용합니다.",
+    "caution": "접두사 ter-가 붙어 '예상되다'라는 수동/상태의 의미를 가집니다. 부정형인 'tidak terduga'(뜻밖의, 예상치 못한)와 혼동하지 않도록 주의하세요. 'tidak'이 붙으면 뜻이 정반대가 됩니다!",
+    "related": "어근 'duga(추측하다, 짐작하다)'에 상태를 나타내는 접두사 'ter-'가 결합하여 '~된 상태이다'라는 파생 형용사가 완성되었습니다. 'tidak terduga' 형태(뜻밖의)로 훨씬 더 자주 쓰이므로 기본형인 'terduga'의 감각을 먼저 정확히 익혀두면 파생 표현도 거뜬히 정복할 수 있습니다!",
+    "example_formal": "Hasil dari penelitian tersebut adalah hal yang terduga oleh para ahli.",
+    "example_formal_kr": "해당 연구 결과는 전문가들에게 예상되었던 일입니다.",
+    "example_casual": "Kemenangan tim itu sudah terduga dari awal.",
+    "example_casual_kr": "그 팀의 승리는 애초부터 예상된 거였어.",
+    "word_breakdown": [
+      {
+        "word": "Hasil",
+        "meaning": "결과"
+      },
+      {
+        "word": "dari",
+        "meaning": "~의"
+      },
+      {
+        "word": "penelitian",
+        "meaning": "연구"
+      },
+      {
+        "word": "tersebut",
+        "meaning": "그, 저"
+      },
+      {
+        "word": "adalah",
+        "meaning": "~이다"
+      },
+      {
+        "word": "hal",
+        "meaning": "일, 것"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는 (관계대명사)"
+      },
+      {
+        "word": "terduga",
+        "meaning": "예상된"
+      },
+      {
+        "word": "oleh",
+        "meaning": "~에 의해"
+      },
+      {
+        "word": "para",
+        "meaning": "~들 (복수 접사)"
+      },
+      {
+        "word": "ahli",
+        "meaning": "전문가"
+      },
+      {
+        "word": "Kemenangan",
+        "meaning": "승리"
+      },
+      {
+        "word": "tim",
+        "meaning": "팀"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "sudah",
+        "meaning": "이미, 벌써"
+      },
+      {
+        "word": "dari",
+        "meaning": "~로부터"
+      },
+      {
+        "word": "awal",
+        "meaning": "처음, 애초"
+      }
+    ],
+    "pronunciation": "떨두가",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:20.962Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:20.962Z"
+  },
+  "berharap": {
+    "id": "word_1787138780734_0m7fs",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "berharap",
+    "meaning": "바라다, 희망하다, 기대하다",
+    "pos": "동사",
+    "root": "harap",
+    "affix_logic": "어근 'harap'에 기반한 동사 파생 표현",
+    "grammar_rule": "명사나 어근 'harap(희망)'에 상태나 행위의 발생을 나타내는 주어 동사형 접두사 'ber-'가 결합하여 '희망을 품다, 바라다'라는 자동사 파생어가 되었습니다.",
+    "synonym": "menginginkan (원하다)",
+    "antonym": "putus asa (절망하다)",
+    "context": "공식적인 비즈니스 상황, 편지, 연설뿐만 아니라 일상 대화에서도 상대방에게 소망이나 기대를 표현할 때 매우 자주 쓰이는 아주 유용한 동사입니다.",
+    "caution": "어근 'harap'에 접사 'ber-'가 붙은 형태입니다. 명사형인 'harapan(희망, 기대)'과 혼동하지 않도록 품사를 잘 구분하여 사용해야 합니다.",
+    "related": "어근 'harap' 앞에 'ber-'가 붙어 '~를 가지다, ~한 상태에 있다'는 의미를 나타냅니다. 'harap'이라는 단어만으로도 쓰이지만, 동사로 사용할 때는 'berharap' 형태로 훨씬 더 자주 쓰이므로 세트로 암기해 두세요!",
+    "example_formal": "Kami berharap kerja sama ini dapat berjalan dengan baik.",
+    "example_formal_kr": "우리는 이 협력이 잘 진행되기를 바랍니다.",
+    "example_casual": "Aku berharap kamu bisa datang ke pestaku.",
+    "example_casual_kr": "나는 네가 내 파티에 올 수 있기를 바라.",
+    "word_breakdown": [
+      {
+        "word": "Aku",
+        "meaning": "나"
+      },
+      {
+        "word": "berharap",
+        "meaning": "바라다"
+      },
+      {
+        "word": "kamu",
+        "meaning": "너"
+      },
+      {
+        "word": "bisa",
+        "meaning": "~할 수 있다"
+      },
+      {
+        "word": "datang",
+        "meaning": "오다"
+      },
+      {
+        "word": "ke",
+        "meaning": "~로"
+      },
+      {
+        "word": "pestaku",
+        "meaning": "나의 파티"
+      }
+    ],
+    "pronunciation": "브하랍",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:24.871Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:24.871Z"
+  },
+  "mengharap": {
+    "id": "word_1787138780734_1bqv0",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "mengharap",
+    "meaning": "바라다, 기대하다, 희망하다",
+    "pos": "동사",
+    "root": "harap",
+    "affix_logic": "어근 'harap'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'harap'(동사/명사: 바람, 희망)에 능동태를 만드는 접사 'meN-'이 결합하여 'mengharap'이 되었습니다. 자음 'h'로 시작하는 어근 앞에서는 'meN-'이 'meng-'으로 변형되어 결합하며, 주어가 직접 행위를 하는 능동의 의미를 나타냅니다.",
+    "synonym": "mengharapkan (기대하다, 소망하다)",
+    "antonym": "merelakan (기꺼이 포기하다, 떠나보내다)",
+    "context": "공식적인 문서, 연설, 비즈니스 공지 등에서 상대방의 협조나 참석 등을 정중하게 '바라다'라는 의미로 자주 쓰이며, 일상 대화에서도 소망이나 바람을 표현할 때 자연스럽게 사용됩니다.",
+    "caution": "어근 'harap'에 접사 meN-이 붙은 형태이며, 주로 목적어를 바로 취하거나 뒤에 명사구가 이어집니다. 일상에서는 보통 파생어인 'mengharapkan'이나 'berharap' 형태가 더 빈번하게 쓰이기도 하므로 문맥에 맞게 활용해야 합니다.",
+    "related": "1타 강사의 암기 비법! '하라'버지가 손주의 성공을 '바라다/기대하다'로 연상하면 잊지 않고 기억할 수 있습니다!",
+    "example_formal": "Kami mengharap kedatangan Anda di acara seminar ini.",
+    "example_formal_kr": "우리는 이 세미나 행사에 귀하의 참석을 바랍니다.",
+    "example_casual": "Gue cuma mengharap keajaiban sekarang.",
+    "example_casual_kr": "난 지금 기적만을 바라고 있어.",
+    "word_breakdown": [
+      {
+        "word": "Kami",
+        "meaning": "우리 (청자 제외)"
+      },
+      {
+        "word": "mengharap",
+        "meaning": "바라다"
+      },
+      {
+        "word": "kedatangan",
+        "meaning": "도착, 참석"
+      },
+      {
+        "word": "Anda",
+        "meaning": "당신, 귀하"
+      },
+      {
+        "word": "di",
+        "meaning": "~에"
+      },
+      {
+        "word": "acara",
+        "meaning": "행사, 이벤트"
+      },
+      {
+        "word": "seminar",
+        "meaning": "세미나"
+      },
+      {
+        "word": "ini",
+        "meaning": "이, 이것"
+      }
+    ],
+    "pronunciation": "멍하랍",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:29.390Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:29.390Z"
+  },
+  "diharap": {
+    "id": "word_1787138780734_5r38c",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "diharap",
+    "meaning": "바라다, 기대하다의 수동태 표현으로 '~하기를 바란다, 기대된다'",
+    "pos": "동사",
+    "root": "harap",
+    "affix_logic": "어근 'harap'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'harap(바라다)'에 수동태 접두사 'di-'가 결합하여 '기대되어지다, 바라지다'라는 의미의 수동태 동사가 되었습니다. 보통 문어체나 공공 안내문에서 주어가 생략된 형태로 자주 쓰입니다.",
+    "synonym": "diharapkan (기대된다, 바란다)",
+    "antonym": "",
+    "context": "공공장소의 안내문, 공지사항, 비즈니스 공문 등에서 주로 격식 있고 정중하게 불특정 다수에게 협조나 행동을 요청할 때 사용되는 표현입니다.",
+    "caution": "수동태 접두사 di-가 붙은 형태이므로 능동적으로 '내가 바란다'가 아니라 '(~하는 것이) 바람직하다, 기대된다'라는 수동/객관적 뉘앙스임을 주의해야 합니다.",
+    "related": "1타 강사의 암기 팁! 명사 'harapan(희망)'과 동사 'mengharap(바라다)'의 가족입니다. 공공장소 안내판(공문)에서 'Diharapkan ~'과 함께 아주 자주 보이니 단골 출제 단어로 기억하세요!",
+    "example_formal": "Diharap seluruh peserta hadir tepat waktu.",
+    "example_formal_kr": "모든 참가자가 제시간에 참석해 주시기를 바랍니다.",
+    "example_casual": "Diharap jangan merokok di sini.",
+    "example_casual_kr": "여기서 담배를 피우지 않기를 바랍니다.",
+    "word_breakdown": [
+      {
+        "word": "Diharap",
+        "meaning": "바라다"
+      },
+      {
+        "word": "seluruh",
+        "meaning": "모든"
+      },
+      {
+        "word": "peserta",
+        "meaning": "참가자"
+      },
+      {
+        "word": "hadir",
+        "meaning": "참석하다"
+      },
+      {
+        "word": "tepat",
+        "meaning": "정확한"
+      },
+      {
+        "word": "waktu.",
+        "meaning": "시간"
+      },
+      {
+        "word": "jangan",
+        "meaning": "~하지 마라"
+      },
+      {
+        "word": "merokok",
+        "meaning": "담배를 피우다"
+      },
+      {
+        "word": "di",
+        "meaning": "~에서"
+      },
+      {
+        "word": "sini.",
+        "meaning": "여기"
+      }
+    ],
+    "pronunciation": "디하랍",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:34.499Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:34.499Z"
+  },
+  "terharap": {
+    "id": "word_1787138780734_jdgsf",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "terharap",
+    "meaning": "나도 모르게 바라게 되는, 기대하게 되는, 완전히 희망된 상태의",
+    "pos": "형용사",
+    "root": "harap",
+    "affix_logic": "어근 'harap'에 기반한 동사, 형용사 파생 표현",
+    "grammar_rule": "어근 'harap'(명사: 희망, 동사: 바라다)에 상태 및 수동, 비의도를 나타내는 접두사 'ter-'가 결합하여 파생된 형용사 형태입니다. 접사 'ter-'는 행위자의 의지와 무관하게 '저절로 그러한 상태가 됨'을 나타내며, 이 경우 'harap'이라는 감정적 지향점이 무의식적으로 발현되었음을 문법적으로 명확히 보여줍니다.",
+    "synonym": "diharapkan (기대되는)",
+    "antonym": "putus asa (절망한, 포기한)",
+    "context": "감정이나 상황 속에서 의도하지 않았지만 무언가를 간절히 바라고 기대하는 심리 상태를 묘사할 때 주로 사용됩니다. 문어체나 심리적 묘사가 들어간 소설, 시, 또는 깊은 감정을 나누는 대화에서 감성적인 분위기를 연출할 수 있습니다.",
+    "caution": "일반적인 일상 회화에서 빈번하게 쓰이는 단어는 아니며, 어근 harap(희망하다, 바라다)에 수동/상태를 나타내는 접두사 ter-가 결합하여 '나도 모르게 그렇게 되어버린' 뉘앙스를 갖습니다. 문맥에 따라 어색할 수 있으므로 주로 감정 묘사에 한정하여 사용하는 것이 안전합니다.",
+    "related": "인도네시아어 핵심 어근 'harap'(바라다, 희망하다)에 'ter-'가 붙으면 내 의지와 상관없이 '저절로 그렇게 된' 상태를 뜻하게 됩니다. 'terbawa'(나도 모르게 이끌려 가다)처럼 ter-의 자발적·비의도적 상태 변화 뉘앙스를 연상하면 암기하기 훨씬 쉽습니다!",
+    "example_formal": "Perasaan yang terharap itu muncul secara tiba-tiba tanpa disadari.",
+    "example_formal_kr": "그 나도 모르게 기대하게 되는 감정이 영문도 모르게 불쑥 솟아올랐습니다.",
+    "example_casual": "Harapan yang terharap ini bikin aku dagdigdug.",
+    "example_casual_kr": "이렇게 무심코 바라게 되는 희망 때문에 내 가슴이 콩닥거리네.",
+    "word_breakdown": [
+      {
+        "word": "Perasaan",
+        "meaning": "감정, 느낌"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는 (관계대명사)"
+      },
+      {
+        "word": "terharap",
+        "meaning": "나도 모르게 바라게 되는"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "muncul",
+        "meaning": "나타나다, 출현하다"
+      },
+      {
+        "word": "secara",
+        "meaning": "~의 방식으로"
+      },
+      {
+        "word": "tiba-tiba",
+        "meaning": "갑자기"
+      },
+      {
+        "word": "tanpa",
+        "meaning": "~없이"
+      },
+      {
+        "word": "disadari",
+        "meaning": "인식되는, 깨달아지는"
+      },
+      {
+        "word": "Harapan",
+        "meaning": "희망, 기대"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는"
+      },
+      {
+        "word": "terharap",
+        "meaning": "기대하게 되는"
+      },
+      {
+        "word": "ini",
+        "meaning": "이"
+      },
+      {
+        "word": "bikin",
+        "meaning": "만들다, 하게 하다 (구어체)"
+      },
+      {
+        "word": "aku",
+        "meaning": "나 (비격식)"
+      },
+      {
+        "word": "dagdigdug",
+        "meaning": "두근두근하는, 콩닥거리는"
+      }
+    ],
+    "pronunciation": "뜨하랍",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:39.439Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:39.439Z"
+  },
+  "berpikir": {
+    "id": "word_1787138814211_hr6gx",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "berpikir",
+    "meaning": "생각하다",
+    "pos": "동사",
+    "root": "pikir",
+    "affix_logic": "어근 'pikir'에 기반한 동사 파생 표현",
+    "grammar_rule": "명사 어근 'pikir'(생각)에 상태나 행위의 발생을 나타내는 접두사 'ber-'가 결합하여 '~를 하다, ~라는 상태에 있다'라는 의미의 자동사 'berpikir(생각하다)'가 완성되었습니다. 인도네시아어의 대표적인 동사 파생 메커니즘 중 하나입니다.",
+    "synonym": "merenung (숙고하다)",
+    "antonym": "",
+    "context": "일상생활부터 비즈니스 회의, 학술적 토론까지 사람의 인지 활동과 깊은 고민을 나타낼 때 광범위하게 사용됩니다. 진지하고 신중한 분위기를 전달하는 데 적합합니다.",
+    "caution": "명사형인 'pikir'나 'pemikiran'(생각, 사고)과 혼동하지 않도록 주의하세요. 'berpikir'는 행동을 나타내는 동사입니다. 구어체에서는 종종 'pikirin' 형태로 줄여 쓰기도 합니다.",
+    "related": "어근 'pikir'에 주체적인 행위를 나타내는 접두사 'ber-'가 붙은 형태입니다. '피낄(pikir)'이라는 발음 자체가 한국어의 '피기다'나 '파헤치다'를 연상시키면 머리를 써서 생각을 파헤치는 모습으로 쉽게 외울 수 있습니다!",
+    "example_formal": "Kita harus berpikir matang-matang sebelum mengambil keputusan besar.",
+    "example_formal_kr": "우리는 큰 결정을 내리기 전에 신중하게 생각해야 합니다.",
+    "example_casual": "Coba pikirin dulu deh sebelum jawab.",
+    "example_casual_kr": "대답하기 전에 먼저 좀 생각해 봐.",
+    "word_breakdown": [
+      {
+        "word": "Kita",
+        "meaning": "우리 (청자 포함)"
+      },
+      {
+        "word": "harus",
+        "meaning": "~해야 한다"
+      },
+      {
+        "word": "berpikir",
+        "meaning": "생각하다"
+      },
+      {
+        "word": "matang-matang",
+        "meaning": "신중하게, 푹 익어서 성숙하게"
+      },
+      {
+        "word": "sebelum",
+        "meaning": "~하기 전에"
+      },
+      {
+        "word": "mengambil",
+        "meaning": "취하다, 갖다"
+      },
+      {
+        "word": "keputusan",
+        "meaning": "결정, 판정"
+      },
+      {
+        "word": "besar",
+        "meaning": "큰"
+      }
+    ],
+    "pronunciation": "벉피낄",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:45.440Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:45.440Z"
+  },
+  "mempikir": {
+    "id": "word_1787138814211_04pmu",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "mempikir",
+    "meaning": "생각하다, 고려하다",
+    "pos": "동사",
+    "root": "pikir",
+    "affix_logic": "어근 'pikir'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'pikir'(생각)에 행위의 능동을 나타내는 접사 'me-'가 결합할 때, 어근의 첫 글자가 'p'인 경우 발음상 자연스럽고 부드럽게 이어지기 위해 접사가 'mem-'으로 변형되어 결합한 파생 동사입니다.",
+    "synonym": "memikirkan (생각하다)",
+    "antonym": "",
+    "context": "비즈니스나 일상 대화에서 어떤 문제나 계획에 대해 깊이 고찰하거나 생각할 때 사용하는 표현입니다. 다만, 인도네시아어에서 대상에 대한 생각을 나타낼 때는 주로 전치사 -kan이 붙은 'memikirkan' 형태를 훨씬 더 빈번하게 사용합니다.",
+    "caution": "어근 'pikir'에 능동태 접사 'mem-'이 붙은 형태이나, 표준 인도네시아어 문법에서는 목적어를 바로 취할 때 보통 접미사 '-kan'을 동반하여 'memikirkan'으로 쓰는 경우가 많으므로 문맥에 맞게 주의하여 사용해야 합니다.",
+    "related": "인도네시아어 1타 강사의 꿀팁! 'pikir'(생각)라는 명사/어근에 동사화 접사 'me-'가 결합하면서 첫소리 'p'가鼻음화 규칙에 의해 탈락하지 않고 'mem-' 형태로 유지되어 만들어진 단어입니다. 어근 'pikir'만 확실히 외워두면 파생어들을 쉽게 이해할 수 있어요!",
+    "example_formal": "Saya harus mempikir rencana ini dengan matang.",
+    "example_formal_kr": "저는 이 계획을 신중하게 생각해야 합니다.",
+    "example_casual": "Gue mau mempikir dulu ya.",
+    "example_casual_kr": "나 좀 생각해 볼게.",
+    "word_breakdown": [
+      {
+        "word": "Saya",
+        "meaning": "저, 나는"
+      },
+      {
+        "word": "harus",
+        "meaning": "~해야 한다"
+      },
+      {
+        "word": "mempikir",
+        "meaning": "생각하다, 고려하다"
+      },
+      {
+        "word": "rencana",
+        "meaning": "계획"
+      },
+      {
+        "word": "ini",
+        "meaning": "이, 이것"
+      },
+      {
+        "word": "dengan",
+        "meaning": "~와, ~로"
+      },
+      {
+        "word": "matang",
+        "meaning": "성숙한, 신중한"
+      },
+      {
+        "word": "Gue",
+        "meaning": "나 (비격식어)"
+      },
+      {
+        "word": "mau",
+        "meaning": "~하고 싶다, ~할 것이다"
+      },
+      {
+        "word": "dulu",
+        "meaning": "먼저, 잠시"
+      },
+      {
+        "word": "ya",
+        "meaning": "~지, 응"
+      }
+    ],
+    "pronunciation": "[벰피끼르]",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:50.650Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:50.650Z"
+  },
+  "dipikir": {
+    "id": "word_1787138814211_u6n13",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "dipikir",
+    "meaning": "생각되다, 여겨지다",
+    "pos": "동사",
+    "root": "pikir",
+    "affix_logic": "어근 'pikir'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'pikir'(명사/동사 어근)에 수동태를 만드는 접두사 'di-'가 결합하여 제3자나 사물이 주어가 되어 동작을 받는 수동태 동사(Kata Kerja Pasif)를 형성합니다.",
+    "synonym": "dipertimbangkan (고려되다)",
+    "antonym": "",
+    "context": "어떤 안건이나 문제, 상황 등이 '생각되어지는' 대상이 될 때 수동태로 주로 사용됩니다. 비즈니스 회의에서 제안된 아이디어를 검토하거나, 일상에서 결정을 내리기 전 숙고하는 상황에서 자주 쓰입니다.",
+    "caution": "능동태 동사 'memikirkan(생각하다, 고민하다)'과 혼동하기 쉽습니다. 'dipikir'는 주어가 행동을 하는 것이 아니라 생각의 대상이 되는 수동 의미임을 정확히 인지해야 합니다.",
+    "related": "1타 강사의 암기 비법: 어근 'pikir(생각)' 앞에 수동태 접두사 'di-'가 붙어서 '생각을 당하다 = 생각되다'로 이해하면 절대 안 까먹습니다!",
+    "example_formal": "Hal tersebut harus dipikir terlebih dahulu secara matang.",
+    "example_formal_kr": "그 사항은 사전에 충분히 신중하게 생각되어야 합니다.",
+    "example_casual": "Nanti dulu, mau dipikir-pikir lagi.",
+    "example_casual_kr": "잠깐만요, 다시 좀 더 생각해 볼게요.",
+    "word_breakdown": [
+      {
+        "word": "Hal",
+        "meaning": "일, 사항"
+      },
+      {
+        "word": "tersebut",
+        "meaning": "그, 저 (앞서 언급된)"
+      },
+      {
+        "word": "harus",
+        "meaning": "~해야 한다"
+      },
+      {
+        "word": "dipikir",
+        "meaning": "생각되다"
+      },
+      {
+        "word": "terlebih",
+        "meaning": "가장, 더욱"
+      },
+      {
+        "word": "dahulu",
+        "meaning": "먼저, 사전에"
+      },
+      {
+        "word": "secara",
+        "meaning": "~적으로, ~하게"
+      },
+      {
+        "word": "matang",
+        "meaning": "성숙한, 충분한"
+      },
+      {
+        "word": "Nanti",
+        "meaning": "나중에"
+      },
+      {
+        "word": "dulu",
+        "meaning": "먼저, 잠시"
+      },
+      {
+        "word": "mau",
+        "meaning": "~하고자 하다"
+      },
+      {
+        "word": "dipikir-pikir",
+        "meaning": "곰곰이 생각되다, 이리저리 생각하다"
+      },
+      {
+        "word": "lagi",
+        "meaning": "다시, 또"
+      }
+    ],
+    "pronunciation": "디피끼르",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:07:56.346Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:07:56.346Z"
+  },
+  "terpikir": {
+    "id": "word_1787138814211_y482c",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "terpikir",
+    "meaning": "나도 모르게 생각이 미치다, 문득 떠오르다",
+    "pos": "동사",
+    "root": "pikir",
+    "affix_logic": "어근 'pikir'에 기반한 동사, 형용사 파생 표현",
+    "grammar_rule": "어근 'pikir'(명사/동사: 생각, 생각하다)에 상태 및 우연을 나타내는 접두사 'ter-'가 결합하여 만들어진 파생 동사입니다. 의도적인 행위가 아니라 우연히, 혹은 결과적으로 어떤 상태에 도달했음을 나타내는 '우연/능력/상태'의 ter- 용법이 적용되었습니다.",
+    "synonym": "terlintas (스치다, 떠오르다)",
+    "antonym": "",
+    "context": "의도하지 않았는데 머릿속에 어떤 생각이나 아이디어가 우연히 떠올랐을 때 사용하는 표현입니다. 일상 대화나 비즈니스 회의에서 번뜩이는 아이디어나 예상치 못한 생각이 스쳤음을 나타낼 때 자주 쓰입니다.",
+    "caution": "내 의지로 깊게 생각하는 'memikirkan'과 혼동하지 마세요. 'terpikir'는 수동/무의식적 뉘앙스로 '나도 모르게 번뜩 떠오른 것'을 뜻합니다.",
+    "related": "어근 'pikir(생각)' 앞에 수동태나 우연 발생을 뜻하는 접두사 'ter-'가 붙어 '저절로 생각되다'라는 의미가 됩니다. '터(ter-) 피기(pikir)기'처럼 소리내어 외우면 찰떡같이 기억됩니다!",
+    "example_formal": "Ide tersebut tiba-tiba terpikir oleh saya saat rapat.",
+    "example_formal_kr": "회의 중에 그 아이디어가 저에게 문득 떠올랐습니다.",
+    "example_casual": "Enggak terpikir olehku kalau bakal begini.",
+    "example_casual_kr": "이렇게 될 줄은 나도 모르게 생각이 미치지 못했어.",
+    "word_breakdown": [
+      {
+        "word": "Ide",
+        "meaning": "아이디어"
+      },
+      {
+        "word": "tersebut",
+        "meaning": "그, 저"
+      },
+      {
+        "word": "tiba-tiba",
+        "meaning": "갑자기"
+      },
+      {
+        "word": "terpikir",
+        "meaning": "문득 떠오르다"
+      },
+      {
+        "word": "oleh",
+        "meaning": "~에 의해"
+      },
+      {
+        "word": "saya",
+        "meaning": "나, 저"
+      },
+      {
+        "word": "saat",
+        "meaning": "~할 때"
+      },
+      {
+        "word": "rapat",
+        "meaning": "회의"
+      },
+      {
+        "word": "Enggak",
+        "meaning": "아니, 안 (~않다)"
+      },
+      {
+        "word": "terpikir",
+        "meaning": "생각이 미치다"
+      },
+      {
+        "word": "olehku",
+        "meaning": "나에 의해"
+      },
+      {
+        "word": "kalau",
+        "meaning": "~라면"
+      },
+      {
+        "word": "bakal",
+        "meaning": "~할 것이다"
+      },
+      {
+        "word": "begini",
+        "meaning": "이렇게"
+      }
+    ],
+    "pronunciation": "떠삐끼르",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:00.450Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:00.450Z"
+  },
+  "membutuhkan": {
+    "id": "bipa_0002",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "membutuhkan",
+    "meaning": "~필요하다, ~을 필요로 하다",
+    "pos": "동사",
+    "root": "butuh",
+    "affix_logic": "어근 'butuh'에 기반한 동사 파생 표현",
+    "grammar_rule": "어근 'butuh'(필요)에 주동/능동을 만드는 접두사 'meN-'과 타동사화 및 사동적 의미를 부여하는 접미사 '-kan'이 동시에 결합한 파생동사입니다. 첫소리 자음 'b'는 'meN-'과 결합할 때 형태가 변하지 않고 그대로 유지되어 'membutuhkan'이 됩니다.",
+    "synonym": "perlu (필요하다), memerlukan (~을 필요로 하다)",
+    "antonym": "menolak (거절하다), membuang (버리다)",
+    "context": "비즈니스 상황, 일상 대화, 공식적인 문서 등 대상을 필요로 하거나 요구하는 모든 상황에서 폭넓게 사용되는 매우 빈출도가 높은 동사입니다.",
+    "caution": "어근 'butuh'에 접사 'meN--kan'이 결합된 형태입니다. 구어체에서는 접사를 생략하고 'butuh'만 사용하는 경우가 많으나, 문어체나 격식 있는 자리에서는 'membutuhkan'을 정확히 써야 합니다.",
+    "related": "1타 강사의 암기 팁! '부뚜막'에서 무언가를 간절히 '필요로 한다'고 연상해 보세요. 'butuh'만 알면 'membutuhkan(~을 필요로 하다)'과 'kebutuhan(필요, 생필품)'까지 한 번에 3개 단어를 정복할 수 있습니다!",
+    "example_formal": "Perusahaan kami membutuhkan tenaga kerja yang berpengalaman.",
+    "example_formal_kr": "우리 회사는 경험이 있는 노동력을 필요로 합니다.",
+    "example_casual": "Aku butuh bantuanmu sekarang.",
+    "example_casual_kr": "나 지금 너의 도움이 필요해.",
+    "word_breakdown": [
+      {
+        "word": "Perusahaan",
+        "meaning": "회사"
+      },
+      {
+        "word": "kami",
+        "meaning": "우리 (청자 제외)"
+      },
+      {
+        "word": "membutuhkan",
+        "meaning": "~을 필요로 하다"
+      },
+      {
+        "word": "tenaga",
+        "meaning": "힘, 노동력"
+      },
+      {
+        "word": "kerja",
+        "meaning": "일, 노동"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는 (관계대명사)"
+      },
+      {
+        "word": "berpengalaman",
+        "meaning": "경험이 있는"
+      },
+      {
+        "word": "butuh",
+        "meaning": "어근: butuh"
+      }
+    ],
+    "pronunciation": "멤부뚜깐",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:07.779Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:07.779Z"
+  },
+  "pedengar": {
+    "id": "word_1787138733781_3c0m5",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "pedengar",
+    "meaning": "청취자, 경청하는 사람, 듣는 이",
+    "pos": "명사",
+    "root": "dengar",
+    "affix_logic": "어근 'dengar'에 기반한 명사 파생 표현",
+    "grammar_rule": "동사 어근 'dengar(듣다)'에 행위 주체나 사람을 나타내는 명사화 접사 'pe-'가 결합하여 '~하는 사람'이라는 뜻의 명사 'pedengar'가 파생되었습니다.",
+    "synonym": "pendengar (듣는 사람)",
+    "antonym": "pembicara (말하는 사람, 화자)",
+    "context": "방송 매체의 청취자나 상담, 대화 등에서 상대방의 이야기를 잘 들어주는 사람을 가리킬 때 주로 사용됩니다. 공식적인 자리나 일상 대화 모두에서 폭넓게 쓰입니다.",
+    "caution": "어근 'dengar'에 접사 'pe-'가 붙으면서 어두의 자음 탈락 현상 없이 그대로 결합된 형태입니다. 유사한 단어인 'pendengar'와 발음 및 의미가 매우 유사하게 통용되기도 하므로 문맥에 맞게 이해해야 합니다.",
+    "related": "1타 강사의 암기 팁! 동사 'mendengar(듣다)' 앞에 사람을 만드는 접사 'pe-'가 붙어 '듣는 사람(청취자)'이 되었다고 기억하면 절대 잊어버리지 않습니다!",
+    "example_formal": "Dia adalah seorang pedengar yang baik bagi para kliennya.",
+    "example_formal_kr": "그는 고객들에게 훌륭한 경청자이다.",
+    "example_casual": "Jadi pendengar yang baik itu penting banget.",
+    "example_casual_kr": "좋은 청취자가 되는 것은 정말 중요해.",
+    "word_breakdown": [
+      {
+        "word": "Jadi",
+        "meaning": "~가 되다"
+      },
+      {
+        "word": "pendengar",
+        "meaning": "청취자"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는"
+      },
+      {
+        "word": "baik",
+        "meaning": "좋은"
+      },
+      {
+        "word": "itu",
+        "meaning": "그것은"
+      },
+      {
+        "word": "penting",
+        "meaning": "중요한"
+      },
+      {
+        "word": "banget",
+        "meaning": "정말, 아주"
+      },
+      {
+        "word": "pedengar",
+        "meaning": "청취자, 경청하는 사람, 듣는 이"
+      }
+    ],
+    "pronunciation": "[쁘등아르]",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:11.645Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:11.645Z"
+  },
+  "perdengaran": {
+    "id": "word_1787138733781_qqghn",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "perdengaran",
+    "meaning": "청력, 청취, 듣는 능력",
+    "pos": "명사",
+    "root": "dengar",
+    "affix_logic": "어근 'dengar'에 기반한 명사 파생 표현",
+    "grammar_rule": "어근 'dengar(듣다)'에 명사 파생 접사 'per-...-an'이 결합하여 '~하는 과정/상태/결과'를 뜻하는 명사 'perdengaran'이 되었습니다. 동사나 형용사 어근에 per-와 -an이 동시에 붙으면 주로 추상 명사나 행위의 결과를 나타내는 명사로 변환되는 대표적인 인도네시아어 파생 법입니다.",
+    "synonym": "pendengaran (청각, 듣기)",
+    "antonym": "",
+    "context": "의학, 법률, 공식적인 청문회 또는 일상 대화에서 '듣는 능력'이나 '청력'을 가리킬 때 사용됩니다. 공식 석상에서는 주로 청력 검사나 청취 절차와 관련하여 쓰이며, 일상에서는 신체적 능력인 청각을 뜻하는 'pendengaran'과 혼용되어 쓰이기도 합니다.",
+    "caution": "어근 'dengar'에 접사 'pe-...-an'이 붙어 명사가 된 형태입니다. 유사한 철자인 'pendengaran'과 의미상 거의 동일하게 쓰이지만, 접사 형성 과정에서 형태 변화(per-...-an)가 일어난 형태이므로 정확한 철자와 발음을 익혀두어야 합니다.",
+    "related": "인도네시아어 명사 파생 접사 'pe-...-an'은 '행위의 결과'나 '상태'를 나타냅니다. 동사 'dengar(듣다)'를 바탕으로 '들리는 상태' 혹은 '청각/청취'라는 명사로 파생되는 원리를 이해하면 단번에 암기할 수 있습니다!",
+    "example_formal": "Pemeriksaan medis ini dilakukan untuk menguji tingkat ketajaman perdengaran pasien.",
+    "example_formal_kr": "이 의학적 검사는 환자의 청력 예민도 수준을 테스트하기 위해 진행됩니다.",
+    "example_casual": "Maaf, perdengaran aku agak kurang jelas kalau di tempat ramai.",
+    "example_casual_kr": "미안, 난 시끄러운 곳에 있으면 청력이 좀 잘 안 들려(귀가 좀 어두워).",
+    "word_breakdown": [
+      {
+        "word": "Pemeriksaan",
+        "meaning": "검사, 조사"
+      },
+      {
+        "word": "medis",
+        "meaning": "의학의, 의료의"
+      },
+      {
+        "word": "ini",
+        "meaning": "이, 이것"
+      },
+      {
+        "word": "dilakukan",
+        "meaning": "행해진다, 실시된다"
+      },
+      {
+        "word": "untuk",
+        "meaning": "~를 위해"
+      },
+      {
+        "word": "menguji",
+        "meaning": "테스트하다, 시험하다"
+      },
+      {
+        "word": "tingkat",
+        "meaning": "수준, 단계"
+      },
+      {
+        "word": "ketajaman",
+        "meaning": "예리함, 예민함"
+      },
+      {
+        "word": "perdengaran",
+        "meaning": "청력, 청취"
+      },
+      {
+        "word": "pasien",
+        "meaning": "환자"
+      }
+    ],
+    "pronunciation": "쁘르등아란",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:18.339Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:18.339Z"
+  },
+  "peingat": {
+    "id": "word_1787138733781_dq1d5",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "peingat",
+    "meaning": "상기시키는 것, 주의를 환기하는 것, 경고하는 사람 (또는 사물)",
+    "pos": "명사",
+    "root": "ingat",
+    "affix_logic": "어근 'ingat'에 기반한 명사 파생 표현",
+    "grammar_rule": "명사나 도구를 만드는 접사 'pe-'가 어근 'ingat' 앞에 결합하여 파생어 명사를 형성했습니다. 모음으로 시작하는 어근 앞에서 'pe-'가 그대로 유지되거나 발음상 n이 첨가되는 형태적 특징을 보여줍니다.",
+    "synonym": "pengingat (상기시키는 것)",
+    "antonym": "",
+    "context": "주로 어떤 사실을 잊지 않도록 경각심을 주거나 일깨워주는 도구, 메모, 또는 사람을 가리킬 때 사용됩니다. 공식적인 문서나 일상적인 대화에서 주의를 환기하는 맥락에 어울립니다.",
+    "caution": "표준 인도네시아어 형태인 'pengingat'의 변형 또는 구어체적 표현으로 쓰일 수 있으나, 공식 글쓰기에서는 'pengingat'을 사용하는 것이 더 자연스럽고 정확합니다.",
+    "related": "어근 'ingat(기억하다)'에 주체나 도구를 만드는 접사 'pe-'가 결합된 형태입니다. 'pengingat'이 표준형이므로 두 단어를 함께 기억해두면 매우 유용합니다!",
+    "example_formal": "Pemberشuan ini berfungsi sebagai peingat bagi seluruh karyawan.",
+    "example_formal_kr": "이 공지사항은 모든 직원들에게 주의를 환기시키는 역할을 합니다.",
+    "example_casual": "Catatan ini jadi peingat buat aku supaya nggak lupa.",
+    "example_casual_kr": "이 메모는 내가 까먹지 않도록 상기시켜주는 역할을 해.",
+    "word_breakdown": [
+      {
+        "word": "Catatan",
+        "meaning": "메모, 기록"
+      },
+      {
+        "word": "ini",
+        "meaning": "이, 이것"
+      },
+      {
+        "word": "jadi",
+        "meaning": "~가 되다"
+      },
+      {
+        "word": "peingat",
+        "meaning": "상기시키는 것"
+      },
+      {
+        "word": "buat",
+        "meaning": "~를 위해, ~에게"
+      },
+      {
+        "word": "aku",
+        "meaning": "나"
+      },
+      {
+        "word": "supaya",
+        "meaning": "~하도록"
+      },
+      {
+        "word": "nggak",
+        "meaning": "~않다 (아니다의 구어체)"
+      },
+      {
+        "word": "lupa",
+        "meaning": "잊다, 까먹다"
+      }
+    ],
+    "pronunciation": "쁘인가뜰",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:25.860Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:25.860Z"
+  },
+  "peringatan": {
+    "id": "word_1787138733781_03nrp",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "peringatan",
+    "meaning": "경고, 주의, 기억, 기념",
+    "pos": "명사",
+    "root": "ingat",
+    "affix_logic": "어근 'ingat'에 기반한 명사 파생 표현",
+    "grammar_rule": "명사나 동사 어근에 접두사 pe-와 접미사 -an이 동시 결합(pe-...-an 접사)하여 상태나 행위의 결과, 또는 그러한 도구를 나타내는 명사 파생 규칙이 적용되었습니다. 어근 'ingat'에 peN-과 -an이 붙으면서 어근의 첫소리 i는 변동 없이 그대로 유지되어 'peringatan'이라는 명사가 완성되었습니다.",
+    "synonym": "teguran (질책, 주의), memoriam (기념)",
+    "antonym": "pujian (칭찬)",
+    "context": "공문서나 비즈니스 상황에서 법규 위반 등에 대한 '경고'나 '주의'를 뜻할 때 주로 쓰이며, 일상에서는 '기억나게 하는 것'이나 국경일 등의 '기념일(hari peringatan)'을 의미하는 맥락에서도 폭넓게 사용됩니다.",
+    "caution": "어근 'ingat(기억하다)'에서 파생되어 맥락에 따라 '경고'라는 날카로운 의미와 '기념'이라는 부드러운 의미를 모두 가지므로, 문맥을 파악하지 않으면 오해할 수 있으니 주의해야 합니다.",
+    "related": "인도네시아어 핵심 접사 pe-...-an이 결합하여 '동사/형용사'를 '명사(과정, 결과, 도구 등)'로 만드는 대표적인 파생어 공식입니다! ingata(기억하다) 앞에 pe-, 뒤에 -an이 붙어 '기억나게 하는 것 -> 경고, 주의'가 되었다고 연상하면 평생 안 까먹습니다!",
+    "example_formal": "Peringatan tertulis telah diberikan kepada karyawan yang melanggar aturan.",
+    "example_formal_kr": "규정을 위반한 직원에게 서면 경고가 주어졌습니다.",
+    "example_casual": "Jangan lupa ini cuma peringatan terakhir ya!",
+    "example_casual_kr": "이거 마지막 경고인 거 잊지 마!",
+    "word_breakdown": [
+      {
+        "word": "Peringatan",
+        "meaning": "경고"
+      },
+      {
+        "word": "tertulis",
+        "meaning": "서면의, 쓰여진"
+      },
+      {
+        "word": "telah",
+        "meaning": "~했다 (완료)"
+      },
+      {
+        "word": "diberikan",
+        "meaning": "주어졌다"
+      },
+      {
+        "word": "kepada",
+        "meaning": "~에게"
+      },
+      {
+        "word": "karyawan",
+        "meaning": "직원"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는 (관계대명사)"
+      },
+      {
+        "word": "melanggar",
+        "meaning": "위반하다"
+      },
+      {
+        "word": "aturan.",
+        "meaning": "규정"
+      },
+      {
+        "word": "Jangan",
+        "meaning": "~하지 마라"
+      },
+      {
+        "word": "lupa",
+        "meaning": "잊다"
+      },
+      {
+        "word": "ini",
+        "meaning": "이것은"
+      },
+      {
+        "word": "cuma",
+        "meaning": "단지, 겨우"
+      },
+      {
+        "word": "peringatan",
+        "meaning": "경고"
+      },
+      {
+        "word": "terakhir",
+        "meaning": "마지막의"
+      },
+      {
+        "word": "ya!",
+        "meaning": "~지! (어조사)"
+      }
+    ],
+    "pronunciation": "[쁘링아딴]",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:30.208Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:30.208Z"
+  },
+  "pelihat": {
+    "id": "word_1787138733781_035lv",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "pelihat",
+    "meaning": "시선 담당자, 시선 전문가, 구경꾼",
+    "pos": "명사",
+    "root": "lihat",
+    "affix_logic": "어근 'lihat'에 기반한 명사 파생 표현",
+    "grammar_rule": "동사 어근 'lihat'에 명사/행위자를 만드는 접사 'pe-'가 결합하여 '~하는 사람'이라는 뜻의 파생 명사 'pelihat'가 되었습니다. 자음 l로 시작하는 어근이므로 'pe-' 접사가 그대로 결합합니다.",
+    "synonym": "pengamat (관찰자)",
+    "antonym": "",
+    "context": "주로 미술, 패션, 연출 등에서 시각적인 전문성을 가지고 평가하거나 바라보는 역할을 뜻하거나, 단순히 사건을 지켜보는 구경꾼을 비유적으로 표현할 때 사용합니다.",
+    "caution": "일반적인 동사 'melihat(보다)'와 혼동하지 않도록 주의해야 합니다. 'pe-' 접사가 붙어 사람 명사(시선을 두는 사람, 보는 사람)가 되었음을 기억하세요.",
+    "related": "어근 'lihat(보다)'에 사람을 만드는 접사 'pe-'가 붙어 '보는 사람'이라는 뜻이 되었습니다. 'pelajar(학생)'처럼 'pe-' 접사의 패턴을 연상하면 쉽게 암기할 수 있습니다!",
+    "example_formal": "Dia bertindak sebagai pelihat utama dalam acara pameran seni itu.",
+    "example_formal_kr": "그는 그 미술 전시회 행사의 주요 시선 담당자로 활동했다.",
+    "example_casual": "Jangan jadi pelihat saja, ayo bantu kerja.",
+    "example_casual_kr": "구경꾼으로만 있지 말고, 와서 일 좀 도와줘.",
+    "word_breakdown": [
+      {
+        "word": "Jangan",
+        "meaning": "~하지 마라"
+      },
+      {
+        "word": "jadi",
+        "meaning": "되다"
+      },
+      {
+        "word": "pelihat",
+        "meaning": "구경꾼"
+      },
+      {
+        "word": "saja,",
+        "meaning": "만"
+      },
+      {
+        "word": "ayo",
+        "meaning": "자, 어서"
+      },
+      {
+        "word": "bantu",
+        "meaning": "돕다"
+      },
+      {
+        "word": "kerja.",
+        "meaning": "일"
+      }
+    ],
+    "pronunciation": "[쁠리핫]",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:33.764Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:33.765Z"
+  },
+  "perlihatan": {
+    "id": "word_1787138733781_txxbi",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "perlihatan",
+    "meaning": "시선, 시야, 보이는 상태 (※ 주의: 일상 인도네시아어에서 흔히 쓰이는 표준어는 penglihatan이며, perlihatan은 드물게 파생된 형태이거나 방언/오기일 수 있으므로 유사 형태인 penglihatan의 뉘앙스로 이해하는 것이 좋습니다)",
+    "pos": "명사",
+    "root": "lihat",
+    "affix_logic": "어근 'lihat'에 기반한 명사 파생 표현",
+    "grammar_rule": "어근 lihat(동사: 보다)에 접두사 pe-와 접미사 -an이 동시 결합(Circumfix pe-...-an)하여 상태나 결과, 과정을 나타내는 명사로 파생되었습니다. 다만, 어근의 첫소리 'l'은 자음 탈락이나 비음 동화 대상이 아니므로 형태가 유지되나, 실제 언어 사용 빈도상 peN- 접사가 결합한 penglihatan이 표준형으로 완전히 굳어져 있다는 점을 문법적으로 꼭 기억하세요.",
+    "synonym": "penglihatan (시력, 시야, 보는 것)",
+    "antonym": "",
+    "context": "주로 물리적인 시야나 시선이 닿는 범위, 혹은 무언가를 보는 과정과 관련된 상황에서 사용됩니다. 다만 현대 인도네시아어 정식 표준어로는 'penglihatan'을 훨씬 빈번하게 사용하므로 이 점을 유의해야 합니다.",
+    "caution": "어근 lihat(보다)에 접사 pe-...-an이 결합할 때, 표준 명사형 접사는 peN- 형태인 penglihatan이 정석입니다. perlihatan은 간혹 비표준적이거나 특정 지역 방언, 혹은 오탈자로 쓰일 수 있으므로 작문이나 공식적인 자리에서는 반드시 'penglihatan'을 사용하는 것이 안전합니다.",
+    "related": "1타 강사의 꿀팁! 'lihat(보다)'라는 동사에 명사를 만드는 접사 pe-...-an이 붙어서 '보는 것, 시야, 시선'이라는 명사가 됩니다. 코끼리거울처럼 penglihatan이 귀에 익숙할 테니, 헷갈리지 않게 표준어 penglihatan으로 통째로 외워두는 것이 백전백승입니다!",
+    "example_formal": "Perlihatan beliau terhalang oleh bangunan tinggi di depan kantor.",
+    "example_formal_kr": "그분의 시야가 사무실 앞의 높은 건물 때문에 가려졌습니다.",
+    "example_casual": "Perlihatan aku jadi terbatas gara-gara kabut.",
+    "example_casual_kr": "안개 때문에 내 시야가 제한되었어.",
+    "word_breakdown": [
+      {
+        "word": "Perlihatan",
+        "meaning": "시야, 보이는 상태"
+      },
+      {
+        "word": "beliau",
+        "meaning": "그분 (높임말)"
+      },
+      {
+        "word": "terhalang",
+        "meaning": "가려지다, 방해받다"
+      },
+      {
+        "word": "oleh",
+        "meaning": "~에 의해"
+      },
+      {
+        "word": "bangunan",
+        "meaning": "건물"
+      },
+      {
+        "word": "tinggi",
+        "meaning": "높은"
+      },
+      {
+        "word": "di",
+        "meaning": "~에"
+      },
+      {
+        "word": "depan",
+        "meaning": "앞"
+      },
+      {
+        "word": "kantor.",
+        "meaning": "사무실."
+      },
+      {
+        "word": "aku",
+        "meaning": "나 (비격식)"
+      },
+      {
+        "word": "jadi",
+        "meaning": "그래서, ~가 되다"
+      },
+      {
+        "word": "terbatas",
+        "meaning": "제한된"
+      },
+      {
+        "word": "gara-gara",
+        "meaning": "~ 때문에 (구어체)"
+      },
+      {
+        "word": "kabut.",
+        "meaning": "안개."
+      }
+    ],
+    "pronunciation": "쁠리하딴",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:38.936Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:38.936Z"
+  },
+  "pepilih": {
+    "id": "word_1787138733781_pgpjb",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "pepilih",
+    "meaning": "선발 담당자, 선발 전문가, 까다롭게 고르는 사람",
+    "pos": "명사",
+    "root": "pilih",
+    "affix_logic": "어근 'pilih'에 기반한 명사 파생 표현",
+    "grammar_rule": "어근 'pilih'(선택하다)에 접두사적 성격의 음절 반복 및 pe- 파생이 적용되어 '어떤 일을 전문적으로 수행하는 주체(사람)'를 나타내는 명사로 변환된 형태입니다. 인도네시아어의 명사 파생 접사 규칙 중 어두 자음이 반복되거나 형태가 변형되는 특수한 형태소 결합 원리를 보여줍니다.",
+    "synonym": "juri (심사위원), penyeleksi (선발자)",
+    "antonym": "penyabar (참을성이 많은 사람)",
+    "context": "주로 공식적인 오디션, 채용, 경연대회 등에서 사람이나 사물을 엄격하게 심사하고 고르는 '선발 담당자'를 지칭하거나, 일상생활에서 무엇이든 까다롭게 골라내는 사람을 비유적으로 표현할 때 사용합니다.",
+    "caution": "일반적인 동사 'memilih(선택하다)'나 명사 'pilihan(선택, 선택된 것)'과 어원을 같이 하지만, 'pepilih'는 특유의 어두 중복(pe-) 형태를 띠므로 일상 대화에서 빈번하게 쓰이지는 않는 문학적이거나 전문적인 뉘앙스가 있을 수 있습니다.",
+    "related": "어근 'pilih(선택하다)' 앞에 첫 음절이 반복되면서 pe-가 붙는 형태(pe- + p-ilih)로, 어떤 행동을 전문적으로 하거나 자주 하는 사람의 특성을 나타내는 명사 파생 형태입니다. '선택(pilih)을 거듭하는 전문가'로 연상하면 쉽게 외워집니다.",
+    "example_formal": "Dia ditunjuk sebagai pepilih dalam kompetisi menyanyi nasional itu.",
+    "example_formal_kr": "그는 그 전국 노래 경연대회에서 선발 담당자로 임명되었습니다.",
+    "example_casual": "Jangan jadi pepilih kalau cuma mau makan siang biasa.",
+    "example_casual_kr": "그냥 평범한 점심을 먹을 거라면 너무 까다롭게 고르지 마.",
+    "word_breakdown": [
+      {
+        "word": "Dia",
+        "meaning": "그/그녀"
+      },
+      {
+        "word": "ditunjuk",
+        "meaning": "임명되었다"
+      },
+      {
+        "word": "sebagai",
+        "meaning": "~로서"
+      },
+      {
+        "word": "pepilih",
+        "meaning": "선발 담당자"
+      },
+      {
+        "word": "dalam",
+        "meaning": "~에서/안에서"
+      },
+      {
+        "word": "kompetisi",
+        "meaning": "대회/경연"
+      },
+      {
+        "word": "menyanyi",
+        "meaning": "노래하는"
+      },
+      {
+        "word": "nasional",
+        "meaning": "전국적인/국가의"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      }
+    ],
+    "pronunciation": "쁘필리",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:46.343Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:46.343Z"
+  },
+  "perpilihan": {
+    "id": "word_1787138733781_fchii",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "perpilihan",
+    "meaning": "선거, 투표; 선발 과정, 선택",
+    "pos": "명사",
+    "root": "pilih",
+    "affix_logic": "어근 'pilih'에 기반한 명사 파생 표현",
+    "grammar_rule": "어근 'pilih(동사: 고르다)'에 접사 'per-...-an'이 결합하여 '과정, 상태, 결과'를 나타내는 명사로 파생되었습니다. 인도네시아어에서 'per-...-an' 접사 구문은 주로 어떠한 행위의 과정이나 장소, 결과를 명사화할 때 강력하게 작용합니다.",
+    "synonym": "pemilihan (선거, 선택)",
+    "antonym": "",
+    "context": "정치적인 선거(Pemilu)나 조직 내부의 대표 선발, 투표 등의 공식적이고 격식 있는 상황에서 주로 사용됩니다. 때로는 일반적인 선택의 과정을 나타낼 때도 쓰이지만 주로 선거 관련 맥락에서 자주 접하게 됩니다.",
+    "caution": "어근 'pilih(선택하다)'에서 파생된 'pemilihan'과 혼동하기 쉽습니다. 'pemilihan'이 일반적인 선택이나 선거를 폭넓게 의미한다면, 'perpilihan'은 선거 절차나 투표 행위와 관련된 상태나 과정에 좀 더 초점을 맞추어 사용됩니다.",
+    "related": "1타 강사의 암기 비법: 어근 'pilih(고르다)' 앞에 접두사 'per-'와 접미사 '-an'이 동시에 붙어 '선택하는 행위나 절차'를 뜻하는 명사가 되었다고 기억하세요! 선거철 뉴스를 볼 때 가장 많이 나오는 단어 중 하나입니다.",
+    "example_formal": "Perpilihan umum akan diselenggarakan pada tahun depan.",
+    "example_formal_kr": "총선이 내년에 개최될 예정입니다.",
+    "example_casual": "Kapan jadwal perpilihan ketua kelas kita?",
+    "example_casual_kr": "우리 반 반장 선거 일정은 언제야?",
+    "word_breakdown": [
+      {
+        "word": "Perpilihan",
+        "meaning": "선거"
+      },
+      {
+        "word": "umum",
+        "meaning": "일반의, 총"
+      },
+      {
+        "word": "akan",
+        "meaning": "~할 것이다"
+      },
+      {
+        "word": "diselenggarakan",
+        "meaning": "개최되다, 열리다"
+      },
+      {
+        "word": "pada",
+        "meaning": "~에"
+      },
+      {
+        "word": "tahun",
+        "meaning": "년"
+      },
+      {
+        "word": "depan",
+        "meaning": "앞, 다음"
+      },
+      {
+        "word": "Kapan",
+        "meaning": "언제"
+      },
+      {
+        "word": "jadwal",
+        "meaning": "일정, 스케줄"
+      },
+      {
+        "word": "perpilihan",
+        "meaning": "선거, 선발"
+      },
+      {
+        "word": "ketua",
+        "meaning": "장, 대표"
+      },
+      {
+        "word": "kelas",
+        "meaning": "반, 학급"
+      },
+      {
+        "word": "kita",
+        "meaning": "우리"
+      }
+    ],
+    "pronunciation": "[쁘르삘리한]",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:51.740Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:51.740Z"
+  },
+  "peduga": {
+    "id": "word_1787138780733_ct3y9",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "peduga",
+    "meaning": "해당 항목 담당자, 해당 항목 전문가",
+    "pos": "명사",
+    "root": "duga",
+    "affix_logic": "어근 'duga'에 기반한 명사 파생 표현",
+    "grammar_rule": "어근 'duga'(동사: 추측하다, 짐작하다)에 주체나 행위자를 나타내는 명사 파생 접사 'pe-'가 결합하여 'peduga'라는 명사가 되었습니다. 인도네시아어 문법 규칙상 자음 'd'로 시작하는 어근 앞에서는 접사 'peN-'의 'N'이 탈락하여 'pe-' 형태로 결합합니다.",
+    "synonym": "penanggung jawab (책임자), ahli (전문가)",
+    "antonym": "",
+    "context": "비즈니스, 공식 업무, 프로젝트 회의 등에서 특정 분야나 항목에 대한 실무 책임을 지고 있는 사람을 가리킬 때 주로 사용됩니다. 정중하고 격식 있는 자리에서 전문가나 담당자를 지칭하기에 적합합니다.",
+    "caution": "어근 'duga'(추측하다, 짐작하다)에서 파생된 단어이므로, 일반적인 의미인 '추측하는 사람'으로 오해할 수 있으나 실무 현장에서는 특정 업무나 항목의 '담당자/전문가'라는 특수한 의미로 쓰이므로 문맥에 따른 해석에 주의해야 합니다.",
+    "related": "인도네시아어 명사 파생 접사 peN-이 어근 duga(추측하다, 짐작하다)와 결합하여 '어떤 일을 전문적으로 하거나 그 대상이 되는 사람'을 뜻하는 명사가 되었습니다. 'duga(추측)'에서 출발해 '예측을 도맡아 하는 전문가/담당자'로 의미가 확장되었다고 연상하면 암기하기 쉽습니다.",
+    "example_formal": "Pihak manajemen menunjuk Bapak Andi sebagai peduga proyek pembangunan ini.",
+    "example_formal_kr": "경영진측은 안디 씨를 이번 건설 프로젝트의 해당 항목 담당자로 지명했습니다.",
+    "example_casual": "Siapa peduga untuk bagian logistik di acara kita besok?",
+    "example_casual_kr": "내일 우리 행사에서 물류 파트 담당자가 누구야?",
+    "word_breakdown": [
+      {
+        "word": "Pihak",
+        "meaning": "쪽, 편, 당사자"
+      },
+      {
+        "word": "manajemen",
+        "meaning": "경영진, 관리부"
+      },
+      {
+        "word": "menunjuk",
+        "meaning": "지명하다, 임명하다"
+      },
+      {
+        "word": "Bapak",
+        "meaning": "~씨, 아버지 (존칭)"
+      },
+      {
+        "word": "Andi",
+        "meaning": "안디 (인명)"
+      },
+      {
+        "word": "sebagai",
+        "meaning": "~로서, ~로"
+      },
+      {
+        "word": "peduga",
+        "meaning": "담당자, 전문가"
+      },
+      {
+        "word": "proyek",
+        "meaning": "프로젝트, 사업"
+      },
+      {
+        "word": "pembangunan",
+        "meaning": "건설, 개발"
+      },
+      {
+        "word": "ini",
+        "meaning": "이, 이것"
+      },
+      {
+        "word": "Siapa",
+        "meaning": "누구"
+      },
+      {
+        "word": "untuk",
+        "meaning": "~를 위한, ~에 대한"
+      },
+      {
+        "word": "bagian",
+        "meaning": "부분, 부서, 파트"
+      },
+      {
+        "word": "logistik",
+        "meaning": "물류"
+      },
+      {
+        "word": "di",
+        "meaning": "~에서, ~에"
+      },
+      {
+        "word": "acara",
+        "meaning": "행사, 이벤트"
+      },
+      {
+        "word": "kita",
+        "meaning": "우리 (청자 포함)"
+      },
+      {
+        "word": "besok",
+        "meaning": "내일"
+      }
+    ],
+    "pronunciation": "쁘두가",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:08:56.105Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:08:56.105Z"
+  },
+  "perdugaan": {
+    "id": "word_1787138780733_xukah",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "perdugaan",
+    "meaning": "추정, 짐작, 예상, 가설 (해당 항목 과정, 해당 항목 절차 및 업무와 관련된 추정)",
+    "pos": "명사",
+    "root": "duga",
+    "affix_logic": "어근 'duga'에 기반한 명사 파생 표현",
+    "grammar_rule": "어근 'duga'(추측하다)에 명사 파생 접사 조합인 'per-...-an'이 결합하여 '~하는 행위/과정/결과'를 뜻하는 명사 'perdugaan'이 되었습니다. 동사적 성격을 품은 추상 명사로서 문장 주어 및 목적어 자리에 유연하게 활용됩니다.",
+    "synonym": "asumsi (가정), perkiraan (예측, 추산)",
+    "antonym": "fakta (사실)",
+    "context": "비즈니스 회의, 공식 보고서, 학술 연구 등의 격식 있는 상황에서 어떤 사안에 대한 사전 추정이나 가설을 나타낼 때 주로 쓰입니다. 또한 일상 대화에서 상대방의 짐작이나 예상을 가볍게 언급할 때도 사용됩니다.",
+    "caution": "동사 'menduga(추측하다)'와 혼동하기 쉽고, 명사형 접사 ke-an이 아닌 per-an이 붙어 '추정하는 행위나 그 결과물'의 의미를 갖는 파생 명사가 되었다는 점에 유의하세요. 완전히 확실한 사실이 아닌 짐작의 뉘앙스를 담고 있습니다.",
+    "related": "어근 'duga(추측하다)'에 접두사 'per-'와 접미사 '-an'이 동시에 붙어 행위의 결과나 상태를 나타내는 명사가 되었습니다. 'menduga(추측하다)', 'terduga(추측된)'와 같은 파생어들과 함께 묶어서 외우면 어휘력이 단숨에 확장됩니다!",
+    "example_formal": "Perdugaan awal mengenai proyek ini harus segera ditinjau kembali.",
+    "example_formal_kr": "이 프로젝트에 대한 초기 추정은 즉시 재검토되어야 합니다.",
+    "example_casual": "Perdugaan kamu soal harga rumah itu ternyata benar.",
+    "example_casual_kr": "그 집 가격에 대한 네 짐작이 결국 맞았어.",
+    "word_breakdown": [
+      {
+        "word": "Perdugaan",
+        "meaning": "추정"
+      },
+      {
+        "word": "awal",
+        "meaning": "초기의"
+      },
+      {
+        "word": "mengenai",
+        "meaning": "~에 관한"
+      },
+      {
+        "word": "proyek",
+        "meaning": "프로젝트"
+      },
+      {
+        "word": "ini",
+        "meaning": "이"
+      },
+      {
+        "word": "harus",
+        "meaning": "해야 한다"
+      },
+      {
+        "word": "segera",
+        "meaning": "즉시"
+      },
+      {
+        "word": "ditinjau",
+        "meaning": "검토되다"
+      },
+      {
+        "word": "kembali",
+        "meaning": "다시"
+      },
+      {
+        "word": "kamu",
+        "meaning": "너의"
+      },
+      {
+        "word": "soal",
+        "meaning": "~에 대한"
+      },
+      {
+        "word": "harga",
+        "meaning": "가격"
+      },
+      {
+        "word": "rumah",
+        "meaning": "집"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "ternyata",
+        "meaning": "알고 보니"
+      },
+      {
+        "word": "benar",
+        "meaning": "맞는, 옳은"
+      }
+    ],
+    "pronunciation": "[쁘루두간]",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:09:00.297Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:09:00.297Z"
+  },
+  "pepikir": {
+    "id": "word_1787138814211_yh4ej",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "pepikir",
+    "meaning": "해당 항목 담당자, 해당 항목 전문가",
+    "pos": "명사",
+    "root": "pikir",
+    "affix_logic": "어근 'pikir'에 기반한 명사 파생 표현",
+    "grammar_rule": "명사나 형용사 어근에 peN- 접사가 붙어 사람이나 도구를 나타내는 파생 명사가 되는 규칙의 일종입니다. 여기서는 특수한 형태로 파생되어 특정 분야의 전문가나 담당자를 뜻하는 명사로 기능합니다.",
+    "synonym": "ahli (전문가), penanggung jawab (책임자)",
+    "antonym": "",
+    "context": "주로 비즈니스나 공식적인 업무 환경에서 특정 프로젝트나 분야를 전담하여 맡고 있는 전문가나 담당자를 지칭할 때 사용합니다.",
+    "caution": "일반적인 동사 'pikir(생각하다)'나 명사 'pikiran(생각)'과 혼동하지 않도록 주의해야 합니다. 의미가 파생된 형태이므로 문맥을 잘 파악해야 합니다.",
+    "related": "어근 'pikir(생각)'에서 파생된 형태로, 깊이 생각하고 연구하여 해당 분야를 전담하는 사람이라는 뉘앙스로 기억하면 암기하기 쉽습니다.",
+    "example_formal": "Dia adalah pepikir dalam bidang teknologi informasi di perusahaan ini.",
+    "example_formal_kr": "그는 이 회사에서 정보 기술 분야의 담당자(전문가)입니다.",
+    "example_casual": "Dia pepikir kita untuk urusan pemasaran.",
+    "example_casual_kr": "그는 마케팅 업무에 관한 우리 측 담당자야.",
+    "word_breakdown": [
+      {
+        "word": "Dia",
+        "meaning": "그(녀)"
+      },
+      {
+        "word": "adalah",
+        "meaning": "~이다"
+      },
+      {
+        "word": "pepikir",
+        "meaning": "담당자, 전문가"
+      },
+      {
+        "word": "dalam",
+        "meaning": "~안에서, 분야에서"
+      },
+      {
+        "word": "bidang",
+        "meaning": "분야"
+      },
+      {
+        "word": "teknologi",
+        "meaning": "기술"
+      },
+      {
+        "word": "informasi",
+        "meaning": "정보"
+      },
+      {
+        "word": "di",
+        "meaning": "~에"
+      },
+      {
+        "word": "perusahaan",
+        "meaning": "회사"
+      },
+      {
+        "word": "ini.",
+        "meaning": "이"
+      },
+      {
+        "word": "kita",
+        "meaning": "우리"
+      },
+      {
+        "word": "untuk",
+        "meaning": "~을 위해, ~에 대한"
+      },
+      {
+        "word": "urusan",
+        "meaning": "업무, 일"
+      },
+      {
+        "word": "pemasaran.",
+        "meaning": "마케팅"
+      }
+    ],
+    "pronunciation": "쁘피키르",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:09:05.514Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:09:05.514Z"
+  },
+  "perpikiran": {
+    "id": "word_1787138814211_51v6g",
+    "category_id": "core_verbs",
+    "subcategory_id": "mental_verbal",
+    "word": "perpikiran",
+    "meaning": "생각함, 사고방식, 견해",
+    "pos": "명사",
+    "root": "pikir",
+    "affix_logic": "어근 'pikir'에 기반한 명사 파생 표현",
+    "grammar_rule": "어근 'pikir'(동사/명사: 생각하다/생각)에 접두사 'per-'와 접미사 '-an'이 동시에 결합하여 '어떤 상태나 과정, 결과'를 나타내는 명사로 파생되었습니다. 인도네시아어의 동시 접사(simulfix) 결합 규칙에 따라 어근의 의미가 추상 명사화된 형태입니다.",
+    "synonym": "pemikiran (생각, 사고), pandangan (관점)",
+    "antonym": "",
+    "context": "주로 비즈니스, 공식적인 논평, 또는 철학적이고 진지한 대화에서 어떤 사안에 대한 깊은 '생각', '사고방식', '견해'를 나타낼 때 사용됩니다. 격식 있는 분위기에서 자주 쓰입니다.",
+    "caution": "어근 'pikir(생각하다)'에서 파생된 'pemikiran'과 형태가 유사하여 혼동하기 쉽습니다. 'pemikiran'이 보다 일반적인 '사고, 생각'의 명사형으로 훨씬 빈번하게 사용되므로, 'perpikiran' 사용 시 문맥에 자연스러운지 확인하는 것이 좋습니다.",
+    "related": "인도네시아어 명사 파생 접사 per-~-an은 '과정, 상태, 또는 그러한 장소'를 나타냅니다. 어근 pikir(생각)에 접사가 붙어 '생각하는 과정이나 상태' 즉 '사고, 생각함'이라는 뜻이 되었다고 연상하면 암기하기 쉽습니다!",
+    "example_formal": "Keputusan ini diambil berdasarkan perpikiran yang matang dan logis.",
+    "example_formal_kr": "이 결정은 성숙하고 논리적인 사고를 바탕으로 내려졌습니다.",
+    "example_casual": "Perpikiran dia tentang masalah itu sangat berbeda dariku.",
+    "example_casual_kr": "그 문제에 대한 그의 생각은 나와 아주 달라.",
+    "word_breakdown": [
+      {
+        "word": "Keputusan",
+        "meaning": "결정"
+      },
+      {
+        "word": "ini",
+        "meaning": "이, 이것"
+      },
+      {
+        "word": "diambil",
+        "meaning": "취해지다, 내려지다"
+      },
+      {
+        "word": "berdasarkan",
+        "meaning": "~을 바탕으로"
+      },
+      {
+        "word": "perpikiran",
+        "meaning": "생각, 사고"
+      },
+      {
+        "word": "yang",
+        "meaning": "~하는 (관계대명사)"
+      },
+      {
+        "word": "matang",
+        "meaning": "성숙한, 무르익은"
+      },
+      {
+        "word": "dan",
+        "meaning": "그리고"
+      },
+      {
+        "word": "logis.",
+        "meaning": "논리적인"
+      }
+    ],
+    "pronunciation": "쁘르삐끼란",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T04:09:09.945Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T04:09:09.945Z"
   }
 }
