@@ -95,7 +95,10 @@ const Dictionary = () => {
 
       // 1. 서버에서 공용 AI 재생성 단어 목록 조회
       const fetchRes = await fetchDictOverridesFromSupabase(activeUserLang, activeStudyLang);
-      const remoteMap = fetchRes.success ? (fetchRes.overridesMap || {}) : {};
+      if (!fetchRes.success) {
+        throw new Error(fetchRes.error || 'Supabase 서버에 연결할 수 없습니다.');
+      }
+      const remoteMap = fetchRes.overridesMap || {};
 
       // 2. 현재 브라우저 로컬 오버라이드 로드
       let localMap = {};

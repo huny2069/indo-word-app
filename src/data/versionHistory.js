@@ -4,17 +4,37 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.31';
+export const CURRENT_VERSION = 'v20.32';
 export const CURRENT_VERSION_DATE = '2026-12-05';
-export const CURRENT_VERSION_SUMMARY = "1만 단어장 AI 정밀 재생성 관리자 자동 클라우드 동기화 및 최신 Gemini 4/차세대 모델 동적 갱신 지원";
+export const CURRENT_VERSION_SUMMARY = "1만 단어장 클라우드 동기화 네트워크 오류(Supabase 일시 중지 등) 진단 안내 및 조기 중단 처리 개선";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Sinkronisasi Cloud Otomatis Admin untuk Regenerasi AI Kamus 10K & Pembaruan Model Gemini 4 Terbaru';
-  if (lang === 'en') return 'Admin-Only Auto Cloud Sync for 10K Dictionary AI Regeneration & Dynamic Gemini 4+ Model Discovery';
+  if (lang === 'id') return 'Perbaikan Diagnostik Koneksi Cloud Kamus 10K & Penanganan Error Jaringan Supabase';
+  if (lang === 'en') return 'Improved 10K Dictionary Cloud Sync Diagnostics & Supabase Connection Error Handling';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.32',
+    date: '2026-12-05',
+    badge: 'BUGFIX',
+    title: "1만 단어장 클라우드 동기화 네트워크 오류(Supabase 일시 중지 등) 진단 안내 및 조기 중단 처리 개선",
+    title_id: "Perbaikan Diagnostik Koneksi Cloud Kamus 10K & Penanganan Error Jaringan Supabase",
+    title_en: "Improved 10K Dictionary Cloud Sync Diagnostics & Supabase Connection Error Handling",
+    highlights: [
+      "🔍 [Supabase 연결 오류 원인 안내 개선] 'TypeError: Failed to fetch' 발생 시 연결 대상 호스트와 함께 무료 플랜 일시 중지(Paused) 가능성 및 복구 방법(Restore project)을 명확하게 안내하도록 개선했습니다.",
+      "🛡️ [동기화 조기 중단 처리] 서버 조회 단계에서 연결에 실패하면 불필요한 후속 업로드를 중단하고 로컬 데이터를 안전하게 유지하도록 수정했습니다."
+    ],
+    highlights_id: [
+      "🔍 [Diagnostik Error Koneksi Supabase] Menampilkan pesan yang jelas beserta host tujuan dan panduan pemulihan jika proyek Supabase berstatus Paused.",
+      "🛡️ [Penghentian Dini Sinkronisasi] Menghentikan unggahan lanjutan secara aman apabila tahap pembacaan awal ke server gagal."
+    ],
+    highlights_en: [
+      "🔍 [Clear Supabase Connection Diagnostics] Displays the target host and actionable recovery guidance when 'Failed to fetch' occurs (e.g., paused free-tier project).",
+      "🛡️ [Safe Early-Abort on Fetch Failure] Stops redundant upload attempts when the initial server fetch fails, preserving local data safely."
+    ]
+  },
   {
     version: 'v20.31',
     date: '2026-12-05',

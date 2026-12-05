@@ -180,6 +180,20 @@ export const DICT_SYNC_TOPIC_PREFIX = '__DICT10K__:';
 
 const normalizeDictSyncKey = (str) => (str || '').split('[[')[0].trim().toLowerCase();
 
+const formatSupabaseNetworkError = (rawErr) => {
+  const msg = typeof rawErr === 'string' ? rawErr : (rawErr?.message || '');
+  if (msg.includes('Failed to fetch') || msg.includes('NetworkError') || msg.includes('fetch')) {
+    let host = '';
+    try {
+      host = supabaseUrl ? new URL(supabaseUrl).host : '';
+    } catch {
+      host = supabaseUrl || '';
+    }
+    return `Supabase 서버(${host || '미설정'})에 연결할 수 없습니다. 무료 플랜 일시 중지(Paused) 상태일 수 있으니 supabase.com 대시보드에서 'Restore project'를 확인해주세요.`;
+  }
+  return msg || 'Supabase 통신 오류';
+};
+
 /**
  * shared_words 테이블 스키마에 정확히 맞는 컬럼만 정제 (알 수 없는 컬럼 오류 원천 차단)
  */
@@ -244,7 +258,7 @@ export const uploadDictOverridesToSupabase = async (wordsArray, userLang = 'ko',
 
       if (error) {
         console.error('Supabase Dict Override Upsert Error:', error);
-        return { success: false, uploadedCount, error: error.message };
+        return { success: false, uploadedCount, error: formatSupabaseNetworkError(error) };
       }
       uploadedCount += batch.length;
     }
@@ -252,7 +266,7 @@ export const uploadDictOverridesToSupabase = async (wordsArray, userLang = 'ko',
     return { success: true, uploadedCount };
   } catch (err) {
     console.error('Supabase Dict Override Upsert Exception:', err);
-    return { success: false, uploadedCount: 0, error: err.message };
+    return { success: false, uploadedCount: 0, error: formatSupabaseNetworkError(err) };
   }
 };
 
@@ -278,7 +292,7 @@ export const fetchDictOverridesFromSupabase = async (userLang = 'ko', studyLang 
 
       if (error) {
         console.error('Supabase Dict Override Fetch Error:', error);
-        return { success: false, overridesMap: {}, count: 0, error: error.message };
+        return { success: false, overridesMap: {}, count: 0, error: formatSupabaseNetworkError(error) };
       }
 
       if (!data || data.length === 0) break;
@@ -320,7 +334,7 @@ export const fetchDictOverridesFromSupabase = async (userLang = 'ko', studyLang 
     return { success: true, overridesMap, count: Object.keys(overridesMap).length };
   } catch (err) {
     console.error('Supabase Dict Override Fetch Exception:', err);
-    return { success: false, overridesMap: {}, count: 0, error: err.message };
+    return { success: false, overridesMap: {}, count: 0, error: formatSupabaseNetworkError(err) };
   }
 };
 
