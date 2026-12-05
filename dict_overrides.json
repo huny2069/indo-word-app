@@ -6826,5 +6826,97 @@
     "updated_at": "2026-12-05T03:27:35.640Z",
     "isAiRegenerated": true,
     "regeneratedAt": "2026-12-05T03:27:35.640Z"
+  },
+  "mengliputan lapangan": {
+    "id": "word_1787139233744_d58in",
+    "category_id": "hobby_travel",
+    "subcategory_id": "sports_fitness",
+    "word": "mengliputan lapangan",
+    "meaning": "현장 취재를 하다, 현장을 취재하다",
+    "pos": "동사",
+    "root": "liput, lapang",
+    "affix_logic": "어근 'liputan lapangan'에 기반한 동사 파생 표현",
+    "grammar_rule": "1. 1차 파생 (어근 -> 명사): 어근 'liput(취재하다, 덮다)'에 명사화 접미사 '-an'이 결합하여 'liputan(보도, 취재 기사)'이라는 명사가 형성됩니다. 2. 2차 결합 (복합 명사): 여기에 장소·현장을 뜻하는 'lapangan'이 결합하여 'liputan lapangan(현장 취재)'이라는 복합 명사구가 됩니다. 3. 3차 동사화 변형: 이 복합 형태에 능동태 접두사 'meN-'이 붙어 '취재 활동을 직접 행하다'라는 능동 동사구로 확장되었습니다. 이때 접두사 meN- 뒤에 자음 l이 오므로 탈락 없이 단순 부착 형태인 'meng-' 또는 'me-' 계열의 음운 형태를 취합니다. (표준 규범에서는 'melakukan liputan lapangan' 또는 'meliput lapangan'을 정석으로 권장합니다.)",
+    "synonym": "melakukan liputan lapangan (현장 취재를 진행하다), meliput langsung (현장에서 직접 취재하다)",
+    "antonym": "",
+    "context": "방송국, 신문사, 인터넷 미디어 등 언론 보도 분야에서 취재기자나 촬영팀이 스튜디오나 사무실을 벗어나 실제 사건·사고·행사가 발생한 현장으로 나가서 직접 취재하고 소식을 수집할 때 사용되는 표현입니다.",
+    "caution": "이 표현은 명사 'liputan(취재, 보도)'에 동사화 접두사 'meN-'이 덧붙여진 비표준적/파생적 구어 표현입니다. 표준 인도네시아어(Bahasa Baku) 규정에 따르면 동사 어근 'liput'에 능동 접사 'meN-'을 붙여 'meliput di lapangan(현장에서 취재하다)'으로 쓰거나, 기능 동사를 결합하여 'melakukan liputan lapangan(현장 취재를 수행하다)'으로 표현하는 것이 문법적으로 가장 정확합니다.",
+    "related": "1타 강사의 암기 꿀팁! 어근 'liput'은 원래 무언가를 '덮다, 포괄하다'라는 뜻입니다. 기자가 사건 현장을 샅샅이 '덮듯이 훑어내며' 취재하는 모습을 연상하세요! 'lapangan'은 축구장(lapangan bola)처럼 '넓은 들판/현장'을 뜻하므로 둘이 만나 '현장 취재'가 완성됩니다.",
+    "example_formal": "Para jurnalis ditugaskan untuk mengliputan lapangan peristiwa unjuk rasa tersebut.",
+    "example_formal_kr": "기자들은 그 시위 사건의 현장 취재를 하도록 배정받았습니다.",
+    "example_casual": "Hari ini aku harus mengliputan lapangan sampai malam.",
+    "example_casual_kr": "오늘 나 밤까지 현장 취재를 해야 해.",
+    "word_breakdown": [
+      {
+        "word": "Para",
+        "meaning": "~들 (사람 복수형 접두사)"
+      },
+      {
+        "word": "jurnalis",
+        "meaning": "기자, 언론인"
+      },
+      {
+        "word": "ditugaskan",
+        "meaning": "임무를 받다, 파견되다"
+      },
+      {
+        "word": "untuk",
+        "meaning": "~하기 위하여"
+      },
+      {
+        "word": "mengliputan",
+        "meaning": "취재하다, 보도하다"
+      },
+      {
+        "word": "lapangan",
+        "meaning": "현장, 야외"
+      },
+      {
+        "word": "peristiwa",
+        "meaning": "사건, 일"
+      },
+      {
+        "word": "unjuk",
+        "meaning": "표시, 표명"
+      },
+      {
+        "word": "rasa",
+        "meaning": "의사, 감정 (unjuk rasa: 시위)"
+      },
+      {
+        "word": "tersebut",
+        "meaning": "해당하는, 그"
+      },
+      {
+        "word": "Hari",
+        "meaning": "날, 하루"
+      },
+      {
+        "word": "ini",
+        "meaning": "이, 이번"
+      },
+      {
+        "word": "aku",
+        "meaning": "나 (구어체 1인칭)"
+      },
+      {
+        "word": "harus",
+        "meaning": "~해야 한다"
+      },
+      {
+        "word": "sampai",
+        "meaning": "~까지"
+      },
+      {
+        "word": "malam",
+        "meaning": "밤, 늦은 저녁"
+      }
+    ],
+    "pronunciation": "[멍리뿌딴 라빵안]",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T03:57:36.817Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T03:57:36.817Z"
   }
 }
