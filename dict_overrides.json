@@ -6918,5 +6918,85 @@
     "updated_at": "2026-12-05T03:57:36.817Z",
     "isAiRegenerated": true,
     "regeneratedAt": "2026-12-05T03:57:36.817Z"
+  },
+  "merasuk kalbu": {
+    "id": "emo_0001",
+    "category_id": "human",
+    "subcategory_id": "emotion",
+    "word": "merasuk kalbu",
+    "meaning": "마음에 스며들다, 심금을 울리다",
+    "pos": "명사",
+    "root": "rasuk",
+    "affix_logic": "어근 'rasuk'에 기반한 동사구 파생 표현",
+    "grammar_rule": "어근 'rasuk'에 능동태 접사 'meN-'이 결합하여 'merasuk'(스며들다)라는 동사가 되고, 명사 'kalbu'(마음)가 목적어 또는 수식 관계로 이어져 '마음에 스며들다'라는 의미의 관용구를 이룹니다.",
+    "synonym": "menyentuh hati (마음을 울리다)",
+    "antonym": "",
+    "context": "음악, 예술 작품, 감동적인 이야기나 말 등이 사람의 감정을 깊이 자극하고 마음속 깊은 곳까지 파고들 때 사용하는 시적이고 문학적인 표현입니다.",
+    "caution": "일상적인 가벼운 대화보다는 주로 감상적이거나 문학적인 맥락에서 사용되므로, 너무 가벼운 상황에서 쓰면 다소 어색할 수 있습니다.",
+    "related": "어근 'rasuk'(스며들다, 빙의하다)과 'kalbu'(마음, 심장)가 결합된 표현입니다. 감동적인 멜로디를 들었을 때 '메라숙 깔부!'라고 외워보세요!",
+    "example_formal": "Lagu itu sungguh merasuk kalbu setiap pendengarnya.",
+    "example_formal_kr": "그 노래는 듣는 이의 마음속 깊이 스며든다.",
+    "example_casual": "Suara merدוـduanya benar-benar merasuk kalbu.",
+    "example_casual_kr": "그녀의 목소리는 정말 심금을 울리네.",
+    "word_breakdown": [
+      {
+        "word": "Lagu",
+        "meaning": "노래"
+      },
+      {
+        "word": "itu",
+        "meaning": "그"
+      },
+      {
+        "word": "sungguh",
+        "meaning": "정말로"
+      },
+      {
+        "word": "merasuk",
+        "meaning": "스며들다"
+      },
+      {
+        "word": "kalbu",
+        "meaning": "마음"
+      },
+      {
+        "word": "setiap",
+        "meaning": "모든"
+      },
+      {
+        "word": "pendengarnya",
+        "meaning": "청취자들"
+      },
+      {
+        "word": "Suara",
+        "meaning": "목소리"
+      },
+      {
+        "word": "merdu",
+        "meaning": "감미로운"
+      },
+      {
+        "word": "dia",
+        "meaning": "그녀/그"
+      },
+      {
+        "word": "benar-benar",
+        "meaning": "정말로"
+      },
+      {
+        "word": "merasuk",
+        "meaning": "스며들다"
+      },
+      {
+        "word": "kalbu",
+        "meaning": "마음"
+      }
+    ],
+    "pronunciation": "메라숙 깔부",
+    "study_lang": "id",
+    "user_lang": "ko",
+    "updated_at": "2026-12-05T03:58:28.870Z",
+    "isAiRegenerated": true,
+    "regeneratedAt": "2026-12-05T03:58:28.870Z"
   }
 }
