@@ -1,7 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
-      "log-endpoint": false
+      "log-endpoint": false,
+      "dict-data": false
     }
   },
   "rewrites": [

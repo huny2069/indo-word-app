@@ -4,15 +4,16 @@ import { playAudio } from '../api/ttsApi';
 import { regenerateWordData } from '../api/geminiApi';
 import { convertToCSV } from '../api/csvApi';
 import {
-  supabase,
-  fetchDictOverridesFromSupabase,
-  uploadDictOverridesToSupabase,
-  deleteDictOverrideFromSupabase
-} from '../api/supabase';
+  fetchDictOverridesFromGitHub,
+  uploadDictOverridesToGitHub,
+  deleteDictOverrideFromGitHub,
+  getSavedGitHubToken,
+  saveGitHubToken
+} from '../api/githubDictDb';
 import { 
   BookOpen, Search, Volume2, BookmarkPlus, CheckSquare, Square, 
   ChevronDown, ChevronUp, Sparkles, CheckCircle2, Layers, Loader2, ArrowRight, RotateCcw, FileDown,
-  Cloud, CloudUpload, RefreshCw
+  Cloud, CloudUpload, RefreshCw, KeyRound
 } from 'lucide-react';
 import InteractiveSentence from '../components/InteractiveSentence';
 import { 
@@ -78,29 +79,29 @@ const Dictionary = () => {
   const [isRegenerating, setIsRegenerating] = useState(false);
   const [regenStatus, setRegenStatus] = useState({ current: 0, total: 0, currentWord: '' });
 
-  // [관리자 전용 업로드 / 전 기기 자동 수신] Supabase 클라우드 동기화 State
+  // [관리자 전용 업로드 / 전 기기 자동 수신] GitHub 무료 영구 DB(dict-data 브랜치) 동기화 State
   const [cloudSyncStatus, setCloudSyncStatus] = useState('idle'); // 'idle' | 'syncing' | 'synced' | 'error'
   const [cloudServerCount, setCloudServerCount] = useState(0);
   const [cloudSyncMsg, setCloudSyncMsg] = useState('');
+  const [githubToken, setGithubToken] = useState(() => getSavedGitHubToken());
+  const [showTokenInput, setShowTokenInput] = useState(false);
+  const [tokenDraft, setTokenDraft] = useState(() => getSavedGitHubToken());
 
-  // Supabase 서버와 1만 단어장 AI 재생성 데이터 양방향 동기화
-  const syncDictionaryWithCloud = async (forceUploadAllLocal = false) => {
-    if (!supabase) return;
+  // GitHub dict-data 브랜치와 1만 단어장 AI 재생성(보라색) 단어 양방향 동기화
+  const syncDictionaryWithCloud = async (forceUploadAllLocal = false, tokenOverride = null) => {
+    const activeToken = (tokenOverride !== null ? tokenOverride : githubToken || '').trim();
     setCloudSyncStatus('syncing');
-    setCloudSyncMsg(forceUploadAllLocal ? '내 PC 재생성 단어 전체를 서버에 업로드 중...' : '서버 최신 재생성 단어 동기화 중...');
+    setCloudSyncMsg(forceUploadAllLocal ? '내 PC 보라색 재생성 단어 전체를 GitHub 무료 DB에 업로드 중...' : 'GitHub 무료 DB에서 최신 재생성 단어 동기화 중...');
 
     try {
-      const activeStudyLang = studyLang || 'id';
-      const activeUserLang = userLang || 'ko';
-
-      // 1. 서버에서 공용 AI 재생성 단어 목록 조회
-      const fetchRes = await fetchDictOverridesFromSupabase(activeUserLang, activeStudyLang);
+      // 1. GitHub dict-data 브랜치에서 전 기기 공용 AI 재생성 단어 조회 (토큰 없이도 읽기 가능)
+      const fetchRes = await fetchDictOverridesFromGitHub(activeToken);
       if (!fetchRes.success) {
-        throw new Error(fetchRes.error || 'Supabase 서버에 연결할 수 없습니다.');
+        throw new Error(fetchRes.error || 'GitHub 무료 DB에 연결할 수 없습니다.');
       }
       const remoteMap = fetchRes.overridesMap || {};
 
-      // 2. 현재 브라우저 로컬 오버라이드 로드
+      // 2. 현재 브라우저 로컬 오버라이드(보라색 재생성 단어) 로드
       let localMap = {};
       try {
         const saved = localStorage.getItem('inko_dict_overrides');
@@ -109,55 +110,88 @@ const Dictionary = () => {
         localMap = {};
       }
 
-      // 3. 병합 (서버 데이터 바탕 위에 로컬 최신 데이터 유지)
+      // 3. 병합 (서버 데이터 바탕 위에 내 PC 로컬 재생성 데이터 유지)
       const mergedMap = { ...remoteMap, ...localMap };
       if (Object.keys(mergedMap).length > 0) {
         setDictOverrides(mergedMap);
         localStorage.setItem('inko_dict_overrides', JSON.stringify(mergedMap));
       }
 
-      let finalServerCount = Object.keys(remoteMap).length;
+      const remoteCount = Object.keys(remoteMap).length;
+      const localCount = Object.keys(localMap).length;
 
-      // 4. [관리자 전용] 내 PC에 이미 재생성되어 있던 로컬 단어들을 서버로 자동 업로드
+      // 4. [관리자 전용] 내 PC에 이미 재생성되어 있던 보라색 단어들을 GitHub에 자동 업로드
       if (isAdmin) {
+        if (!activeToken) {
+          setCloudServerCount(remoteCount);
+          setCloudSyncStatus('synced');
+          if (localCount > 0) {
+            setCloudSyncMsg(`서버 ${remoteCount}개 · 내 PC 보라색 단어 ${localCount}개 대기 중 ('GitHub 토큰 설정' 1회 입력 시 자동 업로드)`);
+          } else {
+            setCloudSyncMsg(`GitHub 무료 DB 연결됨 (서버 ${remoteCount}개 · 자동 업로드를 위해 토큰 1회 입력 필요)`);
+          }
+          if (forceUploadAllLocal) {
+            setShowTokenInput(true);
+            alert('관리자 GitHub 토큰을 1회만 입력하시면 내 PC의 보라색 재생성 단어가 모두 자동 업로드됩니다.');
+          }
+          return;
+        }
+
         const wordsToUpload = Object.entries(localMap)
           .filter(([key, val]) => {
             if (!val || !val.word) return false;
             if (forceUploadAllLocal) return true;
-            // 아직 서버에 없는 기존 로컬 재생성 단어만 자동 업로드
             return !remoteMap[key];
           })
           .map(([, val]) => val);
 
         if (wordsToUpload.length > 0) {
-          const uploadRes = await uploadDictOverridesToSupabase(wordsToUpload, activeUserLang, activeStudyLang);
+          const uploadRes = await uploadDictOverridesToGitHub(
+            wordsToUpload,
+            activeToken,
+            `sync: 1만 단어장 내 PC 보라색 재생성 단어 ${wordsToUpload.length}개 자동 업로드`
+          );
           if (uploadRes.success) {
-            finalServerCount = Object.keys({ ...remoteMap, ...localMap }).length;
-            setCloudServerCount(finalServerCount);
+            const finalMap = uploadRes.mergedMap || mergedMap;
+            setDictOverrides(finalMap);
+            localStorage.setItem('inko_dict_overrides', JSON.stringify(finalMap));
+            setCloudServerCount(uploadRes.totalCount);
             setCloudSyncStatus('synced');
-            setCloudSyncMsg(`서버 동기화 완료 (신규 ${uploadRes.uploadedCount}개 자동 업로드 · 전체 ${finalServerCount}개)`);
+            setCloudSyncMsg(`GitHub 무료 DB 동기화 완료 (신규 ${uploadRes.uploadedCount}개 자동 업로드 · 전체 ${uploadRes.totalCount}개)`);
             if (forceUploadAllLocal) {
-              alert(`☁️ 내 PC의 AI 재생성 단어 ${uploadRes.uploadedCount}개를 서버에 모두 업로드했습니다!\n이제 다른 기기에서 접속해도 방금 올린 최신 단어가 자동으로 표시됩니다.`);
+              alert(`☁️ 내 PC의 보라색 AI 재생성 단어 ${uploadRes.uploadedCount}개를 GitHub 무료 영구 DB에 모두 업로드했습니다! (전체 ${uploadRes.totalCount}개)\n이제 내 컴퓨터를 꺼도 스마트폰·태블릿·다른 PC 어디서든 최신 단어가 바로 보입니다.`);
             }
             return;
           } else {
-            throw new Error(uploadRes.error || '서버 업로드 실패');
+            throw new Error(uploadRes.error || 'GitHub 업로드 실패');
           }
         } else if (forceUploadAllLocal) {
-          alert('업로드할 로컬 AI 재생성 단어가 없습니다.');
+          alert(`이미 내 PC의 재생성 단어(${localCount}개)가 모두 GitHub 무료 DB에 동기화되어 있습니다.`);
         }
       }
 
-      setCloudServerCount(finalServerCount);
+      setCloudServerCount(remoteCount);
       setCloudSyncStatus('synced');
-      setCloudSyncMsg(`서버 동기화 완료 (전 기기 공유 ${finalServerCount}개 반영됨)`);
+      setCloudSyncMsg(`GitHub 무료 DB 동기화 완료 (전 기기 공유 ${remoteCount}개 반영됨)`);
     } catch (err) {
       console.error('클라우드 동기화 오류:', err);
       setCloudSyncStatus('error');
       setCloudSyncMsg(`동기화 오류: ${err.message || '서버 연결 실패'}`);
       if (forceUploadAllLocal) {
-        alert(`❌ 서버 일괄 업로드 실패:\n${err.message || 'Supabase 연결 상태를 확인해주세요.'}`);
+        alert(`❌ GitHub 업로드 실패:\n${err.message || '토큰 권한 및 네트워크를 확인해주세요.'}`);
       }
+    }
+  };
+
+  const handleSaveGitHubToken = async () => {
+    const clean = (tokenDraft || '').trim();
+    saveGitHubToken(clean);
+    setGithubToken(clean);
+    setShowTokenInput(false);
+    if (clean) {
+      await syncDictionaryWithCloud(true, clean);
+    } else {
+      setCloudSyncMsg('GitHub 토큰이 해제되었습니다. (읽기 전용 모드)');
     }
   };
 
@@ -474,21 +508,21 @@ const Dictionary = () => {
       setDictOverrides(newOverrides);
       localStorage.setItem('inko_dict_overrides', JSON.stringify(newOverrides));
 
-      // [관리자 전용] 재생성 완료된 단어들을 Supabase 서버에 자동 업로드하여 전 기기 즉시 반영
-      if (isAdmin && supabase && regeneratedBatchForCloud.length > 0) {
+      // [관리자 전용] 재생성 완료된 단어들을 GitHub 무료 DB에 자동 업로드하여 전 기기 즉시 반영
+      if (isAdmin && githubToken && regeneratedBatchForCloud.length > 0) {
         setCloudSyncStatus('syncing');
-        const cloudRes = await uploadDictOverridesToSupabase(
+        const cloudRes = await uploadDictOverridesToGitHub(
           regeneratedBatchForCloud,
-          userLang || 'ko',
-          studyLang || 'id'
+          githubToken,
+          `sync: AI 정밀 재생성 일괄 ${regeneratedBatchForCloud.length}개 자동 업로드`
         );
         if (cloudRes.success) {
-          setCloudServerCount(prev => Math.max(prev, Object.keys(newOverrides).length));
+          setCloudServerCount(cloudRes.totalCount);
           setCloudSyncStatus('synced');
-          setCloudSyncMsg(`방금 재생성한 ${cloudRes.uploadedCount}개 서버 자동 업로드 완료`);
+          setCloudSyncMsg(`방금 재생성한 ${cloudRes.uploadedCount}개 GitHub 자동 업로드 완료 (전체 ${cloudRes.totalCount}개)`);
         } else {
           setCloudSyncStatus('error');
-          setCloudSyncMsg(`자동 업로드 실패: ${cloudRes.error || '서버 오류'}`);
+          setCloudSyncMsg(`자동 업로드 실패: ${cloudRes.error || 'GitHub 오류'}`);
         }
       }
 
@@ -562,21 +596,21 @@ const Dictionary = () => {
       setDictOverrides(newOverrides);
       localStorage.setItem('inko_dict_overrides', JSON.stringify(newOverrides));
 
-      // [관리자 전용] 단일 재생성 완료 즉시 Supabase 서버에 자동 업로드 (전 기기 반영)
-      if (isAdmin && supabase) {
+      // [관리자 전용] 단일 재생성 완료 즉시 GitHub 무료 DB에 자동 업로드 (전 기기 반영)
+      if (isAdmin && githubToken) {
         setCloudSyncStatus('syncing');
-        const cloudRes = await uploadDictOverridesToSupabase(
+        const cloudRes = await uploadDictOverridesToGitHub(
           [enrichedSingle],
-          userLang || 'ko',
-          item.study_lang || studyLang || 'id'
+          githubToken,
+          `sync: '${item.word}' AI 정밀 재생성 자동 업로드`
         );
         if (cloudRes.success) {
-          setCloudServerCount(prev => Math.max(prev, Object.keys(newOverrides).length));
+          setCloudServerCount(cloudRes.totalCount);
           setCloudSyncStatus('synced');
-          setCloudSyncMsg(`'${item.word}' 서버 자동 업로드 완료`);
+          setCloudSyncMsg(`'${item.word}' GitHub 자동 업로드 완료 (전체 ${cloudRes.totalCount}개)`);
         } else {
           setCloudSyncStatus('error');
-          setCloudSyncMsg(`자동 업로드 실패: ${cloudRes.error || '서버 오류'}`);
+          setCloudSyncMsg(`자동 업로드 실패: ${cloudRes.error || 'GitHub 오류'}`);
         }
       }
 
@@ -618,8 +652,8 @@ const Dictionary = () => {
       delete newOverrides[cleanKey];
       setDictOverrides(newOverrides);
       localStorage.setItem('inko_dict_overrides', JSON.stringify(newOverrides));
-      if (isAdmin && supabase) {
-        deleteDictOverrideFromSupabase(item.word, userLang || 'ko', item.study_lang || studyLang || 'id');
+      if (isAdmin && githubToken) {
+        deleteDictOverrideFromGitHub(item.word, githubToken);
       }
       alert(t('dict_msg_reset_done', { word: item.word }));
     }
@@ -711,63 +745,145 @@ const Dictionary = () => {
         </button>
       </div>
 
-      {/* [관리자 전용] 1만 단어장 클라우드 자동 동기화 상태 및 일괄 업로드 바 */}
-      {isAdmin && supabase && (
+      {/* [관리자 전용] GitHub 무료 영구 DB(dict-data 브랜치) 자동 동기화 및 토큰 설정 바 */}
+      {isAdmin && (
         <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '0.8rem',
-          padding: '0.85rem 1.2rem',
+          padding: '0.9rem 1.2rem',
           marginBottom: '1.2rem',
           borderRadius: '18px',
           background: cloudSyncStatus === 'error' ? '#fef2f2' : 'linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%)',
           border: cloudSyncStatus === 'error' ? '1.5px solid #fecaca' : '1.5px solid #c7d2fe',
           boxShadow: '0 4px 12px rgba(99, 102, 241, 0.06)'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', fontWeight: '800', color: cloudSyncStatus === 'error' ? '#dc2626' : '#3730a3' }}>
-            {cloudSyncStatus === 'syncing' ? (
-              <Loader2 size={16} className="spin" />
-            ) : (
-              <Cloud size={17} color={cloudSyncStatus === 'error' ? '#dc2626' : '#4f46e5'} />
-            )}
-            <span>
-              [관리자 자동 동기화] {cloudSyncMsg || `서버 공유 ${cloudServerCount}개 · 재생성 시 전 기기 자동 반영`}
-            </span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.8rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', fontWeight: '800', color: cloudSyncStatus === 'error' ? '#dc2626' : '#3730a3' }}>
+              {cloudSyncStatus === 'syncing' ? (
+                <Loader2 size={16} className="spin" />
+              ) : (
+                <Cloud size={17} color={cloudSyncStatus === 'error' ? '#dc2626' : '#4f46e5'} />
+              )}
+              <span>
+                [관리자 GitHub 무료 DB] {cloudSyncMsg || `전 기기 공유 ${cloudServerCount}개 · 재생성 시 자동 업로드`}
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <button
+                onClick={() => { setTokenDraft(githubToken); setShowTokenInput(v => !v); }}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '5px',
+                  padding: '0.45rem 0.85rem', borderRadius: '12px',
+                  border: githubToken ? '1.5px solid #a7f3d0' : '1.5px solid #fcd34d',
+                  background: githubToken ? '#ecfdf5' : '#fffbeb',
+                  color: githubToken ? '#047857' : '#b45309',
+                  fontSize: '0.78rem', fontWeight: '800', cursor: 'pointer'
+                }}
+              >
+                <KeyRound size={13} />
+                {githubToken ? 'GitHub 토큰 연결됨' : 'GitHub 토큰 설정 (1회)'}
+              </button>
+              <button
+                onClick={() => syncDictionaryWithCloud(false)}
+                disabled={cloudSyncStatus === 'syncing'}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '5px',
+                  padding: '0.45rem 0.85rem', borderRadius: '12px',
+                  border: '1.5px solid #c7d2fe', background: '#fff', color: '#4338ca',
+                  fontSize: '0.78rem', fontWeight: '800', cursor: cloudSyncStatus === 'syncing' ? 'default' : 'pointer'
+                }}
+              >
+                <RefreshCw size={13} className={cloudSyncStatus === 'syncing' ? 'spin' : ''} />
+                서버 새로고침
+              </button>
+              <button
+                onClick={() => syncDictionaryWithCloud(true)}
+                disabled={cloudSyncStatus === 'syncing' || Object.keys(dictOverrides).length === 0}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '5px',
+                  padding: '0.45rem 0.95rem', borderRadius: '12px',
+                  border: 'none',
+                  background: Object.keys(dictOverrides).length === 0 ? '#cbd5e1' : 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+                  color: '#fff', fontSize: '0.78rem', fontWeight: '900',
+                  cursor: (cloudSyncStatus === 'syncing' || Object.keys(dictOverrides).length === 0) ? 'default' : 'pointer',
+                  boxShadow: '0 2px 8px rgba(79, 70, 229, 0.25)'
+                }}
+              >
+                <CloudUpload size={14} />
+                내 PC 보라색 단어 전체 업로드 ({Object.keys(dictOverrides).length}개)
+              </button>
+            </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={() => syncDictionaryWithCloud(false)}
-              disabled={cloudSyncStatus === 'syncing'}
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: '5px',
-                padding: '0.45rem 0.9rem', borderRadius: '12px',
-                border: '1.5px solid #c7d2fe', background: '#fff', color: '#4338ca',
-                fontSize: '0.78rem', fontWeight: '800', cursor: cloudSyncStatus === 'syncing' ? 'default' : 'pointer'
-              }}
-            >
-              <RefreshCw size={13} className={cloudSyncStatus === 'syncing' ? 'spin' : ''} />
-              서버 새로고침
-            </button>
-            <button
-              onClick={() => syncDictionaryWithCloud(true)}
-              disabled={cloudSyncStatus === 'syncing' || Object.keys(dictOverrides).length === 0}
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: '5px',
-                padding: '0.45rem 0.95rem', borderRadius: '12px',
-                border: 'none',
-                background: Object.keys(dictOverrides).length === 0 ? '#cbd5e1' : 'linear-gradient(135deg, #4f46e5, #7c3aed)',
-                color: '#fff', fontSize: '0.78rem', fontWeight: '900',
-                cursor: (cloudSyncStatus === 'syncing' || Object.keys(dictOverrides).length === 0) ? 'default' : 'pointer',
-                boxShadow: '0 2px 8px rgba(79, 70, 229, 0.25)'
-              }}
-            >
-              <CloudUpload size={14} />
-              내 PC 재생성 단어 전체 업로드 ({Object.keys(dictOverrides).length}개)
-            </button>
-          </div>
+          {showTokenInput && (
+            <div style={{
+              marginTop: '0.85rem',
+              paddingTop: '0.85rem',
+              borderTop: '1px dashed #c7d2fe',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.5rem'
+            }}>
+              <div style={{ fontSize: '0.78rem', color: '#475569', fontWeight: '700', lineHeight: '1.5' }}>
+                🔒 관리자 브라우저에만 저장되는 GitHub 토큰(PAT, <code>repo</code> 권한)을 1회 입력하시면,
+                내 PC의 기존 보라색 재생성 단어와 앞으로 재생성하는 단어가 <code>dict-data</code> 브랜치에 자동 업로드됩니다.{' '}
+                <a
+                  href="https://github.com/settings/tokens/new?scopes=repo&description=Inko-10K-Dict-Sync"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#4f46e5', textDecoration: 'underline', fontWeight: '900' }}
+                >
+                  GitHub 토큰 바로 발급하기 ↗
+                </a>
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <input
+                  type="password"
+                  value={tokenDraft}
+                  onChange={(e) => setTokenDraft(e.target.value)}
+                  placeholder="ghp_... 또는 github_pat_... 토큰 붙여넣기"
+                  style={{
+                    flex: 1,
+                    minWidth: '240px',
+                    padding: '0.55rem 0.85rem',
+                    borderRadius: '10px',
+                    border: '1.5px solid #cbd5e1',
+                    fontSize: '0.85rem',
+                    outline: 'none'
+                  }}
+                />
+                <button
+                  onClick={handleSaveGitHubToken}
+                  style={{
+                    padding: '0.55rem 1.1rem',
+                    borderRadius: '10px',
+                    border: 'none',
+                    background: '#4f46e5',
+                    color: '#fff',
+                    fontWeight: '900',
+                    fontSize: '0.82rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  저장 및 즉시 동기화
+                </button>
+                <button
+                  onClick={() => setShowTokenInput(false)}
+                  style={{
+                    padding: '0.55rem 0.9rem',
+                    borderRadius: '10px',
+                    border: '1px solid #cbd5e1',
+                    background: '#fff',
+                    color: '#64748b',
+                    fontWeight: '800',
+                    fontSize: '0.82rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  닫기
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 

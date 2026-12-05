@@ -4,17 +4,40 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.32';
+export const CURRENT_VERSION = 'v20.33';
 export const CURRENT_VERSION_DATE = '2026-12-05';
-export const CURRENT_VERSION_SUMMARY = "1만 단어장 클라우드 동기화 네트워크 오류(Supabase 일시 중지 등) 진단 안내 및 조기 중단 처리 개선";
+export const CURRENT_VERSION_SUMMARY = "1만 단어장 GitHub 무료 영구 DB(dict-data 브랜치) 전환 및 기존 보라색 재생성 단어 자동 동기화";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Perbaikan Diagnostik Koneksi Cloud Kamus 10K & Penanganan Error Jaringan Supabase';
-  if (lang === 'en') return 'Improved 10K Dictionary Cloud Sync Diagnostics & Supabase Connection Error Handling';
+  if (lang === 'id') return 'Migrasi DB Cloud Gratis Permanen GitHub (cabang dict-data) untuk Kamus 10K & Sinkronisasi Otomatis Kata Regenerasi AI';
+  if (lang === 'en') return 'GitHub Free Permanent Cloud DB (dict-data branch) for 10K Dictionary & Auto Sync of AI-Regenerated Words';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.33',
+    date: '2026-12-05',
+    badge: 'MAJOR',
+    title: "1만 단어장 GitHub 무료 영구 DB(dict-data 브랜치) 전환 및 기존 보라색 재생성 단어 자동 동기화",
+    title_id: "Migrasi DB Cloud Gratis Permanen GitHub (cabang dict-data) untuk Kamus 10K & Sinkronisasi Otomatis Kata Regenerasi AI",
+    title_en: "GitHub Free Permanent Cloud DB (dict-data branch) for 10K Dictionary & Auto Sync of AI-Regenerated Words",
+    highlights: [
+      "☁️ [100% 무료 영구 클라우드 DB 전환] 무료 플랜 일시 중지(Paused) 이슈가 있는 Supabase 대신 GitHub 데이터 전용 브랜치(dict-data)를 공용 DB로 전환하여, 내 컴퓨터가 꺼져 있어도 24시간 전 기기에서 최신 1만 단어장 데이터를 받아올 수 있습니다.",
+      "🔑 [관리자 전용 GitHub 토큰 1회 연동 & 보라색 단어 전체 동기화] 1만 단어장 상단에서 관리자 GitHub 토큰(PAT)을 1회 입력하면, 이미 내 PC에 만들어져 보라색으로 표시되는 재생성 단어가 즉시 모두 업로드되며 이후 AI 정밀 재생성 시에도 자동 업로드됩니다.",
+      "⚡ [Vercel 불필요 재빌드 방지] vercel.json에서 dict-data 브랜치 배포를 제외하여 단어 동기화 시 사이트 재빌드 없이 즉각 데이터만 반영되도록 최적화했습니다."
+    ],
+    highlights_id: [
+      "☁️ [DB Cloud Gratis Permanen via GitHub] Beralih dari Supabase ke cabang khusus data GitHub (dict-data) yang tidak pernah dijeda dan aktif 24 jam.",
+      "🔑 [Sinkronisasi Token Admin & Kata Regenerasi Lokal] Cukup masukkan token GitHub admin sekali untuk langsung mengunggah seluruh kata regenerasi AI lokal dan mengaktifkan unggah otomatis.",
+      "⚡ [Tanpa Rebuild Vercel] Cabang dict-data dikecualikan dari deployment Vercel agar sinkronisasi berlangsung instan."
+    ],
+    highlights_en: [
+      "☁️ [Permanent Free Cloud DB via GitHub] Switched from paused Supabase to a dedicated GitHub `dict-data` branch that never pauses and works 24/7 across all devices.",
+      "🔑 [One-Time Admin Token & Existing Regenerated Words Sync] Enter the admin GitHub PAT once in the 10K Dictionary bar to immediately upload all existing purple-badged regenerated words and enable automatic uploads on every regeneration.",
+      "⚡ [Zero Unnecessary Vercel Rebuilds] Excluded `dict-data` from Vercel deployments in `vercel.json`."
+    ]
+  },
   {
     version: 'v20.32',
     date: '2026-12-05',
