@@ -799,19 +799,58 @@ export async function fetchUnifiedLogs(forceEndpointRefresh = false) {
     localBrowser: { total: 0, pending: getPendingLogsCount() }
   };
 
+  const sanitizeCorruptText = (val = '') => {
+    if (typeof val !== 'string') return '';
+    return val.replace(/\uFFFD+/g, '').replace(/\s+/g, ' ').trim();
+  };
+
+  const inferCountryCode = (ccRaw, countryRaw) => {
+    const cc = (ccRaw || '').toUpperCase().trim();
+    if (cc.length === 2 && cc !== 'XX' && cc !== 'T1') return cc;
+    const raw = (countryRaw || '').toLowerCase();
+    if (!raw) return '';
+    if (raw.includes('south korea') || raw.includes('korea') || raw.includes('한민국') || raw.includes('대한')) return 'KR';
+    if (raw.includes('indonesia') || raw.includes('인도네시아')) return 'ID';
+    if (raw.includes('united states') || raw.includes('미국') || raw.includes('usa')) return 'US';
+    if (raw.includes('japan') || raw.includes('일본')) return 'JP';
+    if (raw.includes('singapore') || raw.includes('싱가포르')) return 'SG';
+    if (raw.includes('vietnam') || raw.includes('베트남')) return 'VN';
+    if (raw.includes('malaysia') || raw.includes('말레이시아')) return 'MY';
+    if (raw.includes('australia') || raw.includes('호주')) return 'AU';
+    if (raw.includes('china') || raw.includes('중국')) return 'CN';
+    if (raw.includes('taiwan') || raw.includes('대만')) return 'TW';
+    if (raw.includes('thailand') || raw.includes('태국')) return 'TH';
+    if (raw.includes('philippines') || raw.includes('필리핀')) return 'PH';
+    return '';
+  };
+
   const mergedMap = new Map();
   const addLog = (item, defaultSource) => {
     if (!item || typeof item !== 'object') return;
     const id = item.id || `${item.created_at}_${item.user_id}_${item.action_type}`;
     if (!mergedMap.has(id)) {
-      const cc = (item.country_code || '').toUpperCase();
+      const cc = inferCountryCode(item.country_code, item.country);
+      const cleanRawCountry = sanitizeCorruptText(item.country || '');
+      const canonicalCountry = cc
+        ? getCountryDisplayName(cc)
+        : (cleanRawCountry && !cleanRawCountry.includes('?') ? cleanRawCountry : '미확인');
+      const kstFormatted =
+        item.kst_time && !String(item.kst_time).includes('T') && !String(item.kst_time).includes('Z')
+          ? item.kst_time
+          : formatKstTimestamp(item.created_at || new Date());
+
       mergedMap.set(id, {
         ...item,
         id,
-        kst_time: item.kst_time || formatKstTimestamp(item.created_at),
-        flag: item.flag || countryCodeToFlag(cc),
-        country: item.country || (cc ? getCountryDisplayName(cc) : '미확인'),
-        action_label: item.action_label || ACTION_META[item.action_type]?.label || item.action_type || '활동',
+        country_code: cc,
+        country: canonicalCountry,
+        city: sanitizeCorruptText(item.city || ''),
+        user_name: sanitizeCorruptText(item.user_name || ''),
+        detail: sanitizeCorruptText(item.detail || ''),
+        topic: sanitizeCorruptText(item.topic || ''),
+        kst_time: kstFormatted,
+        flag: cc ? countryCodeToFlag(cc) : '',
+        action_label: sanitizeCorruptText(item.action_label || ACTION_META[item.action_type]?.label || item.action_type || '활동'),
         source: item.source || defaultSource
       });
     }

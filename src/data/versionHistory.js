@@ -4,17 +4,38 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.44';
+export const CURRENT_VERSION = 'v20.45';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "Malo 선생님 특강 언어 역전(모국어를 강의하던 버그) 원천 차단 및 잘못 캐시된 강의 자동 재교정";
+export const CURRENT_VERSION_SUMMARY = "중앙 통계 한글 깨짐(UTF-8) 정화·국가 코드 통합 집계 및 지표 대시보드(7일 추이·기능 비중·기간 필터) 전면 개편";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Perbaikan Bug Arah Bahasa Kuliah Guru Malo (Selalu Mengajar Bahasa Target) & Pembaruan Cache Otomatis';
-  if (lang === 'en') return 'Fixed Malo Tutor Language Direction Bug (Always Teaches Target Language) & Auto-Corrected Cached Lessons';
+  if (lang === 'id') return 'Perbaikan Teks Rusak UTF-8 di Statistik Pusat & Pembaruan Dasbor Analitik (Tren 7 Hari & Ringkasan Fitur)';
+  if (lang === 'en') return 'Fixed UTF-8 Corrupted Country Text in Central Analytics & Redesigned Metrics Dashboard (7-Day Trend & Feature Breakdown)';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.45',
+    date: '2026-12-06',
+    badge: 'MAJOR',
+    title: "중앙 통계 한글 깨짐(UTF-8) 정화·국가 코드 통합 집계 및 지표 대시보드(7일 추이·기능 비중·기간 필터) 전면 개편",
+    title_id: "Perbaikan Teks Rusak UTF-8 di Statistik Pusat & Pembaruan Dasbor Analitik (Tren 7 Hari & Ringkasan Fitur)",
+    title_en: "Fixed UTF-8 Corrupted Country Text in Central Analytics & Redesigned Metrics Dashboard (7-Day Trend & Feature Breakdown)",
+    highlights: [
+      "[한글 깨짐() 정화 및 국가 중복 카드 완전 해결] 구버전 로그에 섞여 있던 깨진 문자(대민국 등)를 자동 정화하고 국가 코드(KR·ID 등) 기준으로 단일 병합하여 대한민국 카드가 여러 개로 쪼개지던 문제를 해결했습니다.",
+      "[중앙 통계 대시보드 UI 및 집계 시스템 전면 개편] 상단 전역 기간 필터(전체·오늘·7일·30일)가 KPI, 최근 7일 일별 활동/방문자 추이 그래프, 기능별 사용 비중 TOP 6, 국가 분포, 사용자 요약에 일괄 반영되도록 개편했습니다.",
+      "[KST 시간 포맷 통일 및 클라우드 24H 상태 표시] UTC 원문 타임스탬프를 한국시간(KST)으로 통일하고, 24시간 클라우드 수집(/api/logs) 연결 상태와 출처 배지를 직관적으로 표시합니다."
+    ],
+    highlights_id: [
+      "[Perbaikan Teks Rusak & Penggabungan Negara] Membersihkan karakter rusak dan menggabungkan statistik berdasarkan kode negara (KR, ID, dll.).",
+      "[Pembaruan UI & Sistem Analitik] Menambahkan filter periode global, grafik tren 7 hari, proporsi fitur TOP 6, dan ringkasan pengguna yang rapi."
+    ],
+    highlights_en: [
+      "[UTF-8 Sanitization & Canonical Country Grouping] Cleans corrupted characters and merges country stats by ISO code (KR, ID, etc.) to eliminate duplicate cards.",
+      "[Redesigned Analytics Dashboard] Added global date-range filtering across KPIs, a 7-day activity/visitor chart, top 6 feature usage bars, and clean KST timestamps."
+    ]
+  },
   {
     version: 'v20.44',
     date: '2026-12-06',
