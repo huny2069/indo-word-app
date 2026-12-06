@@ -131,24 +131,31 @@ const WordList = () => {
     });
   };
 
-  const normalizePos = (posValue) => {
-    if (!posValue || typeof posValue !== 'string') return '명사';
-    const clean = posValue.trim().toLowerCase();
-    if (/(동사|verb|verba|타동사|자동사)/i.test(clean)) return '동사';
-    if (/(형용사|adjective|adjektiva)/i.test(clean)) return '형용사';
-    if (/(명사|noun|nomina)/i.test(clean)) return '명사';
-    if (/(부사|adverb|adverbia)/i.test(clean)) return '부사';
-    if (/(대명사|pronoun|pronomina)/i.test(clean)) return '대명사';
-    if (/(전치사|preposition|preposisi)/i.test(clean)) return '전치사';
-    if (/(접속사|conjunction|konjungsi)/i.test(clean)) return '접속사';
-    if (/(수사|numeral|numeralia)/i.test(clean)) return '수사';
-    if (/(감탄사|interjection|interjeksi)/i.test(clean)) return '감탄사';
-    if (/(관형사|한정사|determiner)/i.test(clean)) return '한정사';
-    return posValue.trim() || '명사';
+  const normalizePos = (posValue, wordObj = null) => {
+    if (posValue && typeof posValue === 'string' && posValue.trim()) {
+      const clean = posValue.trim().toLowerCase();
+      if (/(동사|verb|verba|kata kerja|타동사|자동사)/i.test(clean)) return '동사';
+      if (/(형용사|adjective|adjektiva|kata sifat)/i.test(clean)) return '형용사';
+      if (/(명사|noun|nomina|kata benda)/i.test(clean)) return '명사';
+      if (/(부사|adverb|adverbia|kata keterangan)/i.test(clean)) return '부사';
+      if (/(대명사|pronoun|pronomina|kata ganti)/i.test(clean)) return '대명사';
+      if (/(전치사|preposition|preposisi|kata depan)/i.test(clean)) return '전치사';
+      if (/(접속사|conjunction|konjungsi|kata sambung)/i.test(clean)) return '접속사';
+      if (/(수사|numeral|numeralia|kata bilangan)/i.test(clean)) return '수사';
+      if (/(감탄사|interjection|interjeksi|kata seru)/i.test(clean)) return '감탄사';
+      if (/(관형사|한정사|determiner)/i.test(clean)) return '한정사';
+      return posValue.trim();
+    }
+    // 품사가 비어 있을 때 한국어 뜻/어미로 기본 추론 (동사 오표기 방지)
+    if (wordObj) {
+      const text = `${wordObj.meaning || ''} ${wordObj.word || ''}`;
+      if (/[가-힣]+(하다|되다|시키다)\b/.test(text)) return '동사';
+    }
+    return '표현';
   };
 
-  const getPosTranslation = (posValue) => {
-    const p = normalizePos(posValue);
+  const getPosTranslation = (posValue, wordObj = null) => {
+    const p = normalizePos(posValue, wordObj);
     const map = {
       '명사': 'pos_noun',
       '동사': 'pos_verb',
@@ -162,6 +169,9 @@ const WordList = () => {
       '관형사': 'pos_determiner',
       '한정사': 'pos_determiner'
     };
+    if (p === '표현') {
+      return userLang === 'id' ? 'Ungkapan' : userLang === 'en' ? 'Expr' : '표현';
+    }
     return map[p] ? t(map[p]) : p;
   };
 
@@ -433,89 +443,182 @@ const WordList = () => {
 
   const handleExportPDF = async () => {
     if (selectedIds.size === 0) return;
-    
-    const selectedWordsList = words.filter(w =>selectedIds.has(w.id));
+
+    const selectedWordsList = words.filter(w => selectedIds.has(w.id));
     const pdf = new jsPDF('p', 'mm', 'a4');
     const pageWidth = 210;
     const pageHeight = 297;
-    const margin = 10;
+    const margin = 9;
     const imgWidth = pageWidth - (margin * 2);
     let currentY = margin;
 
-    const headerElement = document.createElement('div');
-    headerElement.style.padding = '5px 15px';
-    headerElement.style.width = '700px'; 
-    headerElement.style.position = 'fixed';
-    headerElement.style.top = '0';
-    headerElement.style.left = '-2000px';
-    headerElement.style.zIndex = '-999';
-    headerElement.style.background = '#fff';
-    headerElement.style.borderBottom = '1px solid #feca57';
-    headerElement.style.display = 'flex';
-    headerElement.style.justifyContent = 'space-between';
-    headerElement.style.alignItems = 'baseline';
-    headerElement.style.fontFamily = 'Arial, sans-serif';
+    const HAS_HANGUL = /[가-힣]/;
+    const escapeHtml = (str = '') =>
+      String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 
+    const safeStudyLang = (studyLang && studyLang !== userLang) ? studyLang : (userLang === 'ko' ? 'id' : 'ko');
+    const langTagMap = { ko: 'KO', id: 'ID', en: 'EN' };
+    const directionBadge = `${langTagMap[safeStudyLang] || 'ID'} → ${langTagMap[userLang] || 'KO'}`;
+
+    const pdfLabels = {
+      ko: { total: `총 ${selectedWordsList.length}단어`, formal: '격식', casual: '구어', root: '어근', syn: '유사', ant: '반대', tip: '팁' },
+      id: { total: `Total ${selectedWordsList.length} kata`, formal: 'Formal', casual: 'Santai', root: 'Akar', syn: 'Sinonim', ant: 'Antonim', tip: 'Tips' },
+      en: { total: `${selectedWordsList.length} words`, formal: 'Formal', casual: 'Casual', root: 'Root', syn: 'Syn', ant: 'Ant', tip: 'Tip' }
+    }[userLang] || { total: `총 ${selectedWordsList.length}단어`, formal: '격식', casual: '구어', root: '어근', syn: '유사', ant: '반대', tip: '팁' };
+
+    const getPosColor = (posNorm) => {
+      const palette = {
+        '동사': { bg: '#eef2ff', color: '#3730a3', border: '#c7d2fe' },
+        '명사': { bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' },
+        '형용사': { bg: '#fffbeb', color: '#b45309', border: '#fde68a' },
+        '부사': { bg: '#f0fdfa', color: '#0f766e', border: '#99f6e4' },
+        '전치사': { bg: '#fdf2f8', color: '#be185d', border: '#fbcfe8' },
+        '접속사': { bg: '#f5f3ff', color: '#6d28d9', border: '#ddd6fe' }
+      };
+      return palette[posNorm] || { bg: '#f1f5f9', color: '#475569', border: '#cbd5e1' };
+    };
+
+    // 학습 대상 언어가 항상 크고 굵게 강조되도록 역방향 저장 단어 자동 정규화
+    const resolvePair = (primary, secondary) => {
+      let target = (primary || '').trim();
+      let native = (secondary || '').trim();
+      if (userLang === 'ko' && safeStudyLang !== 'ko') {
+        if (HAS_HANGUL.test(target) && native && !HAS_HANGUL.test(native)) {
+          return { target: native, native: target };
+        }
+      } else if (userLang !== 'ko' && safeStudyLang === 'ko') {
+        if (!HAS_HANGUL.test(target) && native && HAS_HANGUL.test(native)) {
+          return { target: native, native: target };
+        }
+      }
+      return { target, native };
+    };
+
+    // 1. Malo 전용 클린 헤더 생성
+    const headerElement = document.createElement('div');
+    headerElement.style.cssText = `
+      width: 760px; padding: 10px 14px; position: fixed; top: 0; left: -2400px; z-index: -999;
+      background: #ffffff; border-bottom: 2px solid #4f46e5;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;
+    `;
     headerElement.innerHTML = `
-      <h1 style="color: #ff9f43; margin: 0; font-size: 14px;">${t('list_pdf_title')}</h1>
-      <span style="color: #888; font-weight: bold; font-size: 10px;">
-        ${new Date().toLocaleDateString()} | 총 ${selectedWordsList.length}개
-      </span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="/images/malo/mascot-duo.jpg" style="width: 30px; height: 30px; border-radius: 8px; object-fit: cover; border: 1px solid #e2e8f0;" />
+        <div>
+          <div style="display: flex; align-items: center; gap: 7px;">
+            <span style="font-size: 15px; font-weight: 900; color: #0f172a; letter-spacing: -0.3px;">${escapeHtml(t('list_pdf_title'))}</span>
+            <span style="font-size: 10px; font-weight: 800; background: #eef2ff; color: #4338ca; padding: 2px 7px; border-radius: 999px; border: 1px solid #c7d2fe;">${directionBadge}</span>
+          </div>
+        </div>
+      </div>
+      <div style="font-size: 11px; color: #64748b; font-weight: 700;">
+        ${new Date().toISOString().slice(0, 10)} · ${pdfLabels.total}
+      </div>
     `;
     document.body.appendChild(headerElement);
 
-    const headerCanvas = await html2canvas(headerElement, { scale: 2, useCORS: true });
+    const headerCanvas = await html2canvas(headerElement, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
     const headerHeightMm = (headerCanvas.height * imgWidth) / headerCanvas.width;
     pdf.addImage(headerCanvas.toDataURL('image/png'), 'PNG', margin, currentY, imgWidth, headerHeightMm);
-    currentY += headerHeightMm + 5;
+    currentY += headerHeightMm + 3.5;
     document.body.removeChild(headerElement);
 
+    // 2. 고밀도 실용 단어 카드 렌더링 (A4 1장당 8~10단어 알차게 배치)
     for (let i = 0; i < selectedWordsList.length; i++) {
-        const w = selectedWordsList[i];
-        const element = document.createElement('div');
-        element.style.padding = '10px 15px';
-        element.style.width = '700px'; 
-        element.style.position = 'fixed';
-        element.style.top = '0';
-        element.style.left = '-2000px';
-        element.style.zIndex = '-999';
-        element.style.background = '#fff';
-        element.style.border = '1px solid #eee';
-        element.style.borderTop = '3px solid #ff9f43';
-        element.style.borderRadius = '8px';
-        element.style.fontFamily = 'Arial, sans-serif';
+      const w = selectedWordsList[i];
+      const wordPair = resolvePair(w.word, w.meaning);
+      const formalPair = resolvePair(w.example_formal, w.example_formal_kr);
+      const casualPair = resolvePair(w.example_casual, w.example_casual_kr);
 
-        element.innerHTML = `
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <div style="display: flex; align-items: baseline; gap: 8px;">
-              <div style="font-size: 1.2rem; font-weight: 900; color: #1a1a1a;">${w.word}</div>
-              <div style="font-size: 1rem; color: #555; font-weight: 700;">: ${w.meaning}</div>
-            </div>
-            <div style="background: #f8f9fa; padding: 2px 8px; border-radius: 5px; font-size: 0.75rem; color: #666; font-weight: bold; border: 1px solid #eee;">
-              ${getPosTranslation(w.pos)}
-            </div>
+      const rawPos = w.pos || w.part_of_speech || w.partOfSpeech || '';
+      const posNorm = normalizePos(rawPos, { word: wordPair.target, meaning: wordPair.native });
+      const posLabel = getPosTranslation(rawPos, { word: wordPair.target, meaning: wordPair.native });
+      const posColor = getPosColor(posNorm);
+
+      const rootVal = (w.root || w.kata_dasar || '').trim();
+      const pronVal = (w.pronunciation || '').trim();
+      const synVal = (w.synonym || w.synonyms || '').trim();
+      const antVal = (w.antonym || w.antonyms || '').trim();
+      const tipVal = (w.memory_tip || w.tip || '').trim();
+      const hasMetaRow = Boolean(synVal || antVal || tipVal);
+      const hasExamples = Boolean(formalPair.target || casualPair.target);
+
+      const element = document.createElement('div');
+      element.style.cssText = `
+        width: 760px; padding: 8px 12px; position: fixed; top: 0; left: -2400px; z-index: -999;
+        background: #ffffff; border: 1px solid #e2e8f0; border-left: 3.5px solid #4f46e5;
+        border-radius: 7px; box-sizing: border-box;
+        font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;
+      `;
+
+      element.innerHTML = `
+        <!-- 1행: 번호 + 체크박스 + [학습언어 크게 강조] + 발음 + 품사 + 어근 | [모국어 뜻] -->
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px;">
+          <div style="display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; min-width: 0; flex: 1;">
+            <span style="display: inline-block; width: 11px; height: 11px; border: 1.5px solid #94a3b8; border-radius: 2.5px; transform: translateY(1px); flex-shrink: 0;"></span>
+            <span style="font-size: 10px; font-weight: 800; color: #94a3b8; min-width: 16px;">${String(i + 1).padStart(2, '0')}</span>
+            <span style="font-size: 16px; font-weight: 900; color: #1e1b4b; letter-spacing: -0.2px;">${escapeHtml(wordPair.target)}</span>
+            ${pronVal ? `<span style="font-size: 11px; font-weight: 600; color: #64748b;">[${escapeHtml(pronVal)}]</span>` : ''}
+            <span style="font-size: 10px; font-weight: 800; padding: 1.5px 6px; border-radius: 4px; background: ${posColor.bg}; color: ${posColor.color}; border: 1px solid ${posColor.border};">${escapeHtml(posLabel)}</span>
+            ${rootVal ? `<span style="font-size: 10px; font-weight: 700; color: #475569; background: #f8fafc; padding: 1.5px 6px; border-radius: 4px; border: 1px solid #e2e8f0;">${pdfLabels.root}: ${escapeHtml(rootVal)}</span>` : ''}
           </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.8rem; margin-top: 5px;">
-             ${w.example_formal ? `<div><b>격식:</b> ${w.example_formal}<br/><small color="#888">${w.example_formal_kr}</small></div>` : ''}
-             ${w.example_casual ? `<div><b>구어:</b> ${w.example_casual}<br/><small color="#888">${w.example_casual_kr}</small></div>` : ''}
+          <div style="font-size: 13px; font-weight: 800; color: #334155; text-align: right; max-width: 36%; line-height: 1.35;">
+            ${escapeHtml(wordPair.native)}
           </div>
-        `;
-        document.body.appendChild(element);
+        </div>
 
-        const canvas = await html2canvas(element, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-        const cardHeightMm = (canvas.height * imgWidth) / canvas.width;
+        ${hasExamples ? `
+        <!-- 2행: 실전 예문 (학습언어 문장을 진하게 강조, 모국어 해석은 아래에 깔끔하게) -->
+        <div style="display: grid; grid-template-columns: ${formalPair.target && casualPair.target ? '1fr 1fr' : '1fr'}; gap: 10px; margin-top: 6px; padding-top: 5px; border-top: 1px dashed #e2e8f0;">
+          ${formalPair.target ? `
+            <div style="line-height: 1.38;">
+              <div style="font-size: 11.5px; font-weight: 700; color: #0f172a;">
+                <span style="display: inline-block; font-size: 9.5px; font-weight: 800; color: #4338ca; background: #eef2ff; padding: 0.5px 5px; border-radius: 3px; margin-right: 4px;">${pdfLabels.formal}</span>${escapeHtml(formalPair.target)}
+              </div>
+              ${formalPair.native ? `<div style="font-size: 10.5px; color: #64748b; margin-top: 1.5px; padding-left: 2px;">${escapeHtml(formalPair.native)}</div>` : ''}
+            </div>
+          ` : ''}
+          ${casualPair.target ? `
+            <div style="line-height: 1.38;">
+              <div style="font-size: 11.5px; font-weight: 700; color: #0f172a;">
+                <span style="display: inline-block; font-size: 9.5px; font-weight: 800; color: #0f766e; background: #f0fdfa; padding: 0.5px 5px; border-radius: 3px; margin-right: 4px;">${pdfLabels.casual}</span>${escapeHtml(casualPair.target)}
+              </div>
+              ${casualPair.native ? `<div style="font-size: 10.5px; color: #64748b; margin-top: 1.5px; padding-left: 2px;">${escapeHtml(casualPair.native)}</div>` : ''}
+            </div>
+          ` : ''}
+        </div>
+        ` : ''}
 
-        if (currentY + cardHeightMm > (pageHeight - margin)) {
-            pdf.addPage();
-            currentY = margin;
-        }
+        ${hasMetaRow ? `
+        <!-- 3행: 유사어 · 반대어 · 암기 팁 고밀도 요약 바 -->
+        <div style="margin-top: 5px; padding: 3.5px 7px; background: #f8fafc; border-radius: 4px; font-size: 10px; color: #475569; line-height: 1.4; display: flex; flex-wrap: wrap; gap: 10px;">
+          ${synVal ? `<span><b style="color: #0284c7;">${pdfLabels.syn}:</b> ${escapeHtml(synVal)}</span>` : ''}
+          ${antVal ? `<span><b style="color: #e11d48;">${pdfLabels.ant}:</b> ${escapeHtml(antVal)}</span>` : ''}
+          ${tipVal ? `<span><b style="color: #d97706;">${pdfLabels.tip}:</b> ${escapeHtml(tipVal)}</span>` : ''}
+        </div>
+        ` : ''}
+      `;
+      document.body.appendChild(element);
 
-        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', margin, currentY, imgWidth, cardHeightMm);
-        currentY += cardHeightMm + 5;
-        document.body.removeChild(element);
+      const canvas = await html2canvas(element, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+      const cardHeightMm = (canvas.height * imgWidth) / canvas.width;
+
+      if (currentY + cardHeightMm > (pageHeight - margin)) {
+        pdf.addPage();
+        currentY = margin;
+      }
+
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', margin, currentY, imgWidth, cardHeightMm);
+      currentY += cardHeightMm + 2.4;
+      document.body.removeChild(element);
     }
-    
-    pdf.save(`Wordbook_Backup_${new Date().toISOString().slice(0,10)}.pdf`);
+
+    pdf.save(`Malo_Wordbook_${new Date().toISOString().slice(0, 10)}.pdf`);
   };
 
   return (

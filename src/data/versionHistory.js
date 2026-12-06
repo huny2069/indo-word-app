@@ -4,17 +4,38 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.45';
+export const CURRENT_VERSION = 'v20.46';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "중앙 통계 한글 깨짐(UTF-8) 정화·국가 코드 통합 집계 및 지표 대시보드(7일 추이·기능 비중·기간 필터) 전면 개편";
+export const CURRENT_VERSION_SUMMARY = "Malo 고밀도 학습지 스타일 PDF 내보내기 전면 개편(학습 언어 강조·품사/어근/유사어/반대어/암기팁 포함) 및 잔여 나나 문구 완전 제거";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Perbaikan Teks Rusak UTF-8 di Statistik Pusat & Pembaruan Dasbor Analitik (Tren 7 Hari & Ringkasan Fitur)';
-  if (lang === 'en') return 'Fixed UTF-8 Corrupted Country Text in Central Analytics & Redesigned Metrics Dashboard (7-Day Trend & Feature Breakdown)';
+  if (lang === 'id') return 'Pembaruan Ekspor PDF Bergaya Lembar Belajar Malo (Fokus Bahasa Target, Kelas Kata, Akar, Sinonim & Tips)';
+  if (lang === 'en') return 'Redesigned High-Density Malo Study Sheet PDF Export (Target-Language Focus, POS, Root, Synonyms & Tips)';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.46',
+    date: '2026-12-06',
+    badge: 'UPDATE',
+    title: "Malo 고밀도 학습지 스타일 PDF 내보내기 전면 개편(학습 언어 강조·품사/어근/유사어/반대어/암기팁 포함) 및 잔여 나나 문구 완전 제거",
+    title_id: "Pembaruan Ekspor PDF Bergaya Lembar Belajar Malo (Fokus Bahasa Target, Kelas Kata, Akar, Sinonim & Tips)",
+    title_en: "Redesigned High-Density Malo Study Sheet PDF Export (Target-Language Focus, POS, Root, Synonyms & Tips)",
+    highlights: [
+      "[Malo 고밀도 A4 학습지 PDF 전면 개편] 기존 '나나와 함께 공부하는 인코 단어장' 헤더를 Malo 마스코트·학습 방향 배지(ID → KO 등)가 포함된 Malo 맞춤형 학습 단어장으로 교체하고, 체크박스·번호·품사·어근·발음·격식/구어 예문·유사어·반대어·암기 팁까지 A4 한 장에 알차게 담았습니다.",
+      "[학습 대상 언어 강조 & 역방향 단어 자동 교정] 모국어가 크게 강조되던 문제를 해결해 배우려는 언어 단어와 예문이 크고 진하게 강조되도록 수정했습니다.",
+      "[품사(동사/명사 등) 오표기 수정] 인도네시아어 품사 표기(Kata Kerja 등)와 누락 품사 추론을 보강해 동사가 명사로 잘못 표시되던 문제를 해결했습니다."
+    ],
+    highlights_id: [
+      "[Ekspor PDF Lembar Belajar Malo] Mengganti header lama menjadi Malo dengan tata letak padat berisi kotak centang, kelas kata, akar kata, contoh formal/santai, sinonim, antonim, dan tips.",
+      "[Fokus Bahasa Target] Kata dan kalimat bahasa yang sedang dipelajari kini ditampilkan paling besar dan jelas."
+    ],
+    highlights_en: [
+      "[High-Density Malo Study Sheet PDF] Replaced legacy Nana branding with a clean Malo A4 study sheet featuring checkboxes, POS badges, roots, pronunciation, formal/casual examples, synonyms, antonyms, and memory tips.",
+      "[Target-Language Emphasis & POS Fix] Automatically highlights the target study language prominently and fixes verb-to-noun POS mislabeling."
+    ]
+  },
   {
     version: 'v20.45',
     date: '2026-12-06',
