@@ -1,9 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import {
-  Home, BookOpen, BookMarked, GraduationCap, Settings as SettingsIcon,
-  Sparkles, AlertCircle, Info, Languages, ChevronDown, BarChart3,
-  LogOut, ArrowRight, MessageCircleHeart
+  Home, BookOpen, GraduationCap, ChevronDown,
+  LogOut, ArrowRight, MessageCircleHeart, User
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -53,6 +52,7 @@ const Layout = () => {
       '/incorrect': 'Incorrect Notes',
       '/guide': 'Guide',
       '/community': 'Malo Lounge',
+      '/mypage': 'My Page',
       '/api-guide': 'API Guide',
       '/settings': 'Settings',
       '/statistics': 'Statistics'
@@ -69,18 +69,15 @@ const Layout = () => {
   }, [location.pathname]);
 
   const communityLabel = userLang === 'id' ? 'Lounge' : userLang === 'en' ? 'Lounge' : '라운지';
+  const myLabel = userLang === 'id' ? 'Saya' : userLang === 'en' ? 'My' : '마이';
 
+  // 핵심 5개 탭으로 심플하게 정리 (오답노트·가이드·설정·단어생성·번역기는 마이페이지 및 퀵버튼에 배치)
   const navItems = [
     { path: '/', label: t('nav_dashboard'), icon: <Home size={20} /> },
-    { path: '/generate', label: t('nav_generate'), icon: <Sparkles size={20} /> },
-    { path: '/translate', label: t('nav_translate'), icon: <Languages size={20} /> },
     { path: '/words', label: t('nav_words'), icon: <BookOpen size={20} /> },
     { path: '/learn', label: t('nav_learn'), icon: <GraduationCap size={20} /> },
     { path: '/community', label: communityLabel, icon: <MessageCircleHeart size={20} /> },
-    { path: '/incorrect', label: t('nav_incorrect'), icon: <AlertCircle size={20} /> },
-    { path: '/guide', label: t('nav_guide'), icon: <Info size={20} /> },
-    { path: '/settings', label: t('nav_settings'), icon: <SettingsIcon size={20} /> },
-    ...(isAdmin ? [{ path: '/statistics', label: t('nav_stats'), icon: <BarChart3 size={20} /> }] : [])
+    { path: '/mypage', label: myLabel, icon: <User size={20} /> }
   ];
 
   const languages = [

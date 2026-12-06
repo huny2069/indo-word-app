@@ -808,29 +808,30 @@ const Learn = () => {
   }
 
   return (
-    <div className={`page ${feedback === 'wrong' ? 'wrong-shake' : ''}`} style={{ paddingBottom: '2rem' }}>
+    <div className={`page ${feedback === 'wrong' ? 'wrong-shake' : ''}`} style={{ maxWidth: '680px', margin: '0 auto', paddingBottom: '2rem' }}>
       {feedback === 'correct' && <div className="correct-celebration"></div>}
-      
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem', gap: '0.6rem' }}>
+
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.1rem', gap: '0.65rem' }}>
         <button
           onClick={() => {
             if (nextCardTimeoutRef.current) clearTimeout(nextCardTimeoutRef.current);
+            if (matchTimerRef.current) clearInterval(matchTimerRef.current);
             setMode(null);
           }}
-          style={{ padding: '0.5rem 1rem', background: '#f8f9fa', color: '#64748b', border: '2px solid #e9ecef', borderRadius: '12px', cursor: 'pointer', fontWeight: '800', flexShrink: 0 }}
+          style={{ padding: '0.45rem 0.85rem', background: '#fff', color: 'var(--text-muted)', border: '1px solid var(--border-color)', borderRadius: '9px', cursor: 'pointer', fontWeight: '700', fontSize: '0.82rem', flexShrink: 0 }}
         >
           {t('learn_end_btn')}
         </button>
 
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: '900', color: '#64748b', padding: '0 4px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: '700', color: 'var(--text-muted)', padding: '0 2px' }}>
             <span>{currentIndex + 1} / {words.length}</span>
             {(mode === 'quiz' || mode === 'spelling') && (
-              <span style={{ color: '#10b981' }}> {quizScore.correct} / {quizScore.total}</span>
+              <span style={{ color: '#059669' }}>{quizScore.correct} / {quizScore.total}</span>
             )}
           </div>
-          <div style={{ background: '#e9ecef', height: '10px', borderRadius: '6px', overflow: 'hidden', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.05)' }}>
-            <div style={{ width: `${((currentIndex + 1) / words.length) * 100}%`, height: '100%', background: 'linear-gradient(90deg, #feca57, #ff9f43)', transition: 'width 0.4s ease' }}></div>
+          <div style={{ background: '#e2e8f0', height: '6px', borderRadius: '999px', overflow: 'hidden' }}>
+            <div style={{ width: `${((currentIndex + 1) / Math.max(1, words.length)) * 100}%`, height: '100%', background: 'var(--primary-color)', transition: 'width 0.3s ease', borderRadius: '999px' }} />
           </div>
         </div>
 
@@ -838,17 +839,14 @@ const Learn = () => {
           onClick={toggleAutoAudio}
           title={t('learn_auto_audio_toggle')}
           style={{
-            background: autoAudio ? '#fff9db' : '#f1f3f5',
-            border: autoAudio ? '2px solid #feca57' : '2px solid #e9ecef',
-            color: autoAudio ? '#d97706' : '#94a3b8',
-            padding: '0.45rem 0.7rem',
-            borderRadius: '12px',
+            background: autoAudio ? 'var(--primary-soft)' : '#fff',
+            border: autoAudio ? '1px solid #fcd34d' : '1px solid var(--border-color)',
+            color: autoAudio ? 'var(--primary-hover)' : '#94a3b8',
+            padding: '0.45rem 0.65rem',
+            borderRadius: '9px',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
-            gap: '4px',
-            fontWeight: '800',
-            fontSize: '0.75rem',
             flexShrink: 0
           }}
         >
@@ -862,16 +860,16 @@ const Learn = () => {
           <div
             onClick={handleCardClick}
             className={`flashcard-container ${isFlipped ? 'flipped' : ''}`}
-            style={{ minHeight: '390px', perspective: '1000px', cursor: 'pointer', marginBottom: '1.5rem' }}
+            style={{ minHeight: '360px', perspective: '1000px', cursor: 'pointer', marginBottom: '1rem' }}
           >
             <div
               className="flashcard-inner"
               style={{
                 position: 'relative',
                 width: '100%',
-                minHeight: '390px',
+                minHeight: '360px',
                 textAlign: 'center',
-                transition: 'transform 0.55s cubic-bezier(0.4, 0, 0.2, 1)',
+                transition: 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
                 transformStyle: 'preserve-3d',
                 transform: isFlipped ? 'rotateY(180deg)' : 'none'
               }}
@@ -884,9 +882,9 @@ const Learn = () => {
                   height: '100%',
                   backfaceVisibility: 'hidden',
                   background: '#fff',
-                  borderRadius: '30px',
-                  border: '4px solid #feca57',
-                  boxShadow: '0 10px 0 #feca57',
+                  borderRadius: '20px',
+                  border: '1px solid var(--border-color)',
+                  boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'center',
@@ -894,30 +892,28 @@ const Learn = () => {
                   padding: '1.5rem'
                 }}
               >
-                {currentIndex >0 && (
+                {currentIndex > 0 && (
                   <button
                     onClick={(e) => { e.stopPropagation(); prevCard(); }}
-                    style={{ position: 'absolute', top: '1.5rem', left: '1.5rem', background: '#f8f9fa', border: '1.5px solid #e2e8f0', color: '#64748b', padding: '0.5rem 0.8rem', borderRadius: '14px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: '800', fontSize: '0.8rem' }}
+                    style={{ position: 'absolute', top: '1.1rem', left: '1.1rem', background: 'var(--surface-subtle)', border: 'none', color: 'var(--text-muted)', padding: '0.4rem 0.7rem', borderRadius: '8px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '3px', fontWeight: '700', fontSize: '0.78rem' }}
                   >
-                    <ChevronLeft size={16} /> {t('btn_back')}
+                    <ChevronLeft size={15} /> {t('btn_back')}
                   </button>
                 )}
-                <div style={{ position: 'absolute', top: '1.5rem', right: '1.5rem' }}>
-                  <button
-                    onClick={(e) => { e.stopPropagation(); playAudio(cleanWordText(currentWord.word), currentWord.study_lang || studyLang); }}
-                    style={{ background: '#feca57', border: 'none', color: '#fff', padding: '0.8rem', borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 10px rgba(254, 202, 87, 0.3)' }}
-                  >
-                    <Volume2 size={24} />
-                  </button>
-                </div>
+                <button
+                  onClick={(e) => { e.stopPropagation(); playAudio(cleanWordText(currentWord.word), currentWord.study_lang || studyLang); }}
+                  style={{ position: 'absolute', top: '1.1rem', right: '1.1rem', background: 'var(--primary-soft)', border: 'none', color: 'var(--primary-hover)', width: '40px', height: '40px', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                >
+                  <Volume2 size={20} />
+                </button>
 
-                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '1.2rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                  <span style={{ background: '#fff9db', color: '#f39c12', padding: '0.4rem 1rem', borderRadius: '20px', fontSize: '0.82rem', fontWeight: '900', border: '2px solid #feca57' }}>
+                <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+                  <span style={{ background: 'var(--primary-soft)', color: 'var(--primary-hover)', padding: '3px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: '700' }}>
                     {getNormalizedPosLabel(currentWord.pos)}
                   </span>
                   {currentWord.topic && (
-                    <span style={{ background: '#e6fffa', color: '#00b894', padding: '0.4rem 0.9rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: '800', border: '1.5px solid #b2f5ea' }}>
-                       {currentWord.topic}
+                    <span style={{ background: 'var(--surface-subtle)', color: 'var(--text-muted)', padding: '3px 10px', borderRadius: '999px', fontSize: '0.75rem', fontWeight: '700' }}>
+                      {currentWord.topic}
                     </span>
                   )}
                 </div>
@@ -926,22 +922,22 @@ const Learn = () => {
                   <h1 style={{
                     fontSize: getDynamicFontSize(currentWord.word),
                     margin: 0,
-                    color: 'var(--nana-dark)',
+                    color: 'var(--text-color)',
                     wordBreak: 'keep-all',
                     overflowWrap: 'break-word',
-                    fontWeight: '900',
+                    fontWeight: '800',
                     lineHeight: '1.25'
                   }}>
                     {cleanWordText(currentWord.word)}
                   </h1>
                   {currentWord.pronunciation && (
-                    <div style={{ color: '#94a3b8', fontSize: '0.95rem', fontWeight: '700', marginTop: '0.5rem' }}>
+                    <div style={{ color: 'var(--text-muted)', fontSize: '0.92rem', fontWeight: '600', marginTop: '0.45rem' }}>
                       [{currentWord.pronunciation}]
                     </div>
                   )}
                 </div>
-                <p style={{ color: '#adb5bd', marginTop: '2rem', fontSize: '0.85rem', fontWeight: 'bold' }}>
-                   {t('learn_touch_card')}
+                <p style={{ color: '#94a3b8', marginTop: '1.75rem', fontSize: '0.8rem', fontWeight: '600' }}>
+                  {t('learn_touch_card')}
                 </p>
               </div>
 
@@ -953,79 +949,69 @@ const Learn = () => {
                   height: '100%',
                   backfaceVisibility: 'hidden',
                   background: '#fff',
-                  borderRadius: '30px',
-                  border: '4px solid #ff9f43',
-                  boxShadow: '0 10px 0 #ff9f43',
+                  borderRadius: '20px',
+                  border: '1px solid var(--border-color)',
+                  boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)',
                   transform: 'rotateY(180deg)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  padding: '1.3rem 1.4rem',
+                  padding: '1.25rem',
                   overflow: 'hidden'
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '0.6rem', width: '100%', justifyContent: 'center' }}>
-                  <h2 style={{ fontSize: '1.9rem', margin: 0, color: '#e67e22', fontWeight: '900', wordBreak: 'keep-all' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem', width: '100%', justifyContent: 'center' }}>
+                  <h2 style={{ fontSize: '1.55rem', margin: 0, color: 'var(--primary-hover)', fontWeight: '800', wordBreak: 'keep-all' }}>
                     {currentWord.meaning}
                   </h2>
                   <button
                     onClick={(e) => { e.stopPropagation(); playAudio(currentWord.meaning, currentWord.user_lang || userLang); }}
-                    style={{ background: '#ff9f43', border: 'none', color: '#fff', padding: '0.55rem', borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+                    style={{ background: 'var(--surface-subtle)', border: 'none', color: 'var(--text-color)', width: '34px', height: '34px', borderRadius: '9px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
                   >
-                    <Volume2 size={18} />
+                    <Volume2 size={16} />
                   </button>
                 </div>
 
                 {currentWord.root && (
-                  <div style={{ fontSize: '0.82rem', color: '#16a34a', fontWeight: '800', marginBottom: '0.5rem', background: '#f0fdf4', padding: '3px 12px', borderRadius: '12px', border: '1px solid #bbf7d0' }}>
-                     {t('label_root')}: {currentWord.root}
+                  <div style={{ fontSize: '0.78rem', color: '#047857', fontWeight: '700', marginBottom: '0.6rem', background: '#ecfdf5', padding: '2px 10px', borderRadius: '999px' }}>
+                    {t('label_root')}: {currentWord.root}
                   </div>
                 )}
 
                 <div
-                  onClick={(e) =>e.stopPropagation()}
+                  onClick={(e) => e.stopPropagation()}
                   style={{ width: '100%', overflowY: 'auto', flex: 1, cursor: 'default' }}
                 >
-                  <div style={{ textAlign: 'left', background: '#fffaf0', padding: '1rem', borderRadius: '20px', border: '2px dashed #ff9f43' }}>
+                  <div style={{ textAlign: 'left', background: 'var(--surface-subtle)', padding: '0.9rem', borderRadius: '12px' }}>
                     {currentWord.example_formal && (
-                      <div style={{ marginBottom: currentWord.example_casual ? '0.9rem' : 0 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
-                          <span style={{ fontSize: '0.75rem', color: '#ff9f43', fontWeight: 'bold' }}> {t('label_formal')}</span>
+                      <div style={{ marginBottom: currentWord.example_casual ? '0.8rem' : 0 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.2rem' }}>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: '700' }}>{t('label_formal')}</span>
                           <button
                             onClick={(e) => { e.stopPropagation(); playAudio(currentWord.example_formal, currentWord.study_lang || studyLang); }}
-                            style={{ background: 'none', border: 'none', color: '#e67e22', cursor: 'pointer', padding: '2px' }}
+                            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '2px' }}
                           >
-                            <Volume2 size={15} />
+                            <Volume2 size={14} />
                           </button>
                         </div>
-                        <InteractiveSentence
-                          sentence={currentWord.example_formal}
-                          wordBreakdown={currentWord.word_breakdown}
-                        />
-                        <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '0.25rem', fontWeight: '600' }}>
-                          {currentWord.example_formal_kr}
-                        </div>
+                        <InteractiveSentence sentence={currentWord.example_formal} wordBreakdown={currentWord.word_breakdown} />
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>{currentWord.example_formal_kr}</div>
                       </div>
                     )}
                     {currentWord.example_casual && (
                       <div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
-                          <span style={{ fontSize: '0.75rem', color: '#d35400', fontWeight: 'bold' }}> {t('label_casual')}</span>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.2rem' }}>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: '700' }}>{t('label_casual')}</span>
                           <button
                             onClick={(e) => { e.stopPropagation(); playAudio(currentWord.example_casual, currentWord.study_lang || studyLang); }}
-                            style={{ background: 'none', border: 'none', color: '#d35400', cursor: 'pointer', padding: '2px' }}
+                            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '2px' }}
                           >
-                            <Volume2 size={15} />
+                            <Volume2 size={14} />
                           </button>
                         </div>
-                        <InteractiveSentence
-                          sentence={currentWord.example_casual}
-                          wordBreakdown={currentWord.word_breakdown}
-                        />
-                        <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '0.25rem', fontWeight: '600' }}>
-                          {currentWord.example_casual_kr}
-                        </div>
+                        <InteractiveSentence sentence={currentWord.example_casual} wordBreakdown={currentWord.word_breakdown} />
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>{currentWord.example_casual_kr}</div>
                       </div>
                     )}
                   </div>
@@ -1038,75 +1024,64 @@ const Learn = () => {
             <button
               onClick={handleCardClick}
               style={{
-                width: '100%',
-                padding: '1.1rem',
-                background: 'linear-gradient(135deg, #feca57, #ff9f43)',
-                color: '#fff',
-                border: 'none',
-                borderRadius: '25px',
-                fontSize: '1.05rem',
-                fontWeight: '900',
-                cursor: 'pointer',
-                boxShadow: '0 5px 0 #e67e22'
+                width: '100%', padding: '0.9rem', background: '#0f172a', color: '#fff',
+                border: 'none', borderRadius: '12px', fontSize: '0.95rem', fontWeight: '700', cursor: 'pointer'
               }}
             >
-               {t('learn_touch_card')}
+              {t('learn_touch_card')}
             </button>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.8rem' }}>
-              <button onClick={(e) => { e.stopPropagation(); handleSRSUpdate(currentWord, 'hard'); nextCard(); }} className="srs-btn hard"style={{ border: '3px solid #ff7675', boxShadow: '0 5px 0 #ff7675' }}>{t('learn_srs_wrong')}</button>
-              <button onClick={(e) => { e.stopPropagation(); handleSRSUpdate(currentWord, 'good'); nextCard(); }} className="srs-btn good"style={{ border: '3px solid #feca57', boxShadow: '0 5px 0 #feca57' }}>{t('learn_srs_memorized')}</button>
-              <button onClick={(e) => { e.stopPropagation(); handleSRSUpdate(currentWord, 'mastered'); nextCard(); }} className="srs-btn master"style={{ border: '3px solid #1dd1a1', boxShadow: '0 5px 0 #1dd1a1' }}>{t('learn_srs_master')}</button>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.6rem' }}>
+              <button onClick={(e) => { e.stopPropagation(); handleSRSUpdate(currentWord, 'hard'); nextCard(); }} className="srs-btn hard" style={{ borderColor: '#fecaca', background: '#fef2f2', color: '#dc2626', fontWeight: '700', fontSize: '0.86rem' }}>{t('learn_srs_wrong')}</button>
+              <button onClick={(e) => { e.stopPropagation(); handleSRSUpdate(currentWord, 'good'); nextCard(); }} className="srs-btn good" style={{ borderColor: '#fde68a', background: '#fffbeb', color: '#b45309', fontWeight: '700', fontSize: '0.86rem' }}>{t('learn_srs_memorized')}</button>
+              <button onClick={(e) => { e.stopPropagation(); handleSRSUpdate(currentWord, 'mastered'); nextCard(); }} className="srs-btn master" style={{ borderColor: '#a7f3d0', background: '#ecfdf5', color: '#047857', fontWeight: '700', fontSize: '0.86rem' }}>{t('learn_srs_master')}</button>
             </div>
           )}
         </>
       )}
 
-      {/* 2. 객관식 퀴즈 모드 (항상 정확히 4지선다 보장 + 출제 방향 선택) */}
+      {/* 2. 객관식 퀴즈 모드 */}
       {mode === 'quiz' && currentWord && (
-        <div style={{ background: '#fff', padding: '1.8rem 1.4rem', borderRadius: '35px', border: '4px solid #ff9f43', boxShadow: '0 12px 0 #ff9f43' }}>
-          {/* 출제 방향 전환 탭 */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.4rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-            {[
-              { id: 'wordToMeaning', label: t('quiz_dir_word_to_meaning') },
-              { id: 'meaningToWord', label: t('quiz_dir_meaning_to_word') },
-              { id: 'mixed', label: t('quiz_dir_mixed') }
-            ].map(dir => (
-              <button
-                key={dir.id}
-                onClick={() => !showFeedback && setQuizDirectionMode(dir.id)}
-                style={{
-                  padding: '0.45rem 0.9rem',
-                  borderRadius: '18px',
-                  border: quizDirectionMode === dir.id ? '2px solid #ea580c' : '1.5px solid #e2e8f0',
-                  background: quizDirectionMode === dir.id ? '#fff7ed' : '#f8fafc',
-                  color: quizDirectionMode === dir.id ? '#ea580c' : '#64748b',
-                  fontSize: '0.8rem',
-                  fontWeight: '900',
-                  cursor: showFeedback ? 'default' : 'pointer',
-                  transition: 'all 0.2s'
-                }}
-              >
-                {dir.label}
-              </button>
-            ))}
+        <div className="ui-card" style={{ padding: '1.5rem 1.25rem', borderRadius: '20px' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.25rem' }}>
+            <div style={{ display: 'inline-flex', background: 'var(--surface-subtle)', padding: '3px', borderRadius: '10px', gap: '2px' }}>
+              {[
+                { id: 'wordToMeaning', label: t('quiz_dir_word_to_meaning') },
+                { id: 'meaningToWord', label: t('quiz_dir_meaning_to_word') },
+                { id: 'mixed', label: t('quiz_dir_mixed') }
+              ].map(dir => (
+                <button
+                  key={dir.id}
+                  onClick={() => !showFeedback && setQuizDirectionMode(dir.id)}
+                  style={{
+                    padding: '0.38rem 0.8rem', borderRadius: '7px', border: 'none',
+                    background: quizDirectionMode === dir.id ? '#fff' : 'transparent',
+                    color: quizDirectionMode === dir.id ? 'var(--text-color)' : 'var(--text-muted)',
+                    boxShadow: quizDirectionMode === dir.id ? 'var(--shadow-sm)' : 'none',
+                    fontSize: '0.78rem', fontWeight: '700', cursor: showFeedback ? 'default' : 'pointer'
+                  }}
+                >
+                  {dir.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-            <span style={{ background: '#fff7ed', color: '#ea580c', padding: '0.5rem 1.1rem', borderRadius: '25px', fontSize: '0.82rem', fontWeight: '900', border: '2px solid #fed7aa', display: 'inline-block' }}>
+          <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+            <span style={{ background: 'var(--surface-subtle)', color: 'var(--text-muted)', padding: '3px 10px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: '700', display: 'inline-block' }}>
               {activeQuestionType === 'wordToMeaning'
-                ? `${translations[studyLang]?.name || studyLang}  ${translations[userLang]?.name || userLang}`
-                : `${translations[userLang]?.name || userLang}  ${translations[studyLang]?.name || studyLang}`}
+                ? `${studyLang.toUpperCase()} → ${userLang.toUpperCase()}`
+                : `${userLang.toUpperCase()} → ${studyLang.toUpperCase()}`}
             </span>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.8rem', marginTop: '1.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', marginTop: '1rem' }}>
               <h2 style={{
                 margin: 0,
                 fontSize: activeQuestionType === 'wordToMeaning'
                   ? getDynamicFontSize(currentWord.word)
                   : getDynamicFontSize(currentWord.meaning),
-                color: 'var(--nana-dark)',
-                fontWeight: '900',
+                color: 'var(--text-color)',
+                fontWeight: '800',
                 wordBreak: 'keep-all',
                 overflowWrap: 'break-word',
                 lineHeight: '1.25'
@@ -1117,54 +1092,54 @@ const Learn = () => {
               </h2>
               {activeQuestionType === 'wordToMeaning' && (
                 <button
-                  onClick={() =>playAudio(cleanWordText(currentWord.word), currentWord.study_lang || studyLang)}
-                  style={{ background: '#ff9f43', border: 'none', color: '#fff', padding: '0.75rem', borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+                  onClick={() => playAudio(cleanWordText(currentWord.word), currentWord.study_lang || studyLang)}
+                  style={{ background: 'var(--primary-soft)', border: 'none', color: 'var(--primary-hover)', width: '38px', height: '38px', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
                 >
-                  <Volume2 size={22} />
+                  <Volume2 size={19} />
                 </button>
               )}
             </div>
           </div>
 
-          <div style={{ display: 'grid', gap: '0.85rem' }}>
+          <div style={{ display: 'grid', gap: '0.6rem' }}>
             {options.slice(0, 4).map((opt, i) => {
               let btnStyle = {
-                border: '3px solid #f1f3f5',
-                borderRadius: '20px',
-                padding: '1.1rem 1.2rem',
-                fontSize: '1.1rem',
-                fontWeight: '800',
+                border: '1.5px solid var(--border-color)',
+                borderRadius: '12px',
+                padding: '0.9rem 1rem',
+                fontSize: '0.96rem',
+                fontWeight: '700',
                 background: '#fff',
-                color: '#334155',
+                color: 'var(--text-color)',
                 textAlign: 'left',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.75rem',
+                gap: '0.7rem',
                 cursor: showFeedback ? 'default' : 'pointer',
-                transition: 'all 0.2s'
+                transition: 'all 0.15s'
               };
               let badgeText = `${i + 1}`;
-              let badgeBg = '#f1f5f9';
-              let badgeColor = '#64748b';
-              
+              let badgeBg = 'var(--surface-subtle)';
+              let badgeColor = 'var(--text-muted)';
+
               if (showFeedback) {
                 const isCorrectAnswer = opt.id === currentWord.id ||
                   cleanWordText(opt.word).toLowerCase() === cleanWordText(currentWord.word).toLowerCase();
                 const isSelected = selectedOption && (selectedOption.id === opt.id && selectedOption.word === opt.word);
-                
+
                 if (isSelected && isCorrectAnswer) {
-                  btnStyle = { ...btnStyle, background: '#e8f8f5', borderColor: '#1dd1a1', color: '#047857' };
-                  badgeText = '';
+                  btnStyle = { ...btnStyle, background: '#ecfdf5', borderColor: '#10b981', color: '#047857' };
+                  badgeText = '✓';
                   badgeBg = '#10b981';
                   badgeColor = '#fff';
                 } else if (isSelected && !isCorrectAnswer) {
-                  btnStyle = { ...btnStyle, background: '#ffeeee', borderColor: '#ff7675', color: '#d63031' };
-                  badgeText = '';
+                  btnStyle = { ...btnStyle, background: '#fef2f2', borderColor: '#ef4444', color: '#dc2626' };
+                  badgeText = '✕';
                   badgeBg = '#ef4444';
                   badgeColor = '#fff';
                 } else if (isCorrectAnswer) {
-                  btnStyle = { ...btnStyle, borderStyle: 'dashed', borderColor: '#1dd1a1', background: '#f0fdf4', color: '#047857' };
-                  badgeText = '';
+                  btnStyle = { ...btnStyle, borderStyle: 'dashed', borderColor: '#10b981', background: '#f0fdf4', color: '#047857' };
+                  badgeText = '✓';
                   badgeBg = '#10b981';
                   badgeColor = '#fff';
                 }
@@ -1177,27 +1152,20 @@ const Learn = () => {
               return (
                 <button
                   key={`${opt.id}_${i}`}
-                  onClick={() =>handleQuizAnswer(opt)}
+                  onClick={() => handleQuizAnswer(opt)}
                   disabled={showFeedback}
                   className="quiz-option-btn"
                   style={btnStyle}
                 >
                   <span style={{
-                    width: '28px',
-                    height: '28px',
-                    borderRadius: '50%',
-                    background: badgeBg,
-                    color: badgeColor,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '0.85rem',
-                    fontWeight: '900',
-                    flexShrink: 0
+                    width: '26px', height: '26px', borderRadius: '7px',
+                    background: badgeBg, color: badgeColor,
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                    fontSize: '0.78rem', fontWeight: '800', flexShrink: 0
                   }}>
                     {badgeText}
                   </span>
-                  <span style={{ flex: 1, wordBreak: 'keep-all', lineHeight: '1.35' }}>
+                  <span style={{ flex: 1, wordBreak: 'keep-all', lineHeight: '1.4' }}>
                     {optionLabel}
                   </span>
                 </button>
@@ -1211,72 +1179,60 @@ const Learn = () => {
       {mode === 'spelling' && currentWord && (() => {
         const targetClean = cleanWordText(currentWord.word);
         const structure = parseSpellingStructure(targetClean);
-        const blanksCount = structure.filter(s =>s.type === 'blank').length;
-        
+        const blanksCount = structure.filter(s => s.type === 'blank').length;
+
         return (
-          <div style={{ background: '#fff', padding: '2.2rem 1.5rem', borderRadius: '35px', border: '4px solid #1dd1a1', boxShadow: '0 12px 0 #1dd1a1', textAlign: 'center', position: 'relative' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-              <span style={{ background: '#e8f8f5', color: '#047857', padding: '0.35rem 0.9rem', borderRadius: '15px', fontSize: '0.8rem', fontWeight: '900' }}>
+          <div className="ui-card" style={{ padding: '1.5rem 1.25rem', borderRadius: '20px', textAlign: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
+              <span style={{ background: 'var(--surface-subtle)', color: 'var(--text-muted)', padding: '3px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: '700' }}>
                 {getNormalizedPosLabel(currentWord.pos)}
               </span>
               <button
                 onClick={handleSpellingHint}
                 disabled={!!spellingResult || spellInput.length >= blanksCount}
                 style={{
-                  background: '#fff9db',
-                  color: '#d97706',
-                  border: '2px solid #feca57',
-                  padding: '0.4rem 0.9rem',
-                  borderRadius: '15px',
-                  fontSize: '0.8rem',
-                  fontWeight: '900',
+                  background: 'var(--primary-soft)', color: 'var(--primary-hover)', border: 'none',
+                  padding: '0.38rem 0.75rem', borderRadius: '8px', fontSize: '0.78rem', fontWeight: '700',
                   cursor: (spellingResult || spellInput.length >= blanksCount) ? 'default' : 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  opacity: (spellingResult || spellInput.length >= blanksCount) ? 0.5 : 1
+                  display: 'inline-flex', alignItems: 'center', gap: '4px',
+                  opacity: (spellingResult || spellInput.length >= blanksCount) ? 0.45 : 1
                 }}
               >
-                <Lightbulb size={15} /> {t('learn_spelling_hint_btn')}
+                <Lightbulb size={14} /> {t('learn_spelling_hint_btn')}
               </button>
             </div>
 
-            <img src="/assets/img/nana.png"className="nana-character"style={{ width: '80px', marginBottom: '0.8rem' }} alt="nana-spelling" />
-            <h2 style={{ marginBottom: '1.2rem', fontSize: '1.9rem', fontWeight: '900', color: 'var(--nana-dark)', wordBreak: 'keep-all' }}>
-              "{currentWord.meaning}"
+            <img
+              src="/images/malo/sticker-study.jpg"
+              alt="Malo Study Bunny"
+              style={{ width: '76px', height: '76px', borderRadius: '16px', objectFit: 'cover', marginBottom: '0.65rem' }}
+            />
+            <h2 style={{ marginBottom: '1rem', fontSize: '1.45rem', fontWeight: '800', color: 'var(--text-color)', wordBreak: 'keep-all' }}>
+              {currentWord.meaning}
             </h2>
-            
+
             {/* 빈칸 가이드 박스 */}
             <div
-              onClick={() =>inputRef.current?.focus()}
+              onClick={() => inputRef.current?.focus()}
               style={{
-                marginBottom: '1.2rem',
-                padding: '1.2rem',
-                background: '#f8f9fa',
-                borderRadius: '25px',
-                border: '3px dashed #1dd1a1',
-                display: 'flex',
-                justifyContent: 'center',
-                flexWrap: 'wrap',
-                gap: '8px',
-                cursor: 'text'
+                marginBottom: '1rem', padding: '1rem', background: 'var(--surface-subtle)',
+                borderRadius: '14px', border: '1.5px dashed #cbd5e1',
+                display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '6px', cursor: 'text'
               }}
             >
               {structure.map((item, idx) => {
-                if (item.type === 'space') return <div key={idx} style={{ width: '16px' }}></div>;
+                if (item.type === 'space') return <div key={idx} style={{ width: '14px' }} />;
                 if (item.type === 'hint') return (
-                  <span key={idx} style={{ fontSize: '2.1rem', fontWeight: '900', color: '#94a3b8' }}>{item.char}</span>
+                  <span key={idx} style={{ fontSize: '1.7rem', fontWeight: '800', color: '#64748b' }}>{item.char}</span>
                 );
                 const char = spellInput[item.bIdx];
                 return (
                   <span
                     key={idx}
                     style={{
-                      fontSize: '2.1rem',
-                      fontWeight: '900',
-                      minWidth: '30px',
-                      borderBottom: char ? '4px solid #1dd1a1' : '4px solid #cbd5e1',
-                      color: char ? '#059669' : '#cbd5e1'
+                      fontSize: '1.7rem', fontWeight: '800', minWidth: '24px',
+                      borderBottom: char ? '3px solid var(--primary-color)' : '3px solid #cbd5e1',
+                      color: char ? 'var(--text-color)' : '#cbd5e1'
                     }}
                   >
                     {char || '_'}
@@ -1349,17 +1305,17 @@ const Learn = () => {
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
               <button
-                onClick={() =>playAudio(targetClean, currentWord.study_lang || studyLang)}
-                style={{ flex: 1, minWidth: '110px', padding: '1rem', background: '#f0f4ff', color: '#2563eb', border: 'none', borderRadius: '20px', cursor: 'pointer', fontWeight: '900', fontSize: '0.95rem' }}
+                onClick={() => playAudio(targetClean, currentWord.study_lang || studyLang)}
+                style={{ flex: 1, minWidth: '110px', padding: '0.8rem', background: 'var(--surface-subtle)', color: 'var(--text-color)', border: '1px solid var(--border-color)', borderRadius: '10px', cursor: 'pointer', fontWeight: '700', fontSize: '0.9rem' }}
               >
-                 {t('learn_spelling_listen')}
+                {t('learn_spelling_listen')}
               </button>
               <button
-                onClick={() =>handleSpellingSubmit(false)}
+                onClick={() => handleSpellingSubmit(false)}
                 disabled={!!spellingResult}
-                style={{ flex: 2, minWidth: '150px', padding: '1rem', background: '#1dd1a1', color: '#fff', border: 'none', borderRadius: '20px', fontSize: '1.1rem', cursor: spellingResult ? 'default' : 'pointer', fontWeight: '900', boxShadow: '0 6px 0 #10ac84' }}
+                style={{ flex: 2, minWidth: '150px', padding: '0.8rem', background: '#0f172a', color: '#fff', border: 'none', borderRadius: '10px', fontSize: '0.95rem', cursor: spellingResult ? 'default' : 'pointer', fontWeight: '700' }}
               >
                 {t('learn_spelling_submit')}
               </button>

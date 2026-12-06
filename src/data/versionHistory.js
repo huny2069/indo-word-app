@@ -4,17 +4,40 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.38';
+export const CURRENT_VERSION = 'v20.39';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "Malo 리브랜딩(강아지·토끼 마스코트), 트렌디 라운지 게시판(사진·스티커), 학습하기 UI 개편·스피드 짝맞추기 게임·4지선다 오표기 수정 및 3개국어 AI 모델 가이드";
+export const CURRENT_VERSION_SUMMARY = "5개 핵심 탭 네비게이션 다이어트, 마이페이지 신설 및 학습하기(플래시카드·4지선다·스펠링) Malo 컨셉 UI 전면 개편";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Rebranding Malo, Malo Lounge (Foto & Stiker), Pembaruan Belajar & Game Cocok Kata, Perbaikan Kuis 4 Pilihan & Panduan Model AI 3 Bahasa';
-  if (lang === 'en') return 'Malo Rebrand with Puppy & Bunny Mascots, Trendy Malo Lounge Board, Speed Match Game, 4-Choice Quiz Fix & 3-Language AI Model Guide';
+  if (lang === 'id') return 'Navigasi 5 Tab Simpel, Halaman Saya Baru & Pembaruan UI Belajar (Kartu, Kuis, Ejaan) Bertema Malo';
+  if (lang === 'en') return 'Streamlined 5-Tab Navigation, New My Page & Malo-Themed Flashcard, Quiz, and Spelling UI Overhaul';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.39',
+    date: '2026-12-06',
+    badge: 'MAJOR',
+    title: "5개 핵심 탭 네비게이션 다이어트, 마이페이지 신설 및 학습하기(플래시카드·4지선다·스펠링) Malo 컨셉 UI 전면 개편",
+    title_id: "Navigasi 5 Tab Simpel, Halaman Saya Baru & Pembaruan UI Belajar (Kartu, Kuis, Ejaan) Bertema Malo",
+    title_en: "Streamlined 5-Tab Navigation, New My Page & Malo-Themed Flashcard, Quiz, and Spelling UI Overhaul",
+    highlights: [
+      "[5개 핵심 탭으로 메뉴 다이어트] 복잡하던 10개 상단/하단 메뉴를 [홈 · 단어장 · 학습 · 라운지 · 마이] 5개로 간결하게 압축했습니다.",
+      "[마이페이지(/mypage) 신설] 내 프로필·Malo 마스코트·학습 요약과 함께 단어 생성, 실시간 번역, 오답노트(오답 배지 포함), 이용 가이드, 설정, 관리자 메뉴를 깔끔한 리스트 카드로 통합 배치했습니다.",
+      "[학습하기 3모드 UI 전면 개편 & 바나나 캐릭터 완전 제거] 플래시카드·객관식 퀴즈·주관식 스펠링 화면의 두꺼운 원색 테두리와 기존 바나나 캐릭터(nana.png)를 완전히 제거하고, Malo 열공 토끼 마스코트와 세련된 카드 디자인으로 통일했습니다."
+    ],
+    highlights_id: [
+      "[Navigasi 5 Tab Inti] Merampingkan menu utama menjadi 5 tab bersih: Beranda, Kosakata, Belajar, Lounge, dan Saya.",
+      "[Halaman Saya Baru] Menggabungkan Buat Kata, Terjemahan, Catatan Salah, Panduan, Pengaturan, dan Menu Admin dalam satu halaman rapi.",
+      "[UI Belajar Baru Bertema Malo] Menghapus bingkai tebal lama dan maskot pisang, menggantinya dengan desain kartu bersih serta maskot kelinci Malo."
+    ],
+    highlights_en: [
+      "[Clean 5-Tab Navigation] Streamlined the main bar down to 5 core tabs: Home, Wordbook, Learn, Lounge, and My.",
+      "[New My Page] Consolidated Word Generator, Translator, Incorrect Notes, Guide, Settings, and Admin tools into one organized hub.",
+      "[Refined Malo Study UI] Replaced chunky borders and the legacy banana mascot across Flashcard, Quiz, and Spelling modes with clean cards and the Malo Study Bunny."
+    ]
+  },
   {
     version: 'v20.38',
     date: '2026-12-06',

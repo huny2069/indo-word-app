@@ -19,6 +19,7 @@ import Guide from './pages/Guide';
 import ApiKeyGuide from './pages/ApiKeyGuide';
 import AdminStats from './pages/AdminStats';
 import Community from './pages/Community';
+import MyPage from './pages/MyPage';
 
 function App() {
   const { user, isOnboarded, loading } = useAuth();
@@ -121,6 +122,7 @@ function App() {
             <Route path="api-guide" element={<ApiKeyGuide />} />
             <Route path="guide" element={<Guide />} />
             <Route path="community" element={<Community />} />
+            <Route path="mypage" element={<MyPage />} />
             <Route path="statistics" element={<AdminStats />} />
           </Route>
         </Routes>
