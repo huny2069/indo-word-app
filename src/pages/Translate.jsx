@@ -10,13 +10,13 @@ const Translate = () => {
     const { userLang, studyLang, t } = useLanguage();
     const [sourceText, setSourceText] = useState('');
     const [targetText, setTargetText] = useState('');
-    const [fromLang, setFromLang] = useState(studyLang); // 기본은 공부하는 언어 -> 내 언어
+    const [fromLang, setFromLang] = useState(studyLang); // 기본은 공부하는 언어 ->내 언어
     const [toLang, setToLang] = useState(userLang);
     const [isTranslating, setIsTranslating] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [apiKey, setApiKey] = useState(localStorage.getItem('geminiApiKey') || '');
     const [model, setModel] = useState(localStorage.getItem('selectedGeminiModel') || 'gemini-3.8-flash');
-    const [transStyle, setTransStyle] = useState('formal'); // 'formal' or 'casual'
+    const [transStyle, setTransStyle] = useState('formal'); // 'formal'or 'casual'
 
     const timeoutRef = useRef(null);
     const abortControllerRef = useRef(null); // [v19.21] 이전 번역 네트워크 요청을 하드웨어적으로 취소할 수 있는 AbortController 레퍼런스
@@ -70,7 +70,7 @@ const Translate = () => {
             
             if (result !== null) {
                 setTargetText(result);
-                const snippet = sourceText.trim().slice(0, 40) + (sourceText.trim().length > 40 ? '...' : '');
+                const snippet = sourceText.trim().slice(0, 40) + (sourceText.trim().length >40 ? '...' : '');
                 trackActivity('TRANSLATE', {
                     topic: `${fromLang.toUpperCase()} -> ${toLang.toUpperCase()}`,
                     detail: `AI 번역 (${fromLang}->${toLang}, ${transStyle === 'casual' ? '구어체' : '격식체'}): "${snippet}"`
@@ -91,7 +91,7 @@ const Translate = () => {
         if (!sourceText || !targetText || isSaving) return;
         
         // 너무 긴 문장은 단어장 추가 부적합
-        if (sourceText.length > 50) {
+        if (sourceText.length >50) {
             alert(t('msg_word_too_long') || '단어장에 추가하기에는 너무 깁니다. 짧은 단어나 구절만 가능합니다.');
             return;
         }
@@ -122,7 +122,7 @@ const Translate = () => {
                 topic: wordToSave.word,
                 detail: `번역 결과 단어장 저장: "${wordToSave.word}" (${wordToSave.meaning})`
             });
-            alert(t('trans_msg_added') || '단어장에 추가되었습니다! 🍌');
+            alert(t('trans_msg_added') || '단어장에 추가되었습니다! ');
         } catch (error) {
             console.error("Enrichment failed:", error);
             alert(t('msg_enrich_fail') || '정보 생성 중 오류가 발생했습니다.');
@@ -137,34 +137,38 @@ const Translate = () => {
     };
 
     const languages = [
-        { code: 'ko', name: '한국어', flag: '🇰🇷' },
-        { code: 'id', name: 'Bahasa Indonesia', flag: '🇮🇩' },
-        { code: 'en', name: 'English', flag: '🇺🇸' }
+        { code: 'ko', name: '한국어' },
+        { code: 'id', name: 'Bahasa Indonesia' },
+        { code: 'en', name: 'English' }
     ];
 
     return (
-        <div className="page" style={{ maxWidth: '1000px', margin: '0 auto', padding: '1rem', paddingBottom: '5rem' }}>
-            <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.8rem', background: 'rgba(29, 209, 161, 0.1)', padding: '0.8rem 1.5rem', borderRadius: '50px', marginBottom: '1rem' }}>
-                    <Languages size={24} color="var(--primary-color)" />
-                    <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: '900', color: 'var(--primary-color)' }}>{t('nav_translate')}</h2>
+        <div className="page" style={{ maxWidth: '1000px', margin: '0 auto' }}>
+            <section className="ui-hero">
+                <div style={{ textAlign: 'left' }}>
+                    <h2 style={{ margin: '0 0 0.35rem', fontSize: '1.5rem', fontWeight: '800', color: 'var(--text-color)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <Languages size={22} color="var(--primary-color)" /> {t('nav_translate')}
+                    </h2>
+                    <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                        {t('trans_title')}
+                    </p>
                 </div>
-                <p style={{ color: '#888', fontWeight: '700' }}>{t('trans_title') || 'AI 실시간 번역'}</p>
-            </div>
+                <img src="/images/translate-hero.jpg" alt="" className="ui-hero-img" />
+            </section>
 
             {/* Language Selection Header */}
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.8rem', marginBottom: '1.5rem', flexWrap: 'nowrap' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.75rem', marginBottom: '1.1rem', flexWrap: 'nowrap' }}>
                 <select 
                     value={fromLang} 
                     onChange={(e) => setFromLang(e.target.value)}
-                    style={{ flex: 1, maxWidth: '180px', padding: '0.8rem', borderRadius: '15px', border: '2px solid #eee', fontWeight: '800', background: '#fff', cursor: 'pointer', outline: 'none', fontSize: '0.9rem' }}
+                    style={{ flex: 1, maxWidth: '190px', padding: '0.65rem 0.8rem', borderRadius: '10px', border: '1px solid var(--border-color)', fontWeight: '700', background: '#fff', cursor: 'pointer', outline: 'none', fontSize: '0.88rem' }}
                 >
-                    {languages.map(l => <option key={l.code} value={l.code}>{l.flag} {l.name.split(' ')[0]}</option>)}
+                    {languages.map(l => <option key={l.code} value={l.code}>{l.name}</option>)}
                 </select>
 
                 <button 
                     onClick={handleSwap}
-                    style={{ background: '#f8f9fa', border: '1px solid #eee', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', justifyContent: 'center', alignItems: 'center', cursor: 'pointer', flexShrink: 0 }}
+                    style={{ background: '#fff', border: '1px solid var(--border-color)', width: '38px', height: '38px', borderRadius: '10px', display: 'flex', justifyContent: 'center', alignItems: 'center', cursor: 'pointer', flexShrink: 0 }}
                 >
                     <ArrowRightLeft size={16} color="var(--primary-color)" />
                 </button>
@@ -172,9 +176,9 @@ const Translate = () => {
                 <select 
                     value={toLang} 
                     onChange={(e) => setToLang(e.target.value)}
-                    style={{ flex: 1, maxWidth: '180px', padding: '0.8rem', borderRadius: '15px', border: '2px solid var(--primary-color)', fontWeight: '800', background: '#fff', cursor: 'pointer', outline: 'none', fontSize: '0.9rem' }}
+                    style={{ flex: 1, maxWidth: '190px', padding: '0.65rem 0.8rem', borderRadius: '10px', border: '1.5px solid var(--primary-color)', fontWeight: '700', background: '#fff', cursor: 'pointer', outline: 'none', fontSize: '0.88rem' }}
                 >
-                    {languages.map(l => <option key={l.code} value={l.code}>{l.flag} {l.name.split(' ')[0]}</option>)}
+                    {languages.map(l => <option key={l.code} value={l.code}>{l.name}</option>)}
                 </select>
             </div>
 
@@ -182,7 +186,7 @@ const Translate = () => {
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
                 <div style={{ display: 'flex', background: '#f1f3f5', padding: '5px', borderRadius: '15px', gap: '5px' }}>
                     <button 
-                        onClick={() => setTransStyle('formal')}
+                        onClick={() =>setTransStyle('formal')}
                         style={{ 
                             padding: '8px 20px', border: 'none', borderRadius: '10px', fontSize: '0.85rem', fontWeight: '800', cursor: 'pointer', transition: '0.2s',
                             background: transStyle === 'formal' ? '#fff' : 'transparent',
@@ -190,10 +194,10 @@ const Translate = () => {
                             boxShadow: transStyle === 'formal' ? '0 4px 12px rgba(0,0,0,0.05)' : 'none'
                         }}
                     >
-                        {t('trans_style_formal') || '👔 격식체 (존댓말)'}
+                        {t('trans_style_formal') || '격식체 (존댓말)'}
                     </button>
                     <button 
-                        onClick={() => setTransStyle('casual')}
+                        onClick={() =>setTransStyle('casual')}
                         style={{ 
                             padding: '8px 20px', border: 'none', borderRadius: '10px', fontSize: '0.85rem', fontWeight: '800', cursor: 'pointer', transition: '0.2s',
                             background: transStyle === 'casual' ? '#fff' : 'transparent',
@@ -201,18 +205,18 @@ const Translate = () => {
                             boxShadow: transStyle === 'casual' ? '0 4px 12px rgba(0,0,0,0.05)' : 'none'
                         }}
                     >
-                        {t('trans_style_casual') || '💬 구어체 (반말)'}
+                        {t('trans_style_casual') || '구어체 (반말)'}
                     </button>
                 </div>
             </div>
 
-            <div className="translate-container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem', marginBottom: '1.5rem' }}>
+            <div className="translate-container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
                 
                 {/* Source Panel */}
                 <div style={{ background: '#fff', borderRadius: '25px', padding: '1.5rem', boxShadow: '0 10px 40px rgba(0,0,0,0.04)', border: '1px solid #f0f0f0', display: 'flex', flexDirection: 'column', height: '100%' }}>
                     <textarea 
                         value={sourceText}
-                        onChange={(e) => setSourceText(e.target.value)}
+                        onChange={(e) =>setSourceText(e.target.value)}
                         onKeyDown={(e) => {
                             // Ctrl + Enter 키를 누르면 번역하기 버튼을 누른 것과 동일하게 즉시 고속 번역 수행!
                             if (e.key === 'Enter' && e.ctrlKey) {
@@ -225,10 +229,10 @@ const Translate = () => {
                     />
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '1rem', borderTop: '1px solid #f5f5f5', marginTop: 'auto' }}>
                         <div style={{ display: 'flex', gap: '0.5rem' }}>
-                            <button onClick={() => playAudio(sourceText, fromLang)} className="icon-btn-circle" style={{ background: '#f8f9fa' }}>
+                            <button onClick={() =>playAudio(sourceText, fromLang)} className="icon-btn-circle"style={{ background: '#f8f9fa' }}>
                                 <Volume2 size={18} color="#666" />
                             </button>
-                            <button onClick={() => setSourceText('')} className="icon-btn-circle" style={{ background: '#f8f9fa' }}>
+                            <button onClick={() =>setSourceText('')} className="icon-btn-circle"style={{ background: '#f8f9fa' }}>
                                 <Trash2 size={18} color="#666" />
                             </button>
                         </div>
@@ -253,10 +257,10 @@ const Translate = () => {
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '1rem', borderTop: '1px solid rgba(29, 209, 161, 0.1)', marginTop: 'auto' }}>
                         <div style={{ display: 'flex', gap: '0.5rem' }}>
-                            <button onClick={() => playAudio(targetText, toLang)} className="icon-btn-circle" style={{ background: 'rgba(29, 209, 161, 0.05)' }}>
+                            <button onClick={() =>playAudio(targetText, toLang)} className="icon-btn-circle"style={{ background: 'rgba(29, 209, 161, 0.05)' }}>
                                 <Volume2 size={18} color="var(--primary-color)" />
                             </button>
-                            <button onClick={() => copyToClipboard(targetText)} className="icon-btn-circle" style={{ background: 'rgba(29, 209, 161, 0.05)' }}>
+                            <button onClick={() =>copyToClipboard(targetText)} className="icon-btn-circle"style={{ background: 'rgba(29, 209, 161, 0.05)' }}>
                                 <Copy size={18} color="var(--primary-color)" />
                             </button>
                         </div>
@@ -272,8 +276,8 @@ const Translate = () => {
                     style={{ 
                         flex: 2, padding: '1.1rem', background: 'var(--primary-color)', color: '#fff', border: 'none', borderRadius: '18px', fontSize: '1.1rem', cursor: 'pointer', fontWeight: '900', boxShadow: '0 4px 15px rgba(29, 209, 161, 0.3)', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.8rem', transition: 'all 0.2s', minWidth: '200px'
                     }}
-                    onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.98)'}
-                    onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}
+                    onMouseDown={(e) =>e.currentTarget.style.transform = 'scale(0.98)'}
+                    onMouseUp={(e) =>e.currentTarget.style.transform = 'scale(1)'}
                 >
                     {isTranslating ? <Loader2 size={20} className="spin" /> : <Languages size={20} />}
                     {t('trans_btn_translate') || '번역하기'}

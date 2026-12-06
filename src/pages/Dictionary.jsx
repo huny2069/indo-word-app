@@ -59,9 +59,9 @@ const Dictionary = () => {
   });
 
   // 오프라인 사전 카테고리 데이터
-  const categories = useMemo(() => getOfflineCategories(), []);
+  const categories = useMemo(() =>getOfflineCategories(), []);
   const [selectedCatId, setSelectedCatId] = useState(categories[0]?.id || 'human');
-  const selectedCategory = useMemo(() => categories.find(c => c.id === selectedCatId) || categories[0], [categories, selectedCatId]);
+  const selectedCategory = useMemo(() =>categories.find(c =>c.id === selectedCatId) || categories[0], [categories, selectedCatId]);
   const [selectedSubCatId, setSelectedSubCatId] = useState('');
   const [offlineCount, setOfflineCount] = useState(10);
   const [offlineSearchQuery, setOfflineSearchQuery] = useState('');
@@ -84,9 +84,9 @@ const Dictionary = () => {
   const [cloudSyncStatus, setCloudSyncStatus] = useState('idle'); // 'idle' | 'syncing' | 'synced' | 'error'
   const [cloudServerCount, setCloudServerCount] = useState(0);
   const [cloudSyncMsg, setCloudSyncMsg] = useState('');
-  const [githubToken, setGithubToken] = useState(() => getSavedGitHubToken());
+  const [githubToken, setGithubToken] = useState(() =>getSavedGitHubToken());
   const [showTokenInput, setShowTokenInput] = useState(false);
-  const [tokenDraft, setTokenDraft] = useState(() => getSavedGitHubToken());
+  const [tokenDraft, setTokenDraft] = useState(() =>getSavedGitHubToken());
 
   // GitHub dict-data 브랜치와 1만 단어장 AI 재생성(보라색) 단어 양방향 동기화
   const syncDictionaryWithCloud = async (forceUploadAllLocal = false, tokenOverride = null) => {
@@ -113,7 +113,7 @@ const Dictionary = () => {
 
       // 3. 병합 (서버 데이터 바탕 위에 내 PC 로컬 재생성 데이터 유지)
       const mergedMap = { ...remoteMap, ...localMap };
-      if (Object.keys(mergedMap).length > 0) {
+      if (Object.keys(mergedMap).length >0) {
         setDictOverrides(mergedMap);
         localStorage.setItem('inko_dict_overrides', JSON.stringify(mergedMap));
       }
@@ -126,8 +126,8 @@ const Dictionary = () => {
         if (!activeToken) {
           setCloudServerCount(remoteCount);
           setCloudSyncStatus('synced');
-          if (localCount > 0) {
-            setCloudSyncMsg(`서버 ${remoteCount}개 · 내 PC 보라색 단어 ${localCount}개 대기 중 ('GitHub 토큰 설정' 1회 입력 시 자동 업로드)`);
+          if (localCount >0) {
+            setCloudSyncMsg(`서버 ${remoteCount}개 · 내 PC 보라색 단어 ${localCount}개 대기 중 ('GitHub 토큰 설정'1회 입력 시 자동 업로드)`);
           } else {
             setCloudSyncMsg(`GitHub 무료 DB 연결됨 (서버 ${remoteCount}개 · 자동 업로드를 위해 토큰 1회 입력 필요)`);
           }
@@ -144,9 +144,9 @@ const Dictionary = () => {
             if (forceUploadAllLocal) return true;
             return !remoteMap[key];
           })
-          .map(([, val]) => val);
+          .map(([, val]) =>val);
 
-        if (wordsToUpload.length > 0) {
+        if (wordsToUpload.length >0) {
           const uploadRes = await uploadDictOverridesToGitHub(
             wordsToUpload,
             activeToken,
@@ -160,7 +160,7 @@ const Dictionary = () => {
             setCloudSyncStatus('synced');
             setCloudSyncMsg(`GitHub 무료 DB 동기화 완료 (신규 ${uploadRes.uploadedCount}개 자동 업로드 · 전체 ${uploadRes.totalCount}개)`);
             if (forceUploadAllLocal) {
-              alert(`☁️ 내 PC의 보라색 AI 재생성 단어 ${uploadRes.uploadedCount}개를 GitHub 무료 영구 DB에 모두 업로드했습니다! (전체 ${uploadRes.totalCount}개)\n이제 내 컴퓨터를 꺼도 스마트폰·태블릿·다른 PC 어디서든 최신 단어가 바로 보입니다.`);
+              alert(`내 PC의 보라색 AI 재생성 단어 ${uploadRes.uploadedCount}개를 GitHub 무료 영구 DB에 모두 업로드했습니다! (전체 ${uploadRes.totalCount}개)\n이제 내 컴퓨터를 꺼도 스마트폰·태블릿·다른 PC 어디서든 최신 단어가 바로 보입니다.`);
             }
             return;
           } else {
@@ -179,7 +179,7 @@ const Dictionary = () => {
       setCloudSyncStatus('error');
       setCloudSyncMsg(`동기화 오류: ${err.message || '서버 연결 실패'}`);
       if (forceUploadAllLocal) {
-        alert(`❌ GitHub 업로드 실패:\n${err.message || '토큰 권한 및 네트워크를 확인해주세요.'}`);
+        alert(`GitHub 업로드 실패:\n${err.message || '토큰 권한 및 네트워크를 확인해주세요.'}`);
       }
     }
   };
@@ -253,7 +253,7 @@ const Dictionary = () => {
     });
 
     // 2. ALL_OFFLINE_WORDS에 없는 순수 신규 추가 단어들(CSV 가져오기 단어 등)도 12대 테마로 자동 분류
-    const existingKeys = new Set(ALL_OFFLINE_WORDS.map(item => normalizeWord(item.word)));
+    const existingKeys = new Set(ALL_OFFLINE_WORDS.map(item =>normalizeWord(item.word)));
     const extraWords = Object.values(dictOverrides).filter(w => {
       if (!w || !w.word) return false;
       return !existingKeys.has(normalizeWord(w.word));
@@ -343,7 +343,7 @@ const Dictionary = () => {
     }
 
     try {
-      const targetItems = currentCategoryWords.filter(w => selectedOfflineIds.has(w.id));
+      const targetItems = currentCategoryWords.filter(w =>selectedOfflineIds.has(w.id));
       let addedCount = 0;
 
       for (const item of targetItems) {
@@ -384,6 +384,7 @@ const Dictionary = () => {
       const safeCatId = selectedCategory?.id || 'category';
       link.setAttribute('download', `Inko_10K_${safeCatId}_Export_${new Date().toISOString().slice(0,10)}.csv`);
       link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       alert(t('dict_msg_csv_exported', { name: catName, count: currentCategoryWords.length }));
     } catch (err) {
       alert('CSV Export Error: ' + err.message);
@@ -395,7 +396,7 @@ const Dictionary = () => {
     setOfflineAdding(true);
     try {
       const localWords = await getWords();
-      const existingWordStrings = localWords.map(w => w.word.toLowerCase());
+      const existingWordStrings = localWords.map(w =>w.word.toLowerCase());
 
       const extracted = extractOfflineWords({
         categoryId: selectedCatId,
@@ -443,7 +444,7 @@ const Dictionary = () => {
     if (selectedOfflineIds.size === currentCategoryWords.length) {
       setSelectedOfflineIds(new Set());
     } else {
-      setSelectedOfflineIds(new Set(currentCategoryWords.map(w => w.id)));
+      setSelectedOfflineIds(new Set(currentCategoryWords.map(w =>w.id)));
     }
   };
 
@@ -469,7 +470,7 @@ const Dictionary = () => {
       return;
     }
 
-    const targetWords = currentCategoryWords.filter(w => selectedOfflineIds.has(w.id));
+    const targetWords = currentCategoryWords.filter(w =>selectedOfflineIds.has(w.id));
     if (targetWords.length === 0) return;
 
     const modelName = localStorage.getItem('selectedGeminiModel') || 'gemini-3.8-flash';
@@ -530,7 +531,7 @@ const Dictionary = () => {
       localStorage.setItem('inko_dict_overrides', JSON.stringify(newOverrides));
 
       // [관리자 전용] 재생성 완료된 단어들을 GitHub 무료 DB에 자동 업로드하여 전 기기 즉시 반영
-      if (isAdmin && githubToken && regeneratedBatchForCloud.length > 0) {
+      if (isAdmin && githubToken && regeneratedBatchForCloud.length >0) {
         setCloudSyncStatus('syncing');
         const cloudRes = await uploadDictOverridesToGitHub(
           regeneratedBatchForCloud,
@@ -623,12 +624,12 @@ const Dictionary = () => {
         const cloudRes = await uploadDictOverridesToGitHub(
           [enrichedSingle],
           githubToken,
-          `sync: '${item.word}' AI 정밀 재생성 자동 업로드`
+          `sync: '${item.word}'AI 정밀 재생성 자동 업로드`
         );
         if (cloudRes.success) {
           setCloudServerCount(cloudRes.totalCount);
           setCloudSyncStatus('synced');
-          setCloudSyncMsg(`'${item.word}' GitHub 자동 업로드 완료 (전체 ${cloudRes.totalCount}개)`);
+          setCloudSyncMsg(`'${item.word}'GitHub 자동 업로드 완료 (전체 ${cloudRes.totalCount}개)`);
         } else {
           setCloudSyncStatus('error');
           setCloudSyncMsg(`자동 업로드 실패: ${cloudRes.error || 'GitHub 오류'}`);
@@ -683,7 +684,7 @@ const Dictionary = () => {
   // [운영자 전용 제한] 비관리자 계정 접근 시 안내 화면 표시
   if (!isAdmin) {
     return (
-      <div className="page" style={{ padding: '4rem 1.5rem', textAlign: 'center', maxWidth: '640px', margin: '0 auto' }}>
+      <div className="page"style={{ padding: '4rem 1.5rem', textAlign: 'center', maxWidth: '640px', margin: '0 auto' }}>
         <div style={{
           background: '#ffffff',
           padding: '2.8rem 2.2rem',
@@ -704,7 +705,7 @@ const Dictionary = () => {
             fontSize: '2rem',
             boxShadow: '0 4px 12px rgba(234, 88, 12, 0.15)'
           }}>
-            🔒
+            
           </div>
           <h2 style={{ fontSize: '1.4rem', fontWeight: '900', color: '#1e293b', marginBottom: '0.8rem' }}>
             {userLang === 'id' ? 'Kamus 10.000 Kata (Khusus Administrator)' : userLang === 'en' ? '10K Dictionary (Admin Only)' : '1만 단어 사전 (운영자 전용 메뉴)'}
@@ -717,7 +718,7 @@ const Dictionary = () => {
                 : '1만 단어 사전은 현재 전수 AI 정밀 재생성 및 다국어(영어·인도네시아어·한국어) 설명 고도화 작업이 진행 중입니다. 준비 기간 동안 운영자(관리자) 계정에만 접근 및 사용이 허용됩니다.'}
           </p>
           <button
-            onClick={() => navigate('/')}
+            onClick={() =>navigate('/')}
             style={{
               padding: '0.9rem 2rem',
               background: 'var(--primary-color)',
@@ -741,30 +742,29 @@ const Dictionary = () => {
   }
 
   return (
-    <div className="page" style={{ paddingBottom: '3rem' }}>
-      {/* 헤더 타이틀 */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-        <div>
-          <h2 style={{ margin: 0, color: 'var(--nana-dark)', fontWeight: '900', fontSize: '1.8rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <BookOpen size={28} color="#f6b93b" /> {t('dict_title')}
+    <div className="page">
+      {/* 심플 헤더 히어로 (커스텀 일러스트 이미지 UI) */}
+      <section className="ui-hero">
+        <div style={{ textAlign: 'left' }}>
+          <h2 style={{ margin: 0, color: 'var(--text-color)', fontWeight: '800', fontSize: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <BookOpen size={22} color="var(--primary-color)" /> {t('dict_title')}
           </h2>
-          <p style={{ margin: '0.3rem 0 0', color: '#666', fontSize: '0.95rem', fontWeight: '600' }}>
+          <p style={{ margin: '0.35rem 0 0.9rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
             {t('dict_subtitle')}
           </p>
+          <button
+            onClick={() => navigate('/words')}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '6px',
+              background: '#fff', border: '1px solid var(--border-color)', padding: '0.5rem 0.95rem',
+              borderRadius: '10px', fontWeight: '700', fontSize: '0.84rem', color: 'var(--text-color)', cursor: 'pointer'
+            }}
+          >
+            {t('dict_goto_my_words')} <ArrowRight size={15} />
+          </button>
         </div>
-
-        <button 
-          onClick={() => navigate('/words')}
-          style={{ 
-            display: 'flex', alignItems: 'center', gap: '6px', 
-            background: '#fff', border: '2px solid #eee', padding: '0.6rem 1.2rem', 
-            borderRadius: '25px', fontWeight: '800', color: '#555', cursor: 'pointer',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.04)' 
-          }}
-        >
-          {t('dict_goto_my_words')} <ArrowRight size={16} />
-        </button>
-      </div>
+        <img src="/images/dictionary-banner.jpg" alt="" className="ui-hero-img" />
+      </section>
 
       {/* [관리자 전용] GitHub 무료 영구 DB(dict-data 브랜치) 자동 동기화 및 토큰 설정 바 */}
       {isAdmin && (
@@ -801,23 +801,23 @@ const Dictionary = () => {
                 }}
               >
                 <KeyRound size={13} />
-                {githubToken ? 'GitHub 토큰 연결됨' : 'GitHub 토큰 설정 (1회)'}
+                {githubToken ? t('dict_token_connected') : t('dict_token_btn')}
               </button>
               <button
                 onClick={() => syncDictionaryWithCloud(false)}
                 disabled={cloudSyncStatus === 'syncing'}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: '5px',
-                  padding: '0.45rem 0.85rem', borderRadius: '12px',
-                  border: '1.5px solid #c7d2fe', background: '#fff', color: '#4338ca',
-                  fontSize: '0.78rem', fontWeight: '800', cursor: cloudSyncStatus === 'syncing' ? 'default' : 'pointer'
+                  padding: '0.45rem 0.85rem', borderRadius: '10px',
+                  border: '1px solid #c7d2fe', background: '#fff', color: '#4338ca',
+                  fontSize: '0.78rem', fontWeight: '700', cursor: cloudSyncStatus === 'syncing' ? 'default' : 'pointer'
                 }}
               >
                 <RefreshCw size={13} className={cloudSyncStatus === 'syncing' ? 'spin' : ''} />
-                서버 새로고침
+                {t('dict_cloud_refresh')}
               </button>
               <button
-                onClick={() => syncDictionaryWithCloud(true)}
+                onClick={() =>syncDictionaryWithCloud(true)}
                 disabled={cloudSyncStatus === 'syncing' || Object.keys(dictOverrides).length === 0}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: '5px',
@@ -845,8 +845,8 @@ const Dictionary = () => {
               gap: '0.5rem'
             }}>
               <div style={{ fontSize: '0.78rem', color: '#475569', fontWeight: '700', lineHeight: '1.5' }}>
-                🔒 관리자 브라우저에만 저장되는 GitHub 토큰(PAT, <code>repo</code> 권한)을 1회 입력하시면,
-                내 PC의 기존 보라색 재생성 단어와 앞으로 재생성하는 단어가 <code>dict-data</code> 브랜치에 자동 업로드됩니다.{' '}
+                 관리자 브라우저에만 저장되는 GitHub 토큰(PAT, <code>repo</code>권한)을 1회 입력하시면,
+                내 PC의 기존 보라색 재생성 단어와 앞으로 재생성하는 단어가 <code>dict-data</code>브랜치에 자동 업로드됩니다.{' '}
                 <a
                   href="https://github.com/settings/tokens/new?scopes=repo&description=Inko-10K-Dict-Sync"
                   target="_blank"
@@ -860,7 +860,7 @@ const Dictionary = () => {
                 <input
                   type="password"
                   value={tokenDraft}
-                  onChange={(e) => setTokenDraft(e.target.value)}
+                  onChange={(e) =>setTokenDraft(e.target.value)}
                   placeholder="ghp_... 또는 github_pat_... 토큰 붙여넣기"
                   style={{
                     flex: 1,
@@ -888,7 +888,7 @@ const Dictionary = () => {
                   저장 및 즉시 동기화
                 </button>
                 <button
-                  onClick={() => setShowTokenInput(false)}
+                  onClick={() =>setShowTokenInput(false)}
                   style={{
                     padding: '0.55rem 0.9rem',
                     borderRadius: '10px',
@@ -917,12 +917,12 @@ const Dictionary = () => {
               type="text" 
               placeholder={t('dict_search_ph')} 
               value={offlineSearchQuery}
-              onChange={(e) => setOfflineSearchQuery(e.target.value)}
+              onChange={(e) =>setOfflineSearchQuery(e.target.value)}
               style={{ flex: 1, border: 'none', outline: 'none', fontSize: '1.05rem', fontWeight: '600' }}
             />
             {offlineSearchQuery && (
               <button 
-                onClick={() => setOfflineSearchQuery('')} 
+                onClick={() =>setOfflineSearchQuery('')} 
                 style={{ background: '#f1f3f5', border: 'none', padding: '4px 10px', borderRadius: '20px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: '700', color: '#888' }}>
                 {t('dict_search_reset')}
               </button>
@@ -930,7 +930,7 @@ const Dictionary = () => {
           </div>
 
           {/* 검색 결과 리스트 */}
-          {searchResults.length > 0 && (
+          {searchResults.length >0 && (
             <div style={{ marginTop: '1.2rem', borderTop: '1px solid #f1f3f5', paddingTop: '1rem', display: 'grid', gap: '0.8rem', maxHeight: '360px', overflowY: 'auto' }}>
               <div style={{ fontSize: '0.85rem', color: '#888', fontWeight: '700' }}>{t('dict_search_count', { count: searchResults.length })}</div>
               {searchResults.map(item => {
@@ -953,7 +953,7 @@ const Dictionary = () => {
                     </div>
                     <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                       <button 
-                        onClick={(e) => handleRegenerateSingle(item, e)}
+                        onClick={(e) =>handleRegenerateSingle(item, e)}
                         style={{ 
                           display: 'flex', alignItems: 'center', gap: '4px', 
                           background: 'linear-gradient(135deg, #6c5ce7, #a29bfe)', 
@@ -965,7 +965,7 @@ const Dictionary = () => {
                         <Sparkles size={13} /> {t('dict_btn_regen_short')}
                       </button>
                       <button 
-                        onClick={() => handleAddSingleOfflineWord(item)}
+                        onClick={() =>handleAddSingleOfflineWord(item)}
                         disabled={isAdded}
                         style={{ 
                           display: 'flex', alignItems: 'center', gap: '4px', 
@@ -989,7 +989,7 @@ const Dictionary = () => {
         <div style={{ background: '#fff', padding: '1.1rem 1.25rem', borderRadius: '20px', boxShadow: '0 4px 16px rgba(0,0,0,0.03)', border: '1.5px solid #e2e8f0' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <span style={{ fontSize: '0.9rem', fontWeight: '900', color: '#1e293b' }}>
-              📚 테마별 단어 분류 <span style={{ fontSize: '0.78rem', fontWeight: '700', color: '#94a3b8' }}>({categories.length}개 테마 · 총 {effectiveWords.length.toLocaleString()}단어)</span>
+               테마별 단어 분류 <span style={{ fontSize: '0.78rem', fontWeight: '700', color: '#94a3b8' }}>({categories.length}개 테마 · 총 {effectiveWords.length.toLocaleString()}단어)</span>
             </span>
           </div>
 
@@ -1017,9 +1017,19 @@ const Dictionary = () => {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
-                    <span style={{ fontSize: '1rem', flexShrink: 0 }}>{cat.icon}</span>
                     <span style={{
-                      fontWeight: isSelected ? '900' : '700',
+                      fontSize: '0.7rem',
+                      fontWeight: '800',
+                      color: isSelected ? '#92400e' : '#64748b',
+                      background: isSelected ? '#fde68a' : '#e2e8f0',
+                      padding: '1px 5px',
+                      borderRadius: '5px',
+                      flexShrink: 0
+                    }}>
+                      {cat.num || ''}
+                    </span>
+                    <span style={{
+                      fontWeight: isSelected ? '800' : '600',
                       color: isSelected ? '#92400e' : '#334155',
                       fontSize: '0.82rem',
                       whiteSpace: 'nowrap',
@@ -1059,7 +1069,7 @@ const Dictionary = () => {
               marginBottom: '0.9rem'
             }}>
               <button
-                onClick={() => setSelectedSubCatId('')}
+                onClick={() =>setSelectedSubCatId('')}
                 style={{
                   padding: '0.35rem 0.75rem',
                   borderRadius: '999px',
@@ -1079,7 +1089,7 @@ const Dictionary = () => {
                 return (
                   <button
                     key={sub.id}
-                    onClick={() => setSelectedSubCatId(sub.id)}
+                    onClick={() =>setSelectedSubCatId(sub.id)}
                     style={{
                       padding: '0.35rem 0.75rem',
                       borderRadius: '999px',
@@ -1104,7 +1114,7 @@ const Dictionary = () => {
               <span style={{ fontWeight: '800', color: '#444', fontSize: '0.95rem' }}>{t('dict_random_extract_label')}</span>
               <select 
                 value={offlineCount} 
-                onChange={(e) => setOfflineCount(Number(e.target.value))}
+                onChange={(e) =>setOfflineCount(Number(e.target.value))}
                 style={{ padding: '0.5rem 0.8rem', borderRadius: '12px', border: '2px solid #ddd', fontSize: '0.95rem', fontWeight: '800', outline: 'none' }}
               >
                 <option value={5}>5</option>
@@ -1162,7 +1172,7 @@ const Dictionary = () => {
                   padding: '0.55rem 1rem', background: '#fff', border: '2px solid #ddd', borderRadius: '18px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: '800', color: '#555'
                 }}
               >
-                {selectedOfflineIds.size === currentCategoryWords.length && currentCategoryWords.length > 0 ? (
+                {selectedOfflineIds.size === currentCategoryWords.length && currentCategoryWords.length >0 ? (
                   <CheckSquare size={16} color="var(--primary-color)" />
                 ) : (
                   <Square size={16} color="#aaa" />
@@ -1170,7 +1180,7 @@ const Dictionary = () => {
                 {t('list_all_select')} ({selectedOfflineIds.size}/{currentCategoryWords.length})
               </button>
 
-              {selectedOfflineIds.size > 0 && (
+              {selectedOfflineIds.size >0 && (
                 <>
                   <button
                     disabled={isRegenerating}
@@ -1222,7 +1232,7 @@ const Dictionary = () => {
                 >
                   {/* 카드 요약 헤더 */}
                   <div 
-                    onClick={() => setExpandedOfflineId(isExpanded ? null : item.id)}
+                    onClick={() =>setExpandedOfflineId(isExpanded ? null : item.id)}
                     style={{ 
                       padding: '1rem 1.2rem', 
                       display: 'flex', 
@@ -1286,7 +1296,7 @@ const Dictionary = () => {
                       </button>
 
                       <button
-                        onClick={(e) => handleRegenerateSingle(item, e)}
+                        onClick={(e) =>handleRegenerateSingle(item, e)}
                         disabled={isRegenerating}
                         style={{
                           display: 'flex', alignItems: 'center', gap: '4px',
@@ -1332,7 +1342,7 @@ const Dictionary = () => {
                           </div>
                           {item.isAiRegenerated && (
                             <button 
-                              onClick={(e) => handleResetOverride(item, e)}
+                              onClick={(e) =>handleResetOverride(item, e)}
                               style={{ background: 'none', border: 'none', color: '#a855f7', fontSize: '0.75rem', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '2px' }}
                             >
                               <RotateCcw size={12} /> {t('dict_btn_restore_orig')}
@@ -1366,7 +1376,7 @@ const Dictionary = () => {
                               <div style={{ flex: 1, fontSize: '0.9rem', color: '#333', lineHeight: '1.4' }}>
                                 <InteractiveSentence sentence={item.example_formal} wordBreakdown={item.word_breakdown} breakdown={item.word_breakdown} />
                               </div>
-                              <button onClick={() => playAudio(item.example_formal, studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
+                              <button onClick={() =>playAudio(item.example_formal, studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
                                 <Volume2 size={16} />
                               </button>
                             </div>
@@ -1381,7 +1391,7 @@ const Dictionary = () => {
                               <div style={{ flex: 1, fontSize: '0.9rem', color: '#333', lineHeight: '1.4' }}>
                                 <InteractiveSentence sentence={item.example_casual} wordBreakdown={item.word_breakdown} breakdown={item.word_breakdown} />
                               </div>
-                              <button onClick={() => playAudio(item.example_casual, studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
+                              <button onClick={() =>playAudio(item.example_casual, studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
                                 <Volume2 size={16} />
                               </button>
                             </div>
@@ -1392,7 +1402,7 @@ const Dictionary = () => {
                         {/* 카드 하단 액션 버튼 */}
                         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.8rem', marginTop: 'auto', paddingTop: '0.8rem' }}>
                           <button
-                            onClick={(e) => handleRegenerateSingle(item, e)}
+                            onClick={(e) =>handleRegenerateSingle(item, e)}
                             disabled={isRegenerating}
                             style={{
                               display: 'flex', alignItems: 'center', gap: '6px',
@@ -1417,7 +1427,7 @@ const Dictionary = () => {
 
       {/* AI 단어 정밀 재생성 실시간 모달 */}
       {isRegenerating && (
-        <div className="modal-overlay" style={{ 
+        <div className="modal-overlay"style={{ 
           position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, 
           background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)', 
           display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 4000 
@@ -1454,7 +1464,7 @@ const Dictionary = () => {
               <div style={{ width: '100%', height: '8px', background: '#e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
                 <div style={{ 
                   height: '100%', 
-                  width: `${regenStatus.total > 0 ? (regenStatus.current / regenStatus.total) * 100 : 0}%`, 
+                  width: `${regenStatus.total >0 ? (regenStatus.current / regenStatus.total) * 100 : 0}%`, 
                   background: 'linear-gradient(90deg, #6c5ce7, #a29bfe)', 
                   transition: 'width 0.4s ease' 
                 }} />

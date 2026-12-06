@@ -34,7 +34,7 @@ const AiTeacherModal = ({
   const { t } = useLanguage();
 
   // 플레이리스트 설정 (단일 단어 또는 선택한 복수 단어)
-  const playlist = Array.isArray(wordList) && wordList.length > 0 ? wordList : (wordData ? [wordData] : []);
+  const playlist = Array.isArray(wordList) && wordList.length >0 ? wordList : (wordData ? [wordData] : []);
   const [currentWordIdx, setCurrentWordIdx] = useState(initialWordIndex);
   const activeWord = playlist[currentWordIdx] || wordData;
 
@@ -47,7 +47,7 @@ const AiTeacherModal = ({
   // 음성 재생 상태
   const [isPlaying, setIsPlaying] = useState(false);
   const [isAutoPlayAll, setIsAutoPlayAll] = useState(false);
-  const [currentEngine, setCurrentEngine] = useState(() => localStorage.getItem('tts_engine') || 'google');
+  const [currentEngine, setCurrentEngine] = useState(() =>localStorage.getItem('tts_engine') || 'google');
 
   // 취소 및 비동기 상태 제어용 Ref (단어 간 끊김 없는 연속 재생을 위한 독립 루프 제어기)
   const userStoppedRef = useRef(false);
@@ -82,7 +82,7 @@ const AiTeacherModal = ({
       setError(null);
 
       // 이미 생성된 대본이 있는 경우 즉시 활용
-      if (!forceRegenerate && targetWord.ai_lecture && Array.isArray(targetWord.ai_lecture) && targetWord.ai_lecture.length > 0) {
+      if (!forceRegenerate && targetWord.ai_lecture && Array.isArray(targetWord.ai_lecture) && targetWord.ai_lecture.length >0) {
         setSlides(targetWord.ai_lecture);
         if (targetWord._lectureUsage) {
           setLectureUsage(targetWord._lectureUsage);
@@ -148,8 +148,8 @@ const AiTeacherModal = ({
   // [핵심 엔진] 선택한 모든 단어 및 모든 슬라이드를 끊김 없이 차례대로 전수 재생하는 통합 시퀀서
   const startContinuousSequence = async (startWordIndex = 0, startSlideIndex = 0) => {
     // 전체 연속 낭독 글자 수 추산 및 사전 확인
-    const estTotalChars = (slides && slides.length > 0)
-      ? slides.reduce((sum, s) => sum + (s.content?.length || 0), 0) * (playlist.length - startWordIndex)
+    const estTotalChars = (slides && slides.length >0)
+      ? slides.reduce((sum, s) =>sum + (s.content?.length || 0), 0) * (playlist.length - startWordIndex)
       : 800 * (playlist.length - startWordIndex);
 
     if (!confirmTtsWithEstimate(estTotalChars, currentEngine, '스타강사 특강 연속 재생')) {
@@ -201,23 +201,23 @@ const AiTeacherModal = ({
         if (userStoppedRef.current) break;
 
         // 슬라이드 간 0.6초 호흡
-        await new Promise(r => setTimeout(r, 600));
+        await new Promise(r =>setTimeout(r, 600));
       }
 
       if (userStoppedRef.current) break;
 
       // 단어 완강 후 다음 단어로 자동 전환하기 전 1초 간격
       if (wIdx + 1 < playlist.length) {
-        console.log(`[AI-TEACHER] 🎓 단어 ${wIdx + 1} 완강! 다음 단어(${playlist[wIdx + 1].word})로 자동 전진`);
-        await new Promise(r => setTimeout(r, 1000));
+        console.log(`[AI-TEACHER]  단어 ${wIdx + 1} 완강! 다음 단어(${playlist[wIdx + 1].word})로 자동 전진`);
+        await new Promise(r =>setTimeout(r, 1000));
       }
     }
 
     if (!userStoppedRef.current) {
-      console.log(`[AI-TEACHER] 🏁 모든 선택 단어 특강 연속 재생 완료!`);
+      console.log(`[AI-TEACHER]  모든 선택 단어 특강 연속 재생 완료!`);
     }
 
-    if (actualTotalChars > 0) {
+    if (actualTotalChars >0) {
       recordTtsUsage(actualTotalChars, currentEngine);
       alertActualTtsCost(actualTotalChars, currentEngine, '스타강사 특강 연속 재생');
     }
@@ -276,7 +276,7 @@ const AiTeacherModal = ({
     }
   };
 
-  // 한 번에 쭉 듣기 🚀 토글
+  // 한 번에 쭉 듣기  토글
   const handleToggleAutoPlayAll = () => {
     if (isPlaying && isAutoPlayAll) {
       stopPlayback();
@@ -292,14 +292,14 @@ const AiTeacherModal = ({
   const handleNextSlide = () => {
     if (currentIndex < slides.length - 1) {
       stopPlayback();
-      setCurrentIndex(prev => prev + 1);
+      setCurrentIndex(prev =>prev + 1);
     }
   };
 
   const handlePrevSlide = () => {
-    if (currentIndex > 0) {
+    if (currentIndex >0) {
       stopPlayback();
-      setCurrentIndex(prev => prev - 1);
+      setCurrentIndex(prev =>prev - 1);
     }
   };
 
@@ -335,14 +335,14 @@ const AiTeacherModal = ({
 
   const getTypeLabel = (type) => {
     switch(type) {
-      case 'intro': return `👋 ${t('ai_teacher_type_intro') || '오프닝'}`;
-      case 'grammar': return `📘 ${t('ai_teacher_type_grammar') || '핵심 문법'}`;
-      case 'spoken': return `💬 ${t('ai_teacher_type_spoken') || '현지 구어체 회화 팁'}`;
-      case 'usage': return `💡 ${t('ai_teacher_type_usage') || '실전 예문'}`;
-      case 'nuance': return `🎭 ${t('ai_teacher_type_nuance') || '미세한 뉘앙스'}`;
-      case 'question': return `🚨 ${t('ai_teacher_type_question') || '돌발 퀴즈!'}`;
-      case 'answer': return `🎉 ${t('ai_teacher_type_answer') || '정답 공개'}`;
-      default: return `📝 ${t('ai_teacher_type_default') || '설명'}`;
+      case 'intro': return ` ${t('ai_teacher_type_intro') || '오프닝'}`;
+      case 'grammar': return ` ${t('ai_teacher_type_grammar') || '핵심 문법'}`;
+      case 'spoken': return ` ${t('ai_teacher_type_spoken') || '현지 구어체 회화 팁'}`;
+      case 'usage': return ` ${t('ai_teacher_type_usage') || '실전 예문'}`;
+      case 'nuance': return ` ${t('ai_teacher_type_nuance') || '미세한 뉘앙스'}`;
+      case 'question': return ` ${t('ai_teacher_type_question') || '돌발 퀴즈!'}`;
+      case 'answer': return ` ${t('ai_teacher_type_answer') || '정답 공개'}`;
+      default: return ` ${t('ai_teacher_type_default') || '설명'}`;
     }
   };
 
@@ -406,13 +406,13 @@ const AiTeacherModal = ({
           {/* 중앙: 플레이리스트 단어 네비게이션 & TTS 엔진 선택기 */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', flexWrap: 'wrap' }}>
             {/* 복수 단어 플레이리스트 컨트롤 */}
-            {playlist.length > 1 && (
+            {playlist.length >1 && (
               <div style={{ 
                 display: 'flex', alignItems: 'center', gap: '4px', background: '#f8fafc', 
                 padding: '4px 8px', borderRadius: '20px', border: '1px solid #e2e8f0' 
               }}>
                 <button 
-                  onClick={() => handleSelectWord(currentWordIdx - 1)} 
+                  onClick={() =>handleSelectWord(currentWordIdx - 1)} 
                   disabled={currentWordIdx === 0}
                   style={{
                     background: 'none', border: 'none', cursor: currentWordIdx === 0 ? 'not-allowed' : 'pointer',
@@ -426,7 +426,7 @@ const AiTeacherModal = ({
                   {t('ai_teacher_playlist_word') || '선택 단어'} {currentWordIdx + 1}/{playlist.length}
                 </span>
                 <button 
-                  onClick={() => handleSelectWord(currentWordIdx + 1)} 
+                  onClick={() =>handleSelectWord(currentWordIdx + 1)} 
                   disabled={currentWordIdx === playlist.length - 1}
                   style={{
                     background: 'none', border: 'none', cursor: currentWordIdx === playlist.length - 1 ? 'not-allowed' : 'pointer',
@@ -445,7 +445,7 @@ const AiTeacherModal = ({
               border: '1px solid #e2e8f0' 
             }}>
               <button 
-                onClick={() => handleSwitchEngine('browser')}
+                onClick={() =>handleSwitchEngine('browser')}
                 style={{
                   padding: '5px 10px', borderRadius: '10px', border: 'none', fontSize: '0.75rem', fontWeight: '800',
                   cursor: 'pointer', transition: 'all 0.2s',
@@ -455,10 +455,10 @@ const AiTeacherModal = ({
                 }}
                 title="Google 로그인 없이 모든 기기에서 즉시 들을 수 있는 기본 음성"
               >
-                🎙️ {t('ai_teacher_engine_browser') || '기본 TTS'}
+                 {t('ai_teacher_engine_browser') || '기본 TTS'}
               </button>
               <button 
-                onClick={() => handleSwitchEngine('google')}
+                onClick={() =>handleSwitchEngine('google')}
                 style={{
                   padding: '5px 10px', borderRadius: '10px', border: 'none', fontSize: '0.75rem', fontWeight: '800',
                   cursor: 'pointer', transition: 'all 0.2s',
@@ -468,7 +468,7 @@ const AiTeacherModal = ({
                 }}
                 title="Google Cloud 최고 품질 자연어 음성 (미로그인 시 기본 음성 자동 대체)"
               >
-                ✨ {t('ai_teacher_engine_google') || 'Google HD'}
+                 {t('ai_teacher_engine_google') || 'Google HD'}
               </button>
             </div>
 
@@ -489,14 +489,14 @@ const AiTeacherModal = ({
         </div>
 
         {/* 토큰 & TTS 실시간 예상/실제 비용 표시 배너 */}
-        {!isLoading && !error && slides.length > 0 && (
+        {!isLoading && !error && slides.length >0 && (
           <div style={{ padding: '0.3rem 1.6rem', background: '#f8fafc', borderBottom: '1px solid #f1f5f9' }}>
             <TokenCostCard 
               mode={lectureUsage?.usageMetadata ? "actual" : "estimate"}
               usageMetadata={lectureUsage?.usageMetadata}
               modelId={lectureUsage?.modelUsed || modelName || localStorage.getItem('selectedGeminiModel') || 'gemini-3.8-flash'}
               actionType="lecture"
-              charCount={slides.reduce((sum, s) => sum + (s.teacher_script?.length || 0), 0)}
+              charCount={slides.reduce((sum, s) =>sum + (s.teacher_script?.length || 0), 0)}
               ttsEngine={currentEngine}
               compact={true}
             />
@@ -518,7 +518,7 @@ const AiTeacherModal = ({
             </div>
           ) : error ? (
             <div style={{ color: '#ef4444', fontWeight: 'bold', fontSize: '1.1rem', maxWidth: '500px' }}>
-              ⚠️ {error}
+               {error}
             </div>
           ) : currentSlide ? (
             <div style={{ 
@@ -606,7 +606,7 @@ const AiTeacherModal = ({
               <span>{isPlaying && !isAutoPlayAll ? (t('ai_teacher_stop') || '정지') : (t('ai_teacher_play_current') || '현재 페이지')}</span>
             </button>
 
-            {/* 핵심: 전체 강의 한 번에 쭉 듣기 🚀 */}
+            {/* 핵심: 전체 강의 한 번에 쭉 듣기  */}
             <button 
               onClick={handleToggleAutoPlayAll}
               disabled={isLoading || !currentSlide}
@@ -623,18 +623,18 @@ const AiTeacherModal = ({
                   : '0 6px 20px rgba(79, 70, 229, 0.35)',
                 transition: 'all 0.2s transform'
               }}
-              onMouseOver={e => e.currentTarget.style.transform = 'translateY(-2px)'}
-              onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}
+              onMouseOver={e =>e.currentTarget.style.transform = 'translateY(-2px)'}
+              onMouseOut={e =>e.currentTarget.style.transform = 'translateY(0)'}
             >
               {isPlaying && isAutoPlayAll ? (
                 <>
                   <Square size={20} />
-                  <span>{t('ai_teacher_stop') || '재생 멈춤 ⏹️'}</span>
+                  <span>{t('ai_teacher_stop') || '재생 멈춤 ⏹'}</span>
                 </>
               ) : (
                 <>
                   <Zap size={20} />
-                  <span>{t('ai_teacher_play_all') || '한 번에 쭉 듣기 🚀'}</span>
+                  <span>{t('ai_teacher_play_all') || '한 번에 쭉 듣기 '}</span>
                 </>
               )}
             </button>

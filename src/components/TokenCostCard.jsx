@@ -31,7 +31,7 @@ const TokenCostCard = ({
       setVisible(e.detail?.visible ?? isTokenCostVisible());
     };
     window.addEventListener('token_cost_toggle_changed', handleToggle);
-    return () => window.removeEventListener('token_cost_toggle_changed', handleToggle);
+    return () =>window.removeEventListener('token_cost_toggle_changed', handleToggle);
   }, []);
 
   if (!visible) return null;
@@ -45,7 +45,7 @@ const TokenCostCard = ({
     if (usageMetadata) {
       displayData = calculateActualTokenCost(usageMetadata, currentModel, userLang);
     }
-    if (charCount > 0) {
+    if (charCount >0) {
       const ttsData = calculateActualTtsCost(charCount, currentEngine, userLang);
       if (!displayData) {
         displayData = { ...ttsData, isTtsOnly: true };
@@ -60,8 +60,8 @@ const TokenCostCard = ({
   if (!displayData) return null;
 
   const badgeLabel = mode === 'actual'
-    ? (userLang === 'id' ? '✨ Aktual' : userLang === 'en' ? '✨ Actual' : '✨ 실제 사용')
-    : (userLang === 'id' ? '📊 Estimasi' : userLang === 'en' ? '📊 Estimate' : '📊 예상 견적');
+    ? (userLang === 'id' ? 'Aktual' : userLang === 'en' ? 'Actual' : '실제 사용')
+    : (userLang === 'id' ? 'Estimasi' : userLang === 'en' ? 'Estimate' : '예상 견적');
 
   const defaultTitle = mode === 'actual'
     ? (userLang === 'id' ? 'Hasil Token & Biaya AI' : userLang === 'en' ? 'AI Token & Cost Result' : 'AI 토큰 & 비용 결과')
@@ -125,7 +125,7 @@ const TokenCostCard = ({
           </div>
 
           <button 
-            onClick={() => setIsExpanded(!isExpanded)}
+            onClick={() =>setIsExpanded(!isExpanded)}
             style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', padding: '2px', display: 'flex' }}
             title={labels.detailBtn}
           >
@@ -164,7 +164,7 @@ const TokenCostCard = ({
 
           {displayData.tts && (
             <div style={{ gridColumn: '1 / -1', background: '#fff', padding: '6px 10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-              🎙️ <strong>{labels.ttsPremium}</strong> {displayData.tts.charCount} {labels.charUnit} |{' '}
+               <strong>{labels.ttsPremium}</strong> {displayData.tts.charCount} {labels.charUnit} |{' '}
               <span style={{ color: '#047857', fontWeight: '800' }}>🇰🇷 {displayData.tts.krwText}</span>{' '}
               <span style={{ color: '#1d4ed8', fontWeight: '800' }}>🇮🇩 ({displayData.tts.idrText})</span>{' '}
               <span style={{ color: '#64748b', fontSize: '0.72rem' }}>({displayData.tts.freeTierNotice})</span>
@@ -173,7 +173,7 @@ const TokenCostCard = ({
 
           {displayData.isTtsOnly && (
             <div style={{ gridColumn: '1 / -1' }}>
-              🎙️ <strong>{labels.ttsChars}</strong> {displayData.charCount} {labels.charUnit} ({displayData.ttsEngine === 'google' ? 'Google HD' : 'Basic TTS'}) |{' '}
+               <strong>{labels.ttsChars}</strong> {displayData.charCount} {labels.charUnit} ({displayData.ttsEngine === 'google' ? 'Google HD' : 'Basic TTS'}) |{' '}
               <span style={{ color: '#64748b' }}>{displayData.freeTierNotice}</span>
             </div>
           )}

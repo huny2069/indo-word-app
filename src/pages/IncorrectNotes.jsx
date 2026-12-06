@@ -1,50 +1,48 @@
 import React, { useState, useEffect } from 'react';
-import { getWords, deleteWords, addWordsToCart, getCartItemIds, clearCart, toggleCartItem } from '../db/database';
+import { getWords, getCartItemIds, toggleCartItem } from '../db/database';
 import { playAudio } from '../api/ttsApi';
-import { AlertCircle, Trash2, ArrowUpDown, Volume2, ShoppingCart, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, Volume2, ShoppingCart } from 'lucide-react';
 import InteractiveSentence from '../components/InteractiveSentence';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const IncorrectNotes = () => {
-  const { isIndoMode, t } = useLanguage();
+  const { t } = useLanguage();
   const [incorrectWords, setIncorrectWords] = useState([]);
-  const [sortBy, setSortBy] = useState('countDesc'); // countDesc, countAsc, dateDesc
+  const [sortBy, setSortBy] = useState('countDesc');
   const [loading, setLoading] = useState(true);
   const [cartIds, setCartIds] = useState(new Set());
-  
-  // 자세히 보기 토글용 상태 (WordList.jsx 참고)
   const [expandedId, setExpandedId] = useState(null);
 
   useEffect(() => {
-    loadData();
-  }, [sortBy]);
-
-  const loadData = async () => {
-    setLoading(true);
-    try {
+    let active = true;
+    const loadData = async () => {
+      setLoading(true);
+      try {
         const allWords = await getWords();
-        // incorrectCount가 1 이상인 단어만 필터링
         let filtered = allWords.filter(w => w.incorrectCount && w.incorrectCount > 0);
 
-        // 정렬
         if (sortBy === 'countDesc') {
-            filtered.sort((a, b) => b.incorrectCount - a.incorrectCount);
+          filtered.sort((a, b) => b.incorrectCount - a.incorrectCount);
         } else if (sortBy === 'countAsc') {
-            filtered.sort((a, b) => a.incorrectCount - b.incorrectCount);
+          filtered.sort((a, b) => a.incorrectCount - b.incorrectCount);
         } else if (sortBy === 'dateDesc') {
-            filtered.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+          filtered.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
         }
 
-        setIncorrectWords(filtered);
-
         const currentCart = await getCartItemIds();
-        setCartIds(new Set(currentCart));
-    } catch (e) {
-        console.error("오답노트 로딩 실패:", e);
-    } finally {
-        setLoading(false);
-    }
-  };
+        if (active) {
+          setIncorrectWords(filtered);
+          setCartIds(new Set(currentCart));
+        }
+      } catch (e) {
+        console.error('IncorrectNotes load error:', e);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    loadData();
+    return () => { active = false; };
+  }, [sortBy]);
 
   const handleToggleCart = async (e, id) => {
     e.stopPropagation();
@@ -57,148 +55,141 @@ const IncorrectNotes = () => {
     });
   };
 
-  const toggleExpand = (id) => {
-    setExpandedId(expandedId === id ? null : id);
-  };
-
-  const clearAllIncorrect = async () => {
-    if (!window.confirm(t('inc_clear_all_confirm'))) {
-        return;
-    }
-    
-    // 이 기능은 추후 확장성을 위해 남겨둠.
-    alert(t('msg_coming_soon'));
-  };
-
   if (loading) {
-      return (
-           <div className="page" style={{textAlign: 'center', marginTop: '5rem'}}>
-               {t('inc_loading_msg')}
-           </div>
-      );
+    return (
+      <div className="page" style={{ textAlign: 'center', marginTop: '4rem', color: 'var(--text-muted)' }}>
+        {t('inc_loading_msg')}
+      </div>
+    );
   }
 
   return (
-    <div className="page fade-in">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-            <h1 style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', color: '#d63031', margin: 0 }}>
-                <AlertCircle size={32} />
-                {t('inc_title')}
-            </h1>
+    <div className="page">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <AlertCircle size={22} color="#dc2626" />
+          <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: '800', color: 'var(--text-color)' }}>
+            {t('inc_title')}
+          </h2>
+          <span style={{ fontSize: '0.82rem', fontWeight: '700', color: '#dc2626', background: '#fef2f2', padding: '2px 8px', borderRadius: '999px' }}>
+            {incorrectWords.length}
+          </span>
         </div>
 
-        <div style={{ background: '#fff0f0', padding: '1.2rem', borderRadius: '20px', border: '3px solid #ff7675', marginBottom: '1.5rem', boxShadow: '0 4px 0 #ff7675' }}>
-            <p style={{ margin: 0, fontSize: '0.95rem', color: '#c0392b', fontWeight: 'bold' }}>
-                🍌 {t('inc_desc', { count: incorrectWords.length })}
-            </p>
-        </div>
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+          style={{
+            padding: '0.45rem 0.75rem', borderRadius: '8px',
+            border: '1px solid var(--border-color)', background: '#fff',
+            fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-color)'
+          }}
+        >
+          <option value="countDesc">{t('inc_sort_more')}</option>
+          <option value="countAsc">{t('inc_sort_less')}</option>
+          <option value="dateDesc">{t('inc_sort_recent')}</option>
+        </select>
+      </div>
 
-        <div className="toolbar" style={{ justifyContent: 'flex-start', gap: '1rem', background: '#f8f9fa', padding: '1rem', borderRadius: '15px' }}>
-            <select 
-                value={sortBy} 
-                onChange={(e) => setSortBy(e.target.value)}
-                className="select-input"
-                style={{ background: '#fff' }}
+      {incorrectWords.length === 0 ? (
+        <div className="ui-empty-state">
+          <img src="/images/empty-vocab.jpg" alt="" className="ui-empty-img" />
+          <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '800', color: 'var(--text-color)' }}>{t('inc_empty_title')}</h3>
+          <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>{t('inc_empty_desc')}</p>
+        </div>
+      ) : (
+        <div style={{ display: 'grid', gap: '0.75rem' }}>
+          {incorrectWords.map((word) => (
+            <div
+              key={word.id}
+              className="ui-card"
+              onClick={() => setExpandedId(expandedId === word.id ? null : word.id)}
+              style={{ cursor: 'pointer', borderLeft: '4px solid #dc2626', padding: '1rem 1.1rem' }}
             >
-                <option value="countDesc">{t('inc_sort_more')}</option>
-                <option value="countAsc">{t('inc_sort_less')}</option>
-                <option value="dateDesc">{t('inc_sort_recent')}</option>
-            </select>
-        </div>
+              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.75rem' }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
+                    {word.pos && (
+                      <span style={{ fontSize: '0.72rem', fontWeight: '700', color: 'var(--text-muted)', background: 'var(--surface-subtle)', padding: '2px 7px', borderRadius: '6px' }}>
+                        {word.pos}
+                      </span>
+                    )}
+                    <span style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--text-color)' }}>{word.word}</span>
+                    <span style={{ background: '#fef2f2', color: '#dc2626', padding: '2px 7px', borderRadius: '6px', fontWeight: '700', fontSize: '0.75rem' }}>
+                      {word.incorrectCount}{t('inc_suffix')}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: '0.92rem', color: 'var(--text-muted)', fontWeight: '600' }}>
+                    {word.meaning}
+                  </div>
+                </div>
 
-        {incorrectWords.length === 0 ? (
-            <div className="empty-state" style={{ padding: '4rem 2rem', background: '#f1f8e9', borderRadius: '20px', border: '3px dashed #7bed9f' }}>
-                <CheckCircle2 size={64} color="#1dd1a1" style={{ marginBottom: '1rem' }} />
-                <h3 style={{ color: '#10ac84' }}>{t('inc_empty_title')}</h3>
-                <p style={{ color: '#2ed573' }}>{t('inc_empty_desc')}</p>
-            </div>
-        ) : (
-            <div className="word-list" style={{ marginTop: '1.5rem', display: 'grid', gap: '1rem' }}>
-                {incorrectWords.map((word) => (
-                    <div 
-                        key={word.id} 
-                        className="word-item glass-effect" 
-                        onClick={() => toggleExpand(word.id)}
-                        style={{ cursor: 'pointer', borderLeft: '6px solid #ff7675', position: 'relative' }}
-                    >
-                        <div className="word-header" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-                            <div style={{ flex: 1 }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
-                                    <span className={`pos-tag ${word.pos === '명사' ? 'noun' : word.pos === '동사' ? 'verb' : word.pos === '형용사' ? 'adj' : 'other'}`}>
-                                        {word.pos}
-                                    </span>
-                                    <h3 style={{ margin: 0, fontSize: '1.4rem', color: 'var(--nana-dark)' }}>
-                                        {word.word}
-                                    </h3>
-                                    {/* 횟수 뱃지를 단어 제목 우측으로 자연스럽게 이동 */}
-                                    <span style={{ background: '#ff7675', color: 'white', padding: '0.3rem 0.6rem', borderRadius: '15px', fontWeight: '900', fontSize: '0.8rem', boxShadow: '0 2px 4px rgba(255,118,117,0.3)' }}>
-                                        {word.incorrectCount}{t('inc_suffix')}
-                                    </span>
-                                </div>
-                                <p style={{ margin: 0, fontSize: '1.1rem', color: '#555', fontWeight: 'bold' }}>
-                                    {word.meaning}
-                                </p>
-                            </div>
-                            
-                            <div className="word-actions" style={{ display: 'flex', gap: '0.5rem' }}>
-                                <button 
-                                    className={`icon-btn ${cartIds.has(word.id) ? 'active' : ''}`}
-                                    onClick={(e) => handleToggleCart(e, word.id)}
-                                    title={t('btn_cart_add')}
-                                >
-                                    <ShoppingCart size={20} fill={cartIds.has(word.id) ? "currentColor" : "none"} />
-                                </button>
-                                <button 
-                                    className="icon-btn" 
-                                    onClick={(e) => { e.stopPropagation(); playAudio(word.word, word.study_lang); }}
-                                    title={t('btn_pronunciation')}
-                                >
-                                    <Volume2 size={20} />
-                                </button>
-                            </div>
-                        </div>
+                <div style={{ display: 'flex', gap: '0.4rem', flexShrink: 0 }}>
+                  <button
+                    className="icon-btn"
+                    onClick={(e) => handleToggleCart(e, word.id)}
+                    title={t('btn_cart_add')}
+                    style={{
+                      width: '34px', height: '34px', borderRadius: '8px',
+                      border: '1px solid var(--border-color)',
+                      background: cartIds.has(word.id) ? 'var(--primary-soft)' : '#fff',
+                      color: cartIds.has(word.id) ? 'var(--primary-hover)' : 'var(--text-muted)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
+                    }}
+                  >
+                    <ShoppingCart size={16} fill={cartIds.has(word.id) ? 'currentColor' : 'none'} />
+                  </button>
+                  <button
+                    className="icon-btn"
+                    onClick={(e) => { e.stopPropagation(); playAudio(word.word, word.study_lang); }}
+                    title={t('btn_pronunciation')}
+                    style={{
+                      width: '34px', height: '34px', borderRadius: '8px',
+                      border: '1px solid var(--border-color)', background: '#fff', color: 'var(--text-color)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
+                    }}
+                  >
+                    <Volume2 size={16} />
+                  </button>
+                </div>
+              </div>
 
-                        {expandedId === word.id && (
-                            <div className="word-details" style={{ marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '2px dashed #ffeaa7' }}>
-                                {/* 기존 WordList의 디테일 렌더링 방식 차용 */}
-                                {word.example_formal && (
-                                    <div className="detail-section">
-                                        <h4 style={{ color: '#e17055', marginBottom: '0.5rem', fontSize: '0.9rem' }}>
-                                            🌟 {t('label_formal')}
-                                        </h4>
-                                        <div style={{ background: '#fff', padding: '1rem', borderRadius: '12px', border: '1px solid #ffeaa7' }}>
-                                            <InteractiveSentence 
-                                              sentence={word.example_formal} 
-                                              breakdown={word.word_breakdown} 
-                                              fontSize="1.05rem" 
-                                            />
-                                            <p style={{ margin: '0.4rem 0 0 0', color: '#636e72', fontSize: '0.95rem' }}>
-                                                {word.example_formal_kr}
-                                            </p>
-                                        </div>
-                                    </div>
-                                )}
-                                
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem', marginTop: '1rem' }}>
-                                    {word.synonym && (
-                                    <div style={{ background: '#f8f9fa', padding: '0.8rem', borderRadius: '10px' }}>
-                                        <span style={{ fontSize: '0.8rem', color: '#a4b0be', display: 'block', marginBottom: '0.3rem' }}>{t('label_related')}</span>
-                                        <strong>{word.synonym}</strong>
-                                    </div>
-                                    )}
-                                    {word.antonym && (
-                                    <div style={{ background: '#f8f9fa', padding: '0.8rem', borderRadius: '10px' }}>
-                                        <span style={{ fontSize: '0.8rem', color: '#a4b0be', display: 'block', marginBottom: '0.3rem' }}>{t('label_antonym')}</span>
-                                        <strong>{word.antonym}</strong>
-                                    </div>
-                                    )}
-                                </div>
-                            </div>
-                        )}
+              {expandedId === word.id && (
+                <div style={{ marginTop: '0.9rem', paddingTop: '0.9rem', borderTop: '1px solid var(--border-color)', display: 'grid', gap: '0.75rem' }}>
+                  {word.example_formal && (
+                    <div style={{ background: 'var(--surface-subtle)', padding: '0.85rem', borderRadius: '10px' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '0.3rem' }}>
+                        {t('label_formal')}
+                      </div>
+                      <InteractiveSentence sentence={word.example_formal} breakdown={word.word_breakdown} />
+                      <p style={{ margin: '0.35rem 0 0 0', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                        {word.example_formal_kr}
+                      </p>
                     </div>
-                ))}
+                  )}
+
+                  {(word.synonym || word.antonym) && (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.6rem' }}>
+                      {word.synonym && (
+                        <div style={{ background: 'var(--surface-subtle)', padding: '0.65rem 0.8rem', borderRadius: '8px' }}>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>{t('label_synonym')}</span>
+                          <strong style={{ fontSize: '0.88rem' }}>{word.synonym}</strong>
+                        </div>
+                      )}
+                      {word.antonym && (
+                        <div style={{ background: 'var(--surface-subtle)', padding: '0.65rem 0.8rem', borderRadius: '8px' }}>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>{t('label_antonym')}</span>
+                          <strong style={{ fontSize: '0.88rem' }}>{word.antonym}</strong>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
-        )}
+          ))}
+        </div>
+      )}
     </div>
   );
 };

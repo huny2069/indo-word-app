@@ -50,9 +50,9 @@ const WordGenerate = () => {
   const [existingWordMap, setExistingWordMap] = useState(new Set());
 
   // --- [오프라인 모드 State] ---
-  const categories = useMemo(() => getOfflineCategories(), []);
+  const categories = useMemo(() =>getOfflineCategories(), []);
   const [selectedCatId, setSelectedCatId] = useState(categories[0]?.id || 'human');
-  const selectedCategory = useMemo(() => categories.find(c => c.id === selectedCatId) || categories[0], [categories, selectedCatId]);
+  const selectedCategory = useMemo(() =>categories.find(c =>c.id === selectedCatId) || categories[0], [categories, selectedCatId]);
   const [selectedSubCatId, setSelectedSubCatId] = useState('');
   const [offlineCount, setOfflineCount] = useState(10);
   const [offlineSearchQuery, setOfflineSearchQuery] = useState('');
@@ -71,7 +71,7 @@ const WordGenerate = () => {
   const refreshLocalWords = async () => {
     try {
       const localWords = await getWords();
-      const wordSet = new Set(localWords.map(w => normalizeWord(w.word)));
+      const wordSet = new Set(localWords.map(w =>normalizeWord(w.word)));
       setExistingWordMap(wordSet);
     } catch (e) {
       console.error(e);
@@ -122,7 +122,7 @@ const WordGenerate = () => {
     setOfflineAdding(true);
     try {
       const localWords = await getWords();
-      const existingWordStrings = localWords.map(w => w.word.toLowerCase());
+      const existingWordStrings = localWords.map(w =>w.word.toLowerCase());
 
       const extracted = extractOfflineWords({
         categoryId: selectedCatId,
@@ -151,7 +151,7 @@ const WordGenerate = () => {
 
       await refreshLocalWords();
       setGeneratedWords(addedList);
-      alert(`🎉 ${addedList.length}개의 단어가 단어장에 성공적으로 추가되었습니다!`);
+      alert(` ${addedList.length}개의 단어가 단어장에 성공적으로 추가되었습니다!`);
     } catch (err) {
       console.error('오프라인 단어 추가 오류:', err);
       alert('단어 추가 중 오류가 발생했습니다: ' + err.message);
@@ -166,9 +166,9 @@ const WordGenerate = () => {
   const handleAddSingleOfflineWord = async (item) => {
     try {
       const localWords = await getWords();
-      const isDuplicate = localWords.some(w => normalizeWord(w.word) === normalizeWord(item.word));
+      const isDuplicate = localWords.some(w =>normalizeWord(w.word) === normalizeWord(item.word));
       if (isDuplicate) {
-        alert(`'${item.word}' 단어는 이미 단어장에 존재합니다.`);
+        alert(`'${item.word}'단어는 이미 단어장에 존재합니다.`);
         return;
       }
 
@@ -180,8 +180,8 @@ const WordGenerate = () => {
       };
       const id = await addWord(wordData);
       await refreshLocalWords();
-      setGeneratedWords(prev => [{ ...wordData, id }, ...prev]);
-      alert(`'${item.word}' 단어가 단어장에 추가되었습니다! 🍌`);
+      setGeneratedWords(prev =>[{ ...wordData, id }, ...prev]);
+      alert(`'${item.word}'단어가 단어장에 추가되었습니다! `);
     } catch (err) {
       alert('추가 실패: ' + err.message);
     }
@@ -197,7 +197,7 @@ const WordGenerate = () => {
     }
 
     try {
-      const targetItems = currentCategoryWords.filter(w => selectedOfflineIds.has(w.id));
+      const targetItems = currentCategoryWords.filter(w =>selectedOfflineIds.has(w.id));
       const addedList = [];
 
       for (const item of targetItems) {
@@ -227,7 +227,7 @@ const WordGenerate = () => {
     if (selectedOfflineIds.size === currentCategoryWords.length) {
       setSelectedOfflineIds(new Set());
     } else {
-      setSelectedOfflineIds(new Set(currentCategoryWords.map(w => w.id)));
+      setSelectedOfflineIds(new Set(currentCategoryWords.map(w =>w.id)));
     }
   };
 
@@ -281,7 +281,7 @@ const WordGenerate = () => {
       
       setProgressMsg(t('gen_ai_booting'));
       let localWords = await getWords();
-      let existingWordStrings = localWords.map(w => w.word.toLowerCase());
+      let existingWordStrings = localWords.map(w =>w.word.toLowerCase());
       
       let finalAddedWords = [];
       let totalUsageMeta = {
@@ -325,7 +325,7 @@ const WordGenerate = () => {
           finalAddedWords.push({ ...cleanWord, id: newId });
         }
         
-        if (fromCache.length > 0) {
+        if (fromCache.length >0) {
             logUsage({
                 user_id: localStorage.getItem('user_device_id') || 'anonymous',
                 email: user?.email,
@@ -337,7 +337,7 @@ const WordGenerate = () => {
 
       // Gemini AI 실시간 생성
       const remainingCount = count - finalAddedWords.length;
-      if (remainingCount > 0) {
+      if (remainingCount >0) {
         setProgressMsg(t('gen_ai_generating').replace('{targetLangName}', targetLangName));
         let currentTry = 0;
         const maxTries = 3;
@@ -345,7 +345,7 @@ const WordGenerate = () => {
         while (finalAddedWords.length < count && currentTry < maxTries) {
           currentTry++;
           const currentRemaining = count - finalAddedWords.length;
-          const excludeList = [...existingWordStrings, ...finalAddedWords.map(w => w.word.toLowerCase())];
+          const excludeList = [...existingWordStrings, ...finalAddedWords.map(w =>w.word.toLowerCase())];
           
           try {
               const result = await generateWords(topic, currentRemaining, apiKey, savedModel, excludeList, userLang, studyLang, user?.email);
@@ -363,7 +363,7 @@ const WordGenerate = () => {
               }
               const newAiResults = result.filter(w => {
                   const isDuplicateInLocal = existingWordStrings.includes(w.word.toLowerCase());
-                  const isDuplicateInBatch = finalAddedWords.some(fw => fw.word.toLowerCase() === w.word.toLowerCase());
+                  const isDuplicateInBatch = finalAddedWords.some(fw =>fw.word.toLowerCase() === w.word.toLowerCase());
                   return !isDuplicateInLocal && !isDuplicateInBatch;
               });
 
@@ -383,7 +383,7 @@ const WordGenerate = () => {
               if (newAiResults.length === 0) break;
           } catch (apiError) {
               if (currentTry >= maxTries) throw apiError;
-              await new Promise(res => setTimeout(res, 1000));
+              await new Promise(res =>setTimeout(res, 1000));
           }
         }
       }
@@ -397,7 +397,7 @@ const WordGenerate = () => {
       if (finalAddedWords.length === 0) {
         alert(t('msg_ai_gen_fail'));
       } else {
-        const costInfo = hasAiCall && totalUsageMeta.totalTokenCount > 0
+        const costInfo = hasAiCall && totalUsageMeta.totalTokenCount >0
           ? calculateActualTokenCost(totalUsageMeta, savedModel)
           : null;
         trackActivity('WORD_GENERATE_AI', {
@@ -407,7 +407,7 @@ const WordGenerate = () => {
           detail: `AI 단어 ${finalAddedWords.length}개 생성 [주제: ${topic.trim()}, 모델: ${savedModel}, ${userLang}->${studyLang}]`
         });
 
-        if (hasAiCall && totalUsageMeta.totalTokenCount > 0) {
+        if (hasAiCall && totalUsageMeta.totalTokenCount >0) {
           recordTokenUsage('generate', totalUsageMeta, savedModel);
           alertActualTokenCost('generate', totalUsageMeta, savedModel);
         } else {
@@ -446,7 +446,7 @@ const WordGenerate = () => {
   };
 
   return (
-    <div className="page" style={{ paddingBottom: '3rem' }}>
+    <div className="page"style={{ paddingBottom: '3rem' }}>
       {/* 상단 모드 스위처 */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
@@ -459,7 +459,7 @@ const WordGenerate = () => {
         <div style={{ display: 'flex', background: '#f1f3f5', padding: '0.35rem', borderRadius: '35px', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.04)', gap: '4px', flexWrap: 'wrap' }}>
           {isAdmin && (
             <button 
-              onClick={() => navigate('/dictionary')}
+              onClick={() =>navigate('/dictionary')}
               style={{ 
                 display: 'flex', alignItems: 'center', gap: '6px',
                 padding: '0.6rem 1.1rem', border: 'none', borderRadius: '30px', cursor: 'pointer', transition: 'all 0.25s ease', fontWeight: '800', fontSize: '0.9rem',
@@ -470,7 +470,7 @@ const WordGenerate = () => {
             </button>
           )}
           <button 
-            onClick={() => setGenMode('ai')}
+            onClick={() =>setGenMode('ai')}
             style={{ 
               display: 'flex', alignItems: 'center', gap: '6px',
               padding: '0.6rem 1.1rem', border: 'none', borderRadius: '30px', cursor: 'pointer', transition: 'all 0.25s ease', fontWeight: '800', fontSize: '0.9rem',
@@ -480,7 +480,7 @@ const WordGenerate = () => {
             <Sparkles size={16} /> {t('gen_ai_mode')}
           </button>
           <button 
-            onClick={() => setGenMode('manual')}
+            onClick={() =>setGenMode('manual')}
             style={{ 
               display: 'flex', alignItems: 'center', gap: '6px',
               padding: '0.6rem 1.1rem', border: 'none', borderRadius: '30px', cursor: 'pointer', transition: 'all 0.25s ease', fontWeight: '800', fontSize: '0.9rem',
@@ -495,7 +495,7 @@ const WordGenerate = () => {
       {/* 1만단어 사전 독립 메뉴 안내 배너 (운영자 전용) */}
       {isAdmin && (
         <div 
-          onClick={() => navigate('/dictionary')}
+          onClick={() =>navigate('/dictionary')}
           style={{
             background: 'linear-gradient(135deg, #fffdf5 0%, #fff9e6 100%)',
             border: '2px solid #feca57',
@@ -552,12 +552,12 @@ const WordGenerate = () => {
                 type="text" 
                 placeholder="1만 단어 사전 실시간 검색 (단어, 한국어 뜻, 어근, 뉘앙스)..." 
                 value={offlineSearchQuery}
-                onChange={(e) => setOfflineSearchQuery(e.target.value)}
+                onChange={(e) =>setOfflineSearchQuery(e.target.value)}
                 style={{ flex: 1, border: 'none', outline: 'none', fontSize: '1.05rem', fontWeight: '600' }}
               />
               {offlineSearchQuery && (
                 <button 
-                  onClick={() => setOfflineSearchQuery('')} 
+                  onClick={() =>setOfflineSearchQuery('')} 
                   style={{ background: '#f1f3f5', border: 'none', padding: '4px 10px', borderRadius: '20px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: '700', color: '#888' }}>
                   초기화
                 </button>
@@ -565,7 +565,7 @@ const WordGenerate = () => {
             </div>
 
             {/* 검색 결과 리스트 */}
-            {searchResults.length > 0 && (
+            {searchResults.length >0 && (
               <div style={{ marginTop: '1.2rem', borderTop: '1px solid #f1f3f5', paddingTop: '1rem', display: 'grid', gap: '0.8rem', maxHeight: '320px', overflowY: 'auto' }}>
                 <div style={{ fontSize: '0.85rem', color: '#888', fontWeight: '700' }}>검색 결과 {searchResults.length}건</div>
                 {searchResults.map(item => {
@@ -577,12 +577,12 @@ const WordGenerate = () => {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                           <span style={{ fontWeight: '900', color: 'var(--nana-dark)', fontSize: '1.1rem' }}>{item.word}</span>
                           <span style={{ fontSize: '0.75rem', background: '#fff', padding: '2px 8px', borderRadius: '10px', border: '1px solid #ddd', color: '#666' }}>{item.pos}</span>
-                          {isAdded && <span style={{ fontSize: '0.75rem', background: '#e8f8f5', color: '#10ac84', padding: '2px 8px', borderRadius: '10px', fontWeight: '800' }}>추가됨 ✓</span>}
+                          {isAdded && <span style={{ fontSize: '0.75rem', background: '#e8f8f5', color: '#10ac84', padding: '2px 8px', borderRadius: '10px', fontWeight: '800' }}>추가됨 </span>}
                         </div>
                         <div style={{ fontSize: '0.9rem', color: '#555', marginTop: '2px' }}>= {item.meaning}</div>
                       </div>
                       <button 
-                        onClick={() => handleAddSingleOfflineWord(item)}
+                        onClick={() =>handleAddSingleOfflineWord(item)}
                         disabled={isAdded}
                         style={{ 
                           display: 'flex', alignItems: 'center', gap: '4px', 
@@ -604,7 +604,7 @@ const WordGenerate = () => {
           {/* 대분류 탭 셀렉터 */}
           <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '30px', boxShadow: '0 8px 20px rgba(0,0,0,0.03)', border: '2px solid #feca57' }}>
             <h3 style={{ margin: '0 0 1rem', fontSize: '1.1rem', fontWeight: '900', color: 'var(--nana-dark)' }}>
-              🎯 카테고리 선택
+               카테고리 선택
             </h3>
             
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.8rem', marginBottom: '1.5rem' }}>
@@ -636,11 +636,11 @@ const WordGenerate = () => {
             {selectedCategory && (
               <div style={{ background: '#fdfbf7', padding: '1.2rem', borderRadius: '20px', border: '1px dashed #feca57', marginBottom: '1.5rem' }}>
                 <div style={{ fontSize: '0.85rem', fontWeight: '800', color: '#856404', marginBottom: '0.8rem' }}>
-                  📌 {selectedCategory.name} 상세 분류:
+                   {selectedCategory.name} 상세 분류:
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <button
-                    onClick={() => setSelectedSubCatId('')}
+                    onClick={() =>setSelectedSubCatId('')}
                     style={{
                       padding: '0.5rem 1rem', borderRadius: '15px', fontSize: '0.85rem', fontWeight: '800', cursor: 'pointer',
                       background: selectedSubCatId === '' ? '#f6b93b' : '#fff',
@@ -648,14 +648,14 @@ const WordGenerate = () => {
                       border: selectedSubCatId === '' ? 'none' : '1px solid #ddd'
                     }}
                   >
-                    ✨ 전체 소분류
+                     전체 소분류
                   </button>
                   {selectedCategory.subcategories.map(sub => {
                     const isSubSelected = selectedSubCatId === sub.id;
                     return (
                       <button
                         key={sub.id}
-                        onClick={() => setSelectedSubCatId(sub.id)}
+                        onClick={() =>setSelectedSubCatId(sub.id)}
                         style={{
                           padding: '0.5rem 1rem', borderRadius: '15px', fontSize: '0.85rem', fontWeight: '800', cursor: 'pointer',
                           background: isSubSelected ? '#f6b93b' : '#fff',
@@ -677,7 +677,7 @@ const WordGenerate = () => {
                 <span style={{ fontWeight: '800', color: '#444', fontSize: '0.95rem' }}>랜덤 자동 추출:</span>
                 <select 
                   value={offlineCount} 
-                  onChange={(e) => setOfflineCount(Number(e.target.value))}
+                  onChange={(e) =>setOfflineCount(Number(e.target.value))}
                   style={{ padding: '0.5rem 0.8rem', borderRadius: '12px', border: '2px solid #ddd', fontSize: '0.95rem', fontWeight: '800', outline: 'none' }}
                 >
                   <option value={5}>5개</option>
@@ -703,7 +703,7 @@ const WordGenerate = () => {
           </div>
 
           {/* ======================================================= */}
-          {/* 🌟 [신규] 카테고리별 오프라인 전체 단어 직접 열람 리스트 뷰어 */}
+          {/*  [신규] 카테고리별 오프라인 전체 단어 직접 열람 리스트 뷰어 */}
           {/* ======================================================= */}
           <div style={{ background: '#fff', padding: '1.8rem', borderRadius: '30px', boxShadow: '0 8px 20px rgba(0,0,0,0.03)', border: '2px solid #e9ecef' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem', flexWrap: 'wrap', gap: '1rem' }}>
@@ -725,7 +725,7 @@ const WordGenerate = () => {
                     padding: '0.5rem 1rem', background: '#fff', border: '2px solid #ddd', borderRadius: '15px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: '800', color: '#555'
                   }}
                 >
-                  {selectedOfflineIds.size === currentCategoryWords.length && currentCategoryWords.length > 0 ? (
+                  {selectedOfflineIds.size === currentCategoryWords.length && currentCategoryWords.length >0 ? (
                     <CheckSquare size={16} color="var(--primary-color)" />
                   ) : (
                     <Square size={16} color="#aaa" />
@@ -733,7 +733,7 @@ const WordGenerate = () => {
                   전체 선택 ({selectedOfflineIds.size}/{currentCategoryWords.length})
                 </button>
 
-                {selectedOfflineIds.size > 0 && (
+                {selectedOfflineIds.size >0 && (
                   <button
                     onClick={handleAddSelectedOfflineWords}
                     style={{
@@ -742,7 +742,7 @@ const WordGenerate = () => {
                       boxShadow: '0 3px 0 #009677'
                     }}
                   >
-                    <BookmarkPlus size={16} /> 선택 {selectedOfflineIds.size}개 담기
+                    <BookmarkPlus size={16} />선택 {selectedOfflineIds.size}개 담기
                   </button>
                 )}
               </div>
@@ -770,7 +770,7 @@ const WordGenerate = () => {
                   >
                     {/* 카드 헤더 요약 행 */}
                     <div 
-                      onClick={() => setExpandedOfflineId(isExpanded ? null : item.id)}
+                      onClick={() =>setExpandedOfflineId(isExpanded ? null : item.id)}
                       style={{ 
                         padding: '1rem 1.2rem', 
                         display: 'flex', 
@@ -802,7 +802,7 @@ const WordGenerate = () => {
                             </span>
                             {isAlreadyInDb && (
                               <span style={{ fontSize: '0.7rem', background: '#e8f8f5', color: '#10ac84', padding: '2px 8px', borderRadius: '8px', fontWeight: '900' }}>
-                                내 단어장에 있음 ✓
+                                내 단어장에 있음 
                               </span>
                             )}
                           </div>
@@ -848,7 +848,7 @@ const WordGenerate = () => {
                         {/* 스타 강사의 시크릿 노트 */}
                         <div style={{ background: '#fdfbf7', padding: '1.2rem', borderRadius: '16px', border: '1.5px solid #feca57', display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.85rem' }}>
                           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#feca57', color: '#fff', padding: '2px 8px', borderRadius: '8px', fontSize: '0.7rem', fontWeight: '900', alignSelf: 'flex-start' }}>
-                            🔥 스타 강사의 시크릿 노트
+                             스타 강사의 시크릿 노트
                           </div>
                           {item.root && <div><b style={{ color: '#27ae60' }}>어근:</b> {item.root}</div>}
                           {item.grammar_rule && <div><b style={{ color: '#c0392b' }}>문법:</b> {item.grammar_rule}</div>}
@@ -862,7 +862,7 @@ const WordGenerate = () => {
                           )}
                           {item.related && (
                             <div style={{ background: '#f0faff', padding: '0.6rem', borderRadius: '10px', borderLeft: '3px solid #4facfe' }}>
-                              <b style={{ color: '#0984e3' }}>💡 강사 비법 (공부 팁):</b> {item.related}
+                              <b style={{ color: '#0984e3' }}>강사 비법 (공부 팁):</b> {item.related}
                             </div>
                           )}
                         </div>
@@ -876,7 +876,7 @@ const WordGenerate = () => {
                                 <div style={{ flex: 1, fontSize: '0.9rem', color: '#333', lineHeight: '1.4' }}>
                                   <InteractiveSentence sentence={item.example_formal} breakdown={item.word_breakdown} />
                                 </div>
-                                <button onClick={() => playAudio(item.example_formal, studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
+                                <button onClick={() =>playAudio(item.example_formal, studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
                                   <Volume2 size={16} />
                                 </button>
                               </div>
@@ -891,7 +891,7 @@ const WordGenerate = () => {
                                 <div style={{ flex: 1, fontSize: '0.9rem', color: '#333', lineHeight: '1.4' }}>
                                   <InteractiveSentence sentence={item.example_casual} breakdown={item.word_breakdown} />
                                 </div>
-                                <button onClick={() => playAudio(item.example_casual, studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
+                                <button onClick={() =>playAudio(item.example_casual, studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
                                   <Volume2 size={16} />
                                 </button>
                               </div>
@@ -923,16 +923,16 @@ const WordGenerate = () => {
             type="text" 
             placeholder={t('gen_topic_placeholder')}
             value={topic}
-            onChange={(e) => setTopic(e.target.value)}
+            onChange={(e) =>setTopic(e.target.value)}
             style={{ width: '100%', padding: '1rem', border: '2px solid #f0f0f0', borderRadius: '15px', marginBottom: '1rem', outline: 'none', fontSize: '1rem' }}
             />
 
             <label style={{ display: 'block', margin: '1rem 0 0.5rem', fontWeight: 'bold' }}>{t('gen_count_label')}</label>
             <input 
             type="number" 
-            min="1" max="30"
+            min="1"max="30"
             value={count}
-            onChange={(e) => setCount(Number(e.target.value))}
+            onChange={(e) =>setCount(Number(e.target.value))}
             style={{ width: '100%', padding: '1rem', border: '2px solid #f0f0f0', borderRadius: '15px', outline: 'none', fontSize: '1rem' }}
             />
 
@@ -964,21 +964,21 @@ const WordGenerate = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '1rem' }}>
                     <div>
                         <label style={{ fontWeight: 'bold', fontSize: '0.9rem', marginBottom: '0.4rem', display: 'block' }}>{t('gen_manual_word')}</label>
-                        <input type="text" value={manualWord.word} onChange={e => setManualWord({...manualWord, word: e.target.value})} style={{ width: '100%', padding: '0.8rem', border: '2px solid #eee', borderRadius: '12px' }} required />
+                        <input type="text"value={manualWord.word} onChange={e =>setManualWord({...manualWord, word: e.target.value})} style={{ width: '100%', padding: '0.8rem', border: '2px solid #eee', borderRadius: '12px' }} required />
                     </div>
                     <div>
                         <label style={{ fontWeight: 'bold', fontSize: '0.9rem', marginBottom: '0.4rem', display: 'block' }}>{t('gen_manual_meaning')}</label>
-                        <input type="text" value={manualWord.meaning} onChange={e => setManualWord({...manualWord, meaning: e.target.value})} style={{ width: '100%', padding: '0.8rem', border: '2px solid #eee', borderRadius: '12px' }} required />
+                        <input type="text"value={manualWord.meaning} onChange={e =>setManualWord({...manualWord, meaning: e.target.value})} style={{ width: '100%', padding: '0.8rem', border: '2px solid #eee', borderRadius: '12px' }} required />
                     </div>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '1rem' }}>
                     <div>
                         <label style={{ fontWeight: 'bold', fontSize: '0.9rem', marginBottom: '0.4rem', display: 'block' }}>{t('gen_manual_topic')}</label>
-                        <input type="text" placeholder={t('gen_manual_ph_topic')} value={manualWord.topic} onChange={e => setManualWord({...manualWord, topic: e.target.value})} style={{ width: '100%', padding: '0.8rem', border: '2px solid #eee', borderRadius: '12px' }} />
+                        <input type="text"placeholder={t('gen_manual_ph_topic')} value={manualWord.topic} onChange={e =>setManualWord({...manualWord, topic: e.target.value})} style={{ width: '100%', padding: '0.8rem', border: '2px solid #eee', borderRadius: '12px' }} />
                     </div>
                     <div>
                         <label style={{ fontWeight: 'bold', fontSize: '0.9rem', marginBottom: '0.4rem', display: 'block' }}>{t('gen_manual_pos')}</label>
-                        <select value={manualWord.pos} onChange={e => setManualWord({...manualWord, pos: e.target.value})} style={{ width: '100%', padding: '0.8rem', border: '2px solid #eee', borderRadius: '12px', background: '#fff', fontWeight: '700' }}>
+                        <select value={manualWord.pos} onChange={e =>setManualWord({...manualWord, pos: e.target.value})} style={{ width: '100%', padding: '0.8rem', border: '2px solid #eee', borderRadius: '12px', background: '#fff', fontWeight: '700' }}>
                             <option value="명사">{t('pos_noun')} (Kata Benda)</option>
                             <option value="동사">{t('pos_verb')} (Kata Kerja)</option>
                             <option value="형용사">{t('pos_adj')} (Kata Sifat)</option>
@@ -993,7 +993,7 @@ const WordGenerate = () => {
                         </select>
                     </div>
                 </div>
-                <button type="submit" style={{ width: '100%', padding: '1.1rem', background: '#00b894', color: '#fff', border: 'none', borderRadius: '30px', fontSize: '1.1rem', cursor: 'pointer', fontWeight: '900', boxShadow: '0 4px 0 #009677' }}>
+                <button type="submit"style={{ width: '100%', padding: '1.1rem', background: '#00b894', color: '#fff', border: 'none', borderRadius: '30px', fontSize: '1.1rem', cursor: 'pointer', fontWeight: '900', boxShadow: '0 4px 0 #009677' }}>
                     {t('gen_manual_add_btn')}
                 </button>
             </form>
@@ -1053,7 +1053,7 @@ const WordGenerate = () => {
       {/* ======================================================= */}
       {/* 방금 추가/생성된 단어 상세 렌더링 (상단 피드백) */}
       {/* ======================================================= */}
-      {generatedWords.length > 0 && (
+      {generatedWords.length >0 && (
         <div style={{ marginTop: '3rem' }}>
           {/* 실제 API 토큰 소모량 및 실시간 환산 비용 카드 */}
           {lastAiUsage && lastAiUsage.usageMetadata && (
@@ -1068,7 +1068,7 @@ const WordGenerate = () => {
           )}
 
           <h3 style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: '900', fontSize: '1.4rem' }}>
-            <span style={{ fontSize: '1.6rem' }}>🎉</span> {t('gen_newly_added_title', { count: generatedWords.length })}
+            <span style={{ fontSize: '1.6rem' }}></span> {t('gen_newly_added_title', { count: generatedWords.length })}
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {generatedWords.map(w => (
@@ -1076,7 +1076,7 @@ const WordGenerate = () => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
                     <h3 style={{ margin: 0, color: 'var(--primary-color)', fontSize: '1.6rem', fontWeight: '900' }}>{w.word}</h3>
-                    <button onClick={() => playAudio(w.word, w.study_lang || studyLang)} style={{ background: '#f0f7ff', border: 'none', borderRadius: '50%', color: '#1976d2', padding: '10px', cursor: 'pointer' }}>
+                    <button onClick={() =>playAudio(w.word, w.study_lang || studyLang)} style={{ background: '#f0f7ff', border: 'none', borderRadius: '50%', color: '#1976d2', padding: '10px', cursor: 'pointer' }}>
                         <Volume2 size={22} />
                     </button>
                   </div>
@@ -1117,7 +1117,7 @@ const WordGenerate = () => {
                                     <div style={{ flex: 1, fontSize: '0.95rem', color: '#333', lineHeight: '1.5' }}>
                                         <InteractiveSentence sentence={w.example_formal} breakdown={w.word_breakdown} />
                                     </div>
-                                    <button onClick={() => playAudio(w.example_formal, w.study_lang || studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
+                                    <button onClick={() =>playAudio(w.example_formal, w.study_lang || studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
                                         <Volume2 size={18} />
                                     </button>
                                 </div>
@@ -1131,7 +1131,7 @@ const WordGenerate = () => {
                                     <div style={{ flex: 1, fontSize: '0.95rem', color: '#333', lineHeight: '1.5' }}>
                                         <InteractiveSentence sentence={w.example_casual} breakdown={w.word_breakdown} />
                                     </div>
-                                    <button onClick={() => playAudio(w.example_casual, w.study_lang || studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
+                                    <button onClick={() =>playAudio(w.example_casual, w.study_lang || studyLang)} style={{ color: '#777', border: 'none', background: 'none', cursor: 'pointer' }}>
                                         <Volume2 size={18} />
                                     </button>
                                 </div>

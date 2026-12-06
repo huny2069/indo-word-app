@@ -63,7 +63,7 @@ const WordList = () => {
   const loadData = async () => {
     const [w, cw, f] = await Promise.all([getWords(), getCartWords(), getFolders()]);
     setWords(w);
-    setCartIds(new Set(cw.map(item => item.id)));
+    setCartIds(new Set(cw.map(item =>item.id)));
     setFolders(f);
   };
 
@@ -78,15 +78,15 @@ const WordList = () => {
   // 선택한 단어들의 특강 연속 재생 핸들러
   const handlePlaySelectedLectures = () => {
     if (selectedIds.size === 0) return;
-    const targetWords = words.filter(w => selectedIds.has(w.id));
+    const targetWords = words.filter(w =>selectedIds.has(w.id));
     if (targetWords.length === 0) return;
 
     // 이미 특강이 생성되어 있는 단어들 우선 추출
-    const wordsWithLecture = targetWords.filter(w => w.ai_lecture && Array.isArray(w.ai_lecture) && w.ai_lecture.length > 0);
+    const wordsWithLecture = targetWords.filter(w =>w.ai_lecture && Array.isArray(w.ai_lecture) && w.ai_lecture.length >0);
 
-    if (wordsWithLecture.length > 0) {
+    if (wordsWithLecture.length >0) {
       if (wordsWithLecture.length < targetWords.length) {
-        alert(`선택한 ${targetWords.length}개 단어 중 이미 특강이 생성되어 있는 ${wordsWithLecture.length}개 단어의 특강을 연속 재생합니다! 🎓`);
+        alert(`선택한 ${targetWords.length}개 단어 중 이미 특강이 생성되어 있는 ${wordsWithLecture.length}개 단어의 특강을 연속 재생합니다! `);
       }
       setSelectedLecturePlaylist(wordsWithLecture);
     } else {
@@ -97,7 +97,7 @@ const WordList = () => {
   const handleSearchChange = (e) => {
     const value = e.target.value;
     setSearchTerm(value);
-    if (value.trim().length > 0) {
+    if (value.trim().length >0) {
       const filtered = words.filter(w => 
         w.word.toLowerCase().includes(value.toLowerCase()) || 
         w.meaning.toLowerCase().includes(value.toLowerCase())
@@ -167,7 +167,7 @@ const WordList = () => {
 
   const filteredWords = useMemo(() => {
     if (filterLang === 'all') return words;
-    return words.filter(w => w.study_lang === filterLang);
+    return words.filter(w =>w.study_lang === filterLang);
   }, [words, filterLang]);
 
   const groupedByDate = useMemo(() => {
@@ -177,7 +177,7 @@ const WordList = () => {
       if (!groups[date]) groups[date] = [];
       groups[date].push(w);
     });
-    return Object.fromEntries(Object.entries(groups).sort((a,b) => b[0].localeCompare(a[0])));
+    return Object.fromEntries(Object.entries(groups).sort((a,b) =>b[0].localeCompare(a[0])));
   }, [filteredWords, t]);
 
   const groupedByTopic = useMemo(() => {
@@ -187,7 +187,7 @@ const WordList = () => {
       if (!groups[tp]) groups[tp] = [];
       groups[tp].push(w);
     });
-    return Object.fromEntries(Object.entries(groups).sort((a,b) => a[0].localeCompare(b[0])));
+    return Object.fromEntries(Object.entries(groups).sort((a,b) =>a[0].localeCompare(b[0])));
   }, [filteredWords, t]);
 
   const groupedByPos = useMemo(() => {
@@ -197,7 +197,7 @@ const WordList = () => {
       if (!groups[p]) groups[p] = [];
       groups[p].push(w);
     });
-    return Object.fromEntries(Object.entries(groups).sort((a,b) => a[0].localeCompare(b[0])));
+    return Object.fromEntries(Object.entries(groups).sort((a,b) =>a[0].localeCompare(b[0])));
   }, [filteredWords, t]);
 
   const displayedWords = useMemo(() => {
@@ -213,11 +213,11 @@ const WordList = () => {
     }
 
     if (sortOption === 'latest') {
-      list.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+      list.sort((a, b) =>new Date(b.created_at || 0) - new Date(a.created_at || 0));
     } else if (sortOption === 'oldest') {
-      list.sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));
+      list.sort((a, b) =>new Date(a.created_at || 0) - new Date(b.created_at || 0));
     } else if (sortOption === 'alphabetical') {
-      list.sort((a, b) => a.word.localeCompare(b.word));
+      list.sort((a, b) =>a.word.localeCompare(b.word));
     } else if (sortOption === 'pos') {
       list.sort((a, b) => (getPosTranslation(a.pos) || '').localeCompare(getPosTranslation(b.pos) || ''));
     }
@@ -231,8 +231,8 @@ const WordList = () => {
 
   const totalPages = Math.ceil(displayedWords.length / itemsPerPage);
 
-  const allDisplayedIds = displayedWords.map(w => w.id);
-  const isAllSelected = allDisplayedIds.length > 0 && allDisplayedIds.every(id => selectedIds.has(id));
+  const allDisplayedIds = displayedWords.map(w =>w.id);
+  const isAllSelected = allDisplayedIds.length >0 && allDisplayedIds.every(id =>selectedIds.has(id));
 
   const handleToggleSelectAll = () => {
     if (isAllSelected) {
@@ -283,7 +283,7 @@ const WordList = () => {
     await addWordsToCart(Array.from(selectedIds));
     setCartIds(prev => {
       const next = new Set(prev);
-      selectedIds.forEach(id => next.add(id));
+      selectedIds.forEach(id =>next.add(id));
       return next;
     });
     setSelectedIds(new Set());
@@ -327,7 +327,7 @@ const WordList = () => {
       return;
     }
 
-    const targetWords = words.filter(w => selectedIds.has(w.id));
+    const targetWords = words.filter(w =>selectedIds.has(w.id));
     if (targetWords.length === 0) return;
 
     const modelName = localStorage.getItem('selectedGeminiModel') || 'gemini-3.8-flash';
@@ -399,7 +399,7 @@ const WordList = () => {
           topic: wordItem.word,
           tokens: cInfo?.totalTokens || 0,
           costUsd: cInfo?.rawUsd || 0,
-          detail: `단어 AI 재생성: "${wordItem.word}" [모델: ${regenerated._modelUsed || modelName}]`
+          detail: `단어 AI 재생성: "${wordItem.word}"[모델: ${regenerated._modelUsed || modelName}]`
         });
         recordTokenUsage('regenerate', regenerated._usageMetadata, regenerated._modelUsed || modelName);
         alertActualTokenCost('regenerate', regenerated._usageMetadata, regenerated._modelUsed || modelName);
@@ -434,7 +434,7 @@ const WordList = () => {
   const handleExportPDF = async () => {
     if (selectedIds.size === 0) return;
     
-    const selectedWordsList = words.filter(w => selectedIds.has(w.id));
+    const selectedWordsList = words.filter(w =>selectedIds.has(w.id));
     const pdf = new jsPDF('p', 'mm', 'a4');
     const pageWidth = 210;
     const pageHeight = 297;
@@ -519,9 +519,9 @@ const WordList = () => {
   };
 
   return (
-    <div className="page" style={{ position: 'relative', paddingBottom: '3rem' }}>
+    <div className="page"style={{ position: 'relative', paddingBottom: '3rem' }}>
       <header style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
-        <img src="/assets/img/nana.png" className="nana-character" style={{ width: '80px', marginBottom: '0.5rem' }} alt="Nana" />
+        <img src="/assets/img/nana.png"className="nana-character"style={{ width: '80px', marginBottom: '0.5rem' }} alt="Nana" />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
               <h2 style={{ fontSize: '2.2rem', color: 'var(--nana-dark)', margin: 0, fontWeight: '900' }}>{t('list_title')}</h2>
            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -548,7 +548,7 @@ const WordList = () => {
         {/* 단어 가리기 / 뜻 가리기 토글 (기능 복원) */}
         <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', justifyContent: 'center' }}>
             <button 
-                onClick={() => setHideWords(!hideWords)}
+                onClick={() =>setHideWords(!hideWords)}
                 style={{ 
                     padding: '0.6rem 1.2rem', border: hideWords ? 'none' : '1px solid #ddd', borderRadius: '15px', cursor: 'pointer', fontWeight: '800', transition: '0.3s',
                     background: hideWords ? 'var(--accent-color)' : '#fff',
@@ -558,7 +558,7 @@ const WordList = () => {
                 {t('list_hide_word') || '단어 가리기'}
             </button>
             <button 
-                onClick={() => setHideMeanings(!hideMeanings)}
+                onClick={() =>setHideMeanings(!hideMeanings)}
                 style={{ 
                     padding: '0.6rem 1.2rem', border: hideMeanings ? 'none' : '1px solid #ddd', borderRadius: '15px', cursor: 'pointer', fontWeight: '800', transition: '0.3s',
                     background: hideMeanings ? 'var(--accent-color)' : '#fff',
@@ -579,7 +579,7 @@ const WordList = () => {
             ].map(lang => (
                 <button 
                     key={lang.id}
-                    onClick={() => setFilterLang(lang.id)}
+                    onClick={() =>setFilterLang(lang.id)}
                     style={{ 
                         padding: '0.6rem 1.2rem', border: 'none', borderRadius: '15px', cursor: 'pointer', fontWeight: '800', transition: '0.3s',
                         background: filterLang === lang.id ? 'var(--nana-dark)' : 'transparent',
@@ -590,7 +590,7 @@ const WordList = () => {
             ))}
         </div>
 
-        {cartIds.size > 0 && (
+        {cartIds.size >0 && (
             <div style={{ background: '#fff9db', padding: '1.2rem', borderRadius: '25px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '3px solid #feca57', boxShadow: '0 4px 0 #feca57', marginBottom: '1.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                     <p style={{ margin: 0, color: '#856404', fontWeight: '900' }}>{t('list_cart_summary', { count: cartIds.size })}</p>
@@ -601,7 +601,7 @@ const WordList = () => {
                     </button>
                 </div>
                 <button 
-                    onClick={() => navigate('/learn')}
+                    onClick={() =>navigate('/learn')}
                     style={{ background: 'linear-gradient(135deg, #feca57, #ff9f43)', color: '#fff', border: 'none', padding: '0.8rem 1.6rem', borderRadius: '35px', fontWeight: '900', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', boxShadow: '0 4px 0 #e67e22' }}>
                     {t('dash_review_btn')} <ArrowRight size={18} />
                 </button>
@@ -610,11 +610,11 @@ const WordList = () => {
 
         <div style={{ position: 'relative', maxWidth: '600px', margin: '0 auto 2.5rem' }}>
             <div style={{ 
-                display: 'flex', alignItems: 'center', background: '#fff', padding: '0.9rem 1.4rem', borderRadius: suggestions.length > 0 ? '25px 25px 0 0' : '30px', 
-                boxShadow: suggestions.length > 0 ? '0 8px 16px rgba(0,0,0,0.08)' : '0 4px 12px rgba(0,0,0,0.05)',
+                display: 'flex', alignItems: 'center', background: '#fff', padding: '0.9rem 1.4rem', borderRadius: suggestions.length >0 ? '25px 25px 0 0' : '30px', 
+                boxShadow: suggestions.length >0 ? '0 8px 16px rgba(0,0,0,0.08)' : '0 4px 12px rgba(0,0,0,0.05)',
                 border: '2px solid #eee', transition: '0.3s'
             }}>
-                <Search size={22} color="#9aa0a6" style={{ marginRight: '1rem' }} />
+                <Search size={22} color="#9aa0a6"style={{ marginRight: '1rem' }} />
                 <input 
                     type="text" 
                     placeholder={t('search_placeholder')} 
@@ -623,18 +623,18 @@ const WordList = () => {
                     style={{ flex: 1, border: 'none', outline: 'none', fontSize: '1.1rem', fontWeight: '600' }}
                 />
                 {searchTerm && (
-                    <X size={20} color="#9aa0a6" style={{ cursor: 'pointer' }} onClick={() => {setSearchTerm(''); setSuggestions([]);}} />
+                    <X size={20} color="#9aa0a6"style={{ cursor: 'pointer' }} onClick={() => {setSearchTerm(''); setSuggestions([]);}} />
                 )}
             </div>
 
-            {suggestions.length > 0 && (
+            {suggestions.length >0 && (
                 <ul style={{ 
                     position: 'absolute', top: '100%', left: 0, right: 0, background: '#fff', margin: 0, padding: '0.5rem 0', 
                     listStyle: 'none', borderRadius: '0 0 25px 25px', boxShadow: '0 12px 24px rgba(0,0,0,0.1)', 
                     border: '2px solid #eee', borderTop: 'none', zIndex: 1000
                 }}>
                     {suggestions.map((s) => (
-                        <li key={s.id} onClick={() => handleSelectSuggestion(s)} style={{ padding: '0.8rem 1.5rem', display: 'flex', justifyContent: 'space-between', cursor: 'pointer', borderBottom: '1px solid #f5f5f5' }}>
+                        <li key={s.id} onClick={() =>handleSelectSuggestion(s)} style={{ padding: '0.8rem 1.5rem', display: 'flex', justifyContent: 'space-between', cursor: 'pointer', borderBottom: '1px solid #f5f5f5' }}>
                             <div>
                                 <span style={{ fontWeight: '900', color: 'var(--primary-color)', fontSize: '1rem' }}>{s.word}</span>
                                 <span style={{ marginLeft: '1rem', color: '#666', fontSize: '0.95rem', fontWeight: '600' }}>{s.meaning}</span>
@@ -650,12 +650,12 @@ const WordList = () => {
               disabled={selectedIds.size === 0 || isRegenerating}
               onClick={handleRegenerateSelected}
               style={{ 
-                background: selectedIds.size > 0 ? 'linear-gradient(135deg, #6c5ce7, #a29bfe)' : '#f5f5f5', 
-                color: selectedIds.size > 0 ? '#fff' : '#ccc', 
+                background: selectedIds.size >0 ? 'linear-gradient(135deg, #6c5ce7, #a29bfe)' : '#f5f5f5', 
+                color: selectedIds.size >0 ? '#fff' : '#ccc', 
                 border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', 
-                cursor: selectedIds.size > 0 ? 'pointer' : 'default', 
+                cursor: selectedIds.size >0 ? 'pointer' : 'default', 
                 display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s',
-                boxShadow: selectedIds.size > 0 ? '0 4px 12px rgba(108, 92, 231, 0.3)' : 'none'
+                boxShadow: selectedIds.size >0 ? '0 4px 12px rgba(108, 92, 231, 0.3)' : 'none'
               }}>
               <Sparkles size={18} /> {t('btn_regenerate_selected')} ({selectedIds.size})
            </button>
@@ -663,12 +663,12 @@ const WordList = () => {
               disabled={selectedIds.size === 0 || isRegenerating}
               onClick={handlePlaySelectedLectures}
               style={{ 
-                background: selectedIds.size > 0 ? 'linear-gradient(135deg, #10b981, #059669)' : '#f5f5f5', 
-                color: selectedIds.size > 0 ? '#fff' : '#ccc', 
+                background: selectedIds.size >0 ? 'linear-gradient(135deg, #10b981, #059669)' : '#f5f5f5', 
+                color: selectedIds.size >0 ? '#fff' : '#ccc', 
                 border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', 
-                cursor: selectedIds.size > 0 ? 'pointer' : 'default', 
+                cursor: selectedIds.size >0 ? 'pointer' : 'default', 
                 display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s',
-                boxShadow: selectedIds.size > 0 ? '0 4px 12px rgba(16, 185, 129, 0.3)' : 'none'
+                boxShadow: selectedIds.size >0 ? '0 4px 12px rgba(16, 185, 129, 0.3)' : 'none'
               }}
               title="선택한 단어들의 스타강사 특강을 차례대로 연속 청취합니다"
            >
@@ -677,25 +677,25 @@ const WordList = () => {
            <button 
               disabled={selectedIds.size === 0 || isRegenerating}
               onClick={handleDeleteSelected}
-              style={{ background: selectedIds.size > 0 ? '#ff4d4f' : '#f5f5f5', color: selectedIds.size > 0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size > 0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
+              style={{ background: selectedIds.size >0 ? '#ff4d4f' : '#f5f5f5', color: selectedIds.size >0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size >0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
               <Trash2 size={18} /> {t('btn_delete_selected')} ({selectedIds.size})
            </button>
            <button 
               disabled={selectedIds.size === 0 || isRegenerating}
-              onClick={() => setIsMoveModalOpen(true)}
-              style={{ background: selectedIds.size > 0 ? '#1890ff' : '#f5f5f5', color: selectedIds.size > 0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size > 0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
+              onClick={() =>setIsMoveModalOpen(true)}
+              style={{ background: selectedIds.size >0 ? '#1890ff' : '#f5f5f5', color: selectedIds.size >0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size >0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
               <Move size={18} /> {t('btn_move_folder')}
            </button>
            <button 
               disabled={selectedIds.size === 0 || isRegenerating}
               onClick={handleExportPDF}
-              style={{ background: selectedIds.size > 0 ? '#722ed1' : '#f5f5f5', color: selectedIds.size > 0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size > 0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
+              style={{ background: selectedIds.size >0 ? '#722ed1' : '#f5f5f5', color: selectedIds.size >0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size >0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
               <FileText size={18} /> {t('btn_export_pdf')}
            </button>
            <button 
               disabled={selectedIds.size === 0 || isRegenerating}
               onClick={handleAddToCart}
-              style={{ background: selectedIds.size > 0 ? '#52c41a' : '#f5f5f5', color: selectedIds.size > 0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size > 0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
+              style={{ background: selectedIds.size >0 ? '#52c41a' : '#f5f5f5', color: selectedIds.size >0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size >0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
               <ShoppingCart size={18} /> {t('btn_add_to_cart')}
            </button>
         </div>
@@ -711,8 +711,8 @@ const WordList = () => {
           {viewMode === 'folder' && !selectedDate && (
             <div className="folder-grid">
               {Object.keys(groupedByDate).map(dateStr => (
-                 <div key={dateStr} onClick={() => setSelectedDate(dateStr)} className="folder-card">
-                    <Folder size={32} color="#feca57" style={{ marginBottom: '0.4rem' }} />
+                 <div key={dateStr} onClick={() =>setSelectedDate(dateStr)} className="folder-card">
+                    <Folder size={32} color="#feca57"style={{ marginBottom: '0.4rem' }} />
                     <h3 className="folder-name">{dateStr}</h3>
                     <p className="folder-count">{t('list_word_count', { count: groupedByDate[dateStr].length })}</p>
                  </div>
@@ -724,8 +724,8 @@ const WordList = () => {
           {(viewMode === 'topic' && !selectedTopic) && (
               <div className="folder-grid">
               {Object.keys(groupedByTopic).map(topicStr => (
-                 <div key={topicStr} onClick={() => setSelectedTopic(topicStr)} className="folder-card topic">
-                    <Folder size={32} color="#00b894" style={{ marginBottom: '0.4rem' }} />
+                 <div key={topicStr} onClick={() =>setSelectedTopic(topicStr)} className="folder-card topic">
+                    <Folder size={32} color="#00b894"style={{ marginBottom: '0.4rem' }} />
                     <h3 className="folder-name">{topicStr}</h3>
                     <p className="folder-count topic">{t('list_word_count', { count: groupedByTopic[topicStr].length })}</p>
                  </div>
@@ -737,8 +737,8 @@ const WordList = () => {
           {(viewMode === 'pos' && !selectedPos) && (
             <div className="folder-grid">
               {Object.keys(groupedByPos).map(posStr => (
-                 <div key={posStr} onClick={() => setSelectedPos(posStr)} className="folder-card pos">
-                    <Folder size={32} color="#6c5ce7" style={{ marginBottom: '0.4rem' }} />
+                 <div key={posStr} onClick={() =>setSelectedPos(posStr)} className="folder-card pos">
+                    <Folder size={32} color="#6c5ce7"style={{ marginBottom: '0.4rem' }} />
                     <h3 className="folder-name">{posStr}</h3>
                     <p className="folder-count pos">{t('list_word_count', { count: groupedByPos[posStr].length })}</p>
                  </div>
@@ -786,7 +786,7 @@ const WordList = () => {
                         borderRadius: '25px', overflow: 'hidden', boxShadow: '0 4px 15px rgba(0,0,0,0.02)',
                         transition: 'all 0.3s'
                     }}>
-                      <div onClick={() => handleToggleExpand(w.id)} style={{ padding: '1.2rem 1.5rem', display: 'flex', alignItems: 'center', cursor: 'pointer', gap: '1.2rem', background: isExpanded ? '#fbfbfb' : '#fff' }}>
+                      <div onClick={() =>handleToggleExpand(w.id)} style={{ padding: '1.2rem 1.5rem', display: 'flex', alignItems: 'center', cursor: 'pointer', gap: '1.2rem', background: isExpanded ? '#fbfbfb' : '#fff' }}>
                          <div onClick={(e) => { e.stopPropagation(); handleToggleSelect(w.id); }} style={{ color: selectedIds.has(w.id) ? 'var(--primary-color)' : '#eee' }}>
                              {selectedIds.has(w.id) ? <CheckSquare size={26} /> : <Square size={26} />}
                          </div>
@@ -797,7 +797,7 @@ const WordList = () => {
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
                                 {hideWords && !revealedIds.has(`${w.id}-word`) ? (
                                     <span 
-                                        onClick={(e) => handleToggleReveal(e, w.id, 'word')}
+                                        onClick={(e) =>handleToggleReveal(e, w.id, 'word')}
                                         style={{ 
                                             fontWeight: '900', fontSize: '1.2rem', color: 'var(--primary-color)', lineHeight: '1.2',
                                             filter: 'blur(6px)', opacity: 0.6, cursor: 'pointer', userSelect: 'none', transition: 'all 0.3s'
@@ -816,7 +816,7 @@ const WordList = () => {
 
                             {hideMeanings && !revealedIds.has(`${w.id}-meaning`) ? (
                                 <span 
-                                    onClick={(e) => handleToggleReveal(e, w.id, 'meaning')}
+                                    onClick={(e) =>handleToggleReveal(e, w.id, 'meaning')}
                                     style={{ 
                                         fontWeight: '700', fontSize: '1rem', color: '#444', lineHeight: '1.4', wordBreak: 'keep-all',
                                         filter: 'blur(5px)', opacity: 0.6, cursor: 'pointer', userSelect: 'none', transition: 'all 0.3s', marginTop: '4px'
@@ -834,7 +834,7 @@ const WordList = () => {
                         <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', paddingRight: '0.8rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                            {w.topic && (
                              <span style={{ fontSize: '0.75rem', background: '#e6fffa', color: '#00b894', padding: '3px 8px', borderRadius: '50px', fontWeight: '800', border: '1px solid #b2f5ea', maxWidth: '120px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={`주제: ${w.topic}`}>
-                               🏷️ {w.topic}
+                                {w.topic}
                              </span>
                            )}
                            <button onClick={(e) => { e.stopPropagation(); setSelectedTeacherWord(w); }} style={{ background: '#fff1f0', border: 'none', borderRadius: '50%', cursor: 'pointer', color: '#ff4d4f', padding: '10px' }} title="AI 선생님 강의 듣기">
@@ -890,9 +890,9 @@ const WordList = () => {
                                             <div style={{ flex: 1, fontSize: '1rem', color: '#1a1a1a', lineHeight: '1.5' }}>
                                                 <InteractiveSentence sentence={w.example_formal} wordBreakdown={w.word_breakdown} />
                                             </div>
-                                            <button onClick={() => playAudio(w.example_formal, w.study_lang)} style={{ color: '#777', border: 'none', background: 'none' }}><Volume2 size={18} /></button>
+                                            <button onClick={() =>playAudio(w.example_formal, w.study_lang)} style={{ color: '#777', border: 'none', background: 'none' }}><Volume2 size={18} /></button>
                                         </div>
-                                        <p style={{ margin: '0 0 0 4.8rem', fontSize: '0.9rem', color: '#888', fontWeight: '700' }} onClick={() => playAudio(w.example_formal_kr, w.user_lang)}>{w.example_formal_kr}</p>
+                                        <p style={{ margin: '0 0 0 4.8rem', fontSize: '0.9rem', color: '#888', fontWeight: '700' }} onClick={() =>playAudio(w.example_formal_kr, w.user_lang)}>{w.example_formal_kr}</p>
                                     </div>
                                 )}
                                 {w.example_casual && (
@@ -902,9 +902,9 @@ const WordList = () => {
                                             <div style={{ flex: 1, fontSize: '1rem', color: '#1a1a1a', lineHeight: '1.5' }}>
                                                 <InteractiveSentence sentence={w.example_casual} wordBreakdown={w.word_breakdown} />
                                             </div>
-                                            <button onClick={() => playAudio(w.example_casual, w.study_lang)} style={{ color: '#777', border: 'none', background: 'none' }}><Volume2 size={18} /></button>
+                                            <button onClick={() =>playAudio(w.example_casual, w.study_lang)} style={{ color: '#777', border: 'none', background: 'none' }}><Volume2 size={18} /></button>
                                         </div>
-                                        <p style={{ margin: '0 0 0 4.8rem', fontSize: '0.9rem', color: '#888', fontWeight: '700' }} onClick={() => playAudio(w.example_casual_kr, w.user_lang)}>{w.example_casual_kr}</p>
+                                        <p style={{ margin: '0 0 0 4.8rem', fontSize: '0.9rem', color: '#888', fontWeight: '700' }} onClick={() =>playAudio(w.example_casual_kr, w.user_lang)}>{w.example_casual_kr}</p>
                                     </div>
                                 )}
                              </div>
@@ -912,7 +912,7 @@ const WordList = () => {
                           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '2rem', paddingTop: '1.2rem', borderTop: '2px solid #f0f0f0', flexWrap: 'wrap' }}>
                              <button 
                                 disabled={isRegenerating}
-                                onClick={(e) => handleRegenerateSingle(w, e)} 
+                                onClick={(e) =>handleRegenerateSingle(w, e)} 
                                 style={{ 
                                   background: 'linear-gradient(135deg, #6c5ce7, #a29bfe)', 
                                   border: 'none', borderRadius: '20px', color: '#fff', 
@@ -922,7 +922,7 @@ const WordList = () => {
                                 }}>
                                 <Sparkles size={16} /> {t('btn_regenerate_single')}
                              </button>
-                             <button onClick={(e) => handleDelete(w.id, e)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ff4d4f', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: '900', fontSize: '1rem' }}><Trash2 size={18} /> {t('btn_delete')}</button>
+                             <button onClick={(e) =>handleDelete(w.id, e)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ff4d4f', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: '900', fontSize: '1rem' }}><Trash2 size={18} /> {t('btn_delete')}</button>
                           </div>
                         </div>
                       )}
@@ -931,11 +931,11 @@ const WordList = () => {
                 })}
               </div>
 
-              {totalPages > 1 && (
+              {totalPages >1 && (
                 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.6rem', marginTop: '2.5rem' }}>
-                    <button onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1} style={{ padding: '0.8rem 1.2rem', borderRadius: '15px', border: '2px solid #eee', background: '#fff', cursor: 'pointer', fontWeight: '800' }}>{t('list_prev_page')}</button>
+                    <button onClick={() =>setCurrentPage(prev =>Math.max(prev - 1, 1))} disabled={currentPage === 1} style={{ padding: '0.8rem 1.2rem', borderRadius: '15px', border: '2px solid #eee', background: '#fff', cursor: 'pointer', fontWeight: '800' }}>{t('list_prev_page')}</button>
                     <span style={{ fontWeight: '900', color: '#666' }}>{currentPage} / {totalPages}</span>
-                    <button onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} style={{ padding: '0.8rem 1.2rem', borderRadius: '15px', border: '2px solid #eee', background: '#fff', cursor: 'pointer', fontWeight: '800' }}>{t('list_next_page')}</button>
+                    <button onClick={() =>setCurrentPage(prev =>Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} style={{ padding: '0.8rem 1.2rem', borderRadius: '15px', border: '2px solid #eee', background: '#fff', cursor: 'pointer', fontWeight: '800' }}>{t('list_next_page')}</button>
                 </div>
               )}
             </div>
@@ -946,17 +946,17 @@ const WordList = () => {
       <button onClick={scrollToTop} style={{ position: 'fixed', bottom: '6.5rem', right: '2rem', width: '60px', height: '60px', borderRadius: '50%', background: 'var(--primary-color)', color: '#fff', border: 'none', boxShadow: '0 8px 20px rgba(0,0,0,0.15)', cursor: 'pointer', zIndex: 1000, fontWeight: '900', fontSize: '1rem' }}>TOP</button>
 
       {isMoveModalOpen && (
-        <div className="modal-overlay" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 3000 }}>
-          <div className="modal-content" style={{ background: '#fff', padding: '2.5rem', borderRadius: '35px', width: '90%', maxWidth: '450px', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
+        <div className="modal-overlay"style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 3000 }}>
+          <div className="modal-content"style={{ background: '#fff', padding: '2.5rem', borderRadius: '35px', width: '90%', maxWidth: '450px', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
             <h3 style={{ marginTop: 0, textAlign: 'center', fontWeight: '900', fontSize: '1.4rem' }}>{t('list_move_modal_title')}</h3>
             <p style={{ textAlign: 'center', color: '#666', marginBottom: '1.5rem', fontWeight: '600' }}>{t('list_move_modal_desc')}</p>
-            <select value={moveFolderId} onChange={e => setMoveFolderId(e.target.value)} style={{ width: '100%', padding: '1rem', borderRadius: '18px', border: '2.5px solid #eee', marginBottom: '2rem', outline: 'none', fontWeight: '700', fontSize: '1rem' }}>
+            <select value={moveFolderId} onChange={e =>setMoveFolderId(e.target.value)} style={{ width: '100%', padding: '1rem', borderRadius: '18px', border: '2.5px solid #eee', marginBottom: '2rem', outline: 'none', fontWeight: '700', fontSize: '1rem' }}>
               <option value="">{t('list_move_select_folder')}</option>
               {folders.map(f => (<option key={f.id} value={f.id}>{f.name}</option>))}
             </select>
             <div style={{ display: 'flex', gap: '1rem' }}>
               <button onClick={handleMoveSelected} style={{ flex: 2, padding: '1.2rem', background: 'var(--primary-color)', color: '#fff', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: '1.1rem', cursor: 'pointer', boxShadow: '0 5px 0 #e67e22' }}>{t('btn_move_folder')}</button>
-              <button onClick={() => setIsMoveModalOpen(false)} style={{ flex: 1, padding: '1.2rem', background: '#f5f5f5', color: '#666', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: '1.1rem', cursor: 'pointer' }}>{t('btn_cancel')}</button>
+              <button onClick={() =>setIsMoveModalOpen(false)} style={{ flex: 1, padding: '1.2rem', background: '#f5f5f5', color: '#666', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: '1.1rem', cursor: 'pointer' }}>{t('btn_cancel')}</button>
             </div>
           </div>
         </div>
@@ -965,38 +965,38 @@ const WordList = () => {
       {selectedTeacherWord && (
         <AiTeacherModal
           wordData={selectedTeacherWord}
-          onClose={() => setSelectedTeacherWord(null)}
+          onClose={() =>setSelectedTeacherWord(null)}
           apiKey={localStorage.getItem('geminiApiKey') || import.meta.env.VITE_GEMINI_API_KEY}
           modelName={localStorage.getItem('selectedGeminiModel') || 'gemini-3.8-flash'}
           userLang={userLang}
           studyLang={selectedTeacherWord.study_lang}
           onUpdateWord={(updatedWord) => {
-            setWords(prev => prev.map(w => w.id === updatedWord.id ? updatedWord : w));
+            setWords(prev =>prev.map(w =>w.id === updatedWord.id ? updatedWord : w));
             setSelectedTeacherWord(updatedWord);
           }}
         />
       )}
 
-      {selectedLecturePlaylist && selectedLecturePlaylist.length > 0 && (
+      {selectedLecturePlaylist && selectedLecturePlaylist.length >0 && (
         <AiTeacherModal
           wordData={selectedLecturePlaylist[0]}
           wordList={selectedLecturePlaylist}
           initialAutoPlay={true}
-          onClose={() => setSelectedLecturePlaylist(null)}
+          onClose={() =>setSelectedLecturePlaylist(null)}
           apiKey={localStorage.getItem('geminiApiKey') || import.meta.env.VITE_GEMINI_API_KEY}
           modelName={localStorage.getItem('selectedGeminiModel') || 'gemini-3.8-flash'}
           userLang={userLang}
           studyLang={selectedLecturePlaylist[0]?.study_lang}
           onUpdateWord={(updatedWord) => {
-            setWords(prev => prev.map(w => w.id === updatedWord.id ? updatedWord : w));
-            setSelectedLecturePlaylist(prev => prev ? prev.map(w => w.id === updatedWord.id ? updatedWord : w) : null);
+            setWords(prev =>prev.map(w =>w.id === updatedWord.id ? updatedWord : w));
+            setSelectedLecturePlaylist(prev =>prev ? prev.map(w =>w.id === updatedWord.id ? updatedWord : w) : null);
           }}
         />
       )}
 
       {/* AI 단어 정밀 재생성 실시간 모달 */}
       {isRegenerating && (
-        <div className="modal-overlay" style={{ 
+        <div className="modal-overlay"style={{ 
           position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, 
           background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)', 
           display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 4000 
@@ -1012,7 +1012,7 @@ const WordList = () => {
               background: 'linear-gradient(135deg, #6c5ce7, #a29bfe)', color: '#fff', 
               marginBottom: '1.2rem', boxShadow: '0 8px 16px rgba(108, 92, 231, 0.3)' 
             }}>
-              <Loader2 size={36} className="spin-animation" style={{ animation: 'spin 1.5s linear infinite' }} />
+              <Loader2 size={36} className="spin-animation"style={{ animation: 'spin 1.5s linear infinite' }} />
             </div>
 
             <h3 style={{ margin: '0 0 0.5rem', fontWeight: '900', fontSize: '1.35rem', color: '#2d3436' }}>
@@ -1033,7 +1033,7 @@ const WordList = () => {
               <div style={{ width: '100%', height: '8px', background: '#e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
                 <div style={{ 
                   height: '100%', 
-                  width: `${regenStatus.total > 0 ? (regenStatus.current / regenStatus.total) * 100 : 0}%`, 
+                  width: `${regenStatus.total >0 ? (regenStatus.current / regenStatus.total) * 100 : 0}%`, 
                   background: 'linear-gradient(90deg, #6c5ce7, #a29bfe)', 
                   transition: 'width 0.4s ease' 
                 }} />

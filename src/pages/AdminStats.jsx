@@ -85,7 +85,7 @@ const AdminStats = () => {
   const [visibleLimit, setVisibleLimit] = useState(150);
 
   // 서버 설정 입력 상태
-  const initialCfg = useMemo(() => getConfiguredLogSettings(), []);
+  const initialCfg = useMemo(() =>getConfiguredLogSettings(), []);
   const [pcServerUrlInput, setPcServerUrlInput] = useState(initialCfg.pcServerUrl || '');
   const [googleScriptUrlInput, setGoogleScriptUrlInput] = useState(initialCfg.googleScriptUrl || '');
   const [adminKeyInput, setAdminKeyInput] = useState(initialCfg.adminKey || DEFAULT_ADMIN_KEY);
@@ -119,7 +119,7 @@ const AdminStats = () => {
   // 실시간 자동 새로고침 (10초 주기 + 현재 브라우저 신규 이벤트 즉시 반영)
   useEffect(() => {
     if (!authorized) return;
-    const onNewLocalLog = () => loadAllLogs(false, true);
+    const onNewLocalLog = () =>loadAllLogs(false, true);
     window.addEventListener('inko_activity_logged', onNewLocalLog);
 
     let timer = null;
@@ -155,7 +155,7 @@ const AdminStats = () => {
         countryMap.set(cName, {
           country: cName,
           countryCode: l.country_code || '',
-          flag: l.flag || '🌐',
+          flag: l.flag || '',
           count: 0,
           logins: 0,
           ips: new Set(),
@@ -177,7 +177,7 @@ const AdminStats = () => {
           email: l.email || '',
           userName: l.user_name || '',
           userId: l.user_id || '',
-          flag: l.flag || '🌐',
+          flag: l.flag || '',
           country: l.country || '미확인',
           city: l.city || '',
           isp: l.isp || '',
@@ -217,14 +217,14 @@ const AdminStats = () => {
       uStat.actionBreakdown[actLabel] = (uStat.actionBreakdown[actLabel] || 0) + 1;
     }
 
-    const countryList = Array.from(countryMap.values()).sort((a, b) => b.count - a.count);
+    const countryList = Array.from(countryMap.values()).sort((a, b) =>b.count - a.count);
     const userList = Array.from(userMap.values());
 
     return {
       totalLogs: logs.length,
       uniqueUsers: userList.length,
       uniqueIps: uniqueIps.size,
-      uniqueCountries: countryList.filter((c) => c.country !== '미확인').length || countryList.length,
+      uniqueCountries: countryList.filter((c) =>c.country !== '미확인').length || countryList.length,
       loginCount,
       totalTokens,
       totalCostUsd,
@@ -253,9 +253,9 @@ const AdminStats = () => {
 
       if (dateRangeFilter !== 'ALL' && l.created_at) {
         const diffMs = now - new Date(l.created_at).getTime();
-        if (dateRangeFilter === 'TODAY' && diffMs > 24 * 60 * 60 * 1000) return false;
-        if (dateRangeFilter === '7D' && diffMs > 7 * 24 * 60 * 60 * 1000) return false;
-        if (dateRangeFilter === '30D' && diffMs > 30 * 24 * 60 * 60 * 1000) return false;
+        if (dateRangeFilter === 'TODAY' && diffMs >24 * 60 * 60 * 1000) return false;
+        if (dateRangeFilter === '7D' && diffMs >7 * 24 * 60 * 60 * 1000) return false;
+        if (dateRangeFilter === '30D' && diffMs >30 * 24 * 60 * 60 * 1000) return false;
       }
 
       if (q) {
@@ -312,34 +312,34 @@ const AdminStats = () => {
       }
     }
 
-    setServerTestMsg('✅ 서버 연결 설정이 저장되었습니다. 데이터를 다시 불러옵니다...');
+    setServerTestMsg('서버 연결 설정이 저장되었습니다. 데이터를 다시 불러옵니다...');
     await loadAllLogs(true, false);
   };
 
   const handleTestPc = async () => {
     const target = pcServerUrlInput.trim() || discoveredInfo.discoveredPcUrl || 'http://localhost:4000';
-    setServerTestMsg(`🔌 PC 서버(${target}) 연결 확인 중...`);
+    setServerTestMsg(`PC 서버(${target}) 연결 확인 중...`);
     const res = await testPcServerConnection(target, adminKeyInput);
     if (res.ok) {
-      setServerTestMsg(`🟢 PC 로그 서버 연결 성공! (현재 저장된 로그: ${(res.totalLogs || 0).toLocaleString()}건 · 백업 경로: ${res.diskPath || 'pc-log-server/logs'})`);
+      setServerTestMsg(`PC 로그 서버 연결 성공! (현재 저장된 로그: ${(res.totalLogs || 0).toLocaleString()}건 · 백업 경로: ${res.diskPath || 'pc-log-server/logs'})`);
     } else {
-      setServerTestMsg(`🔴 PC 서버 연결 실패: ${res.error}`);
+      setServerTestMsg(`PC 서버 연결 실패: ${res.error}`);
     }
   };
 
   const handleTestGoogle = async () => {
-    setServerTestMsg('🔌 Google 스프레드시트 웹훅 서버 연결 확인 중...');
+    setServerTestMsg('Google 스프레드시트 웹훅 서버 연결 확인 중...');
     const res = await testGoogleScriptConnection(googleScriptUrlInput, adminKeyInput);
     if (res.ok) {
-      setServerTestMsg(`🟢 Google 스프레드시트 24시간 로그 서버 연결 성공! (누적 시트 로그: ${(res.total || 0).toLocaleString()}건)`);
+      setServerTestMsg(`Google 스프레드시트 24시간 로그 서버 연결 성공! (누적 시트 로그: ${(res.total || 0).toLocaleString()}건)`);
     } else {
-      setServerTestMsg(`🔴 Google 스프레드시트 연결 실패: ${res.error}`);
+      setServerTestMsg(`Google 스프레드시트 연결 실패: ${res.error}`);
     }
   };
 
   const handleCopyAppsScript = () => {
     navigator.clipboard.writeText(GOOGLE_APPS_SCRIPT_TEMPLATE);
-    alert('📋 Google 스프레드시트 무료 24시간 로그 서버 코드가 클립보드에 복사되었습니다!\n\n새 구글 스프레드시트(sheets.new) -> [확장 프로그램] -> [Apps Script]에 붙여넣고 [웹 앱]으로 배포해 주세요.');
+    alert('Google 스프레드시트 무료 24시간 로그 서버 코드가 클립보드에 복사되었습니다!\n\n새 구글 스프레드시트(sheets.new) ->[확장 프로그램] ->[Apps Script]에 붙여넣고 [웹 앱]으로 배포해 주세요.');
   };
 
   // JSON 파일 가져오기(복원)
@@ -369,7 +369,7 @@ const AdminStats = () => {
           }
         }
         await loadAllLogs(false, false);
-        alert(`🎉 JSON 백업 파일 복원 완료! (분석된 로그 ${arr.length.toLocaleString()}건 중 신규 ${added.toLocaleString()}건 병합 완료)`);
+        alert(`JSON 백업 파일 복원 완료! (분석된 로그 ${arr.length.toLocaleString()}건 중 신규 ${added.toLocaleString()}건 병합 완료)`);
       } catch (err) {
         alert('JSON 파일 파싱 오류: ' + err.message);
       } finally {
@@ -402,7 +402,7 @@ const AdminStats = () => {
         },
         ACTIVITY_LOGS_BACKUP_FILE
       );
-      alert(`☁️ 구글 드라이브에 전체 활동 로그 ${logs.length.toLocaleString()}건이 안전하게 백업되었습니다!\n(파일명: ${ACTIVITY_LOGS_BACKUP_FILE})`);
+      alert(`구글 드라이브에 전체 활동 로그 ${logs.length.toLocaleString()}건이 안전하게 백업되었습니다!\n(파일명: ${ACTIVITY_LOGS_BACKUP_FILE})`);
     } catch (err) {
       alert('구글 드라이브 백업 실패: ' + err.message);
     } finally {
@@ -427,7 +427,7 @@ const AdminStats = () => {
       const arr = Array.isArray(data?.logs) ? data.logs : [];
       const added = importActivityLogsToLocal(arr);
       await loadAllLogs(false, false);
-      alert(`☁️ 구글 드라이브 복원 완료! (총 ${arr.length.toLocaleString()}건 중 신규 ${added.toLocaleString()}건 병합)`);
+      alert(`구글 드라이브 복원 완료! (총 ${arr.length.toLocaleString()}건 중 신규 ${added.toLocaleString()}건 병합)`);
     } catch (err) {
       alert('구글 드라이브 복원 실패: ' + err.message);
     } finally {
@@ -465,13 +465,13 @@ const AdminStats = () => {
           <div style={{ background: '#fff1f2', width: '76px', height: '76px', borderRadius: '26px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
             <ShieldAlert size={38} color="#e11d48" />
           </div>
-          <h2 style={{ color: '#0f172a', fontSize: '1.6rem', fontWeight: '900', margin: '0 0 0.7rem' }}>🔒 접근 권한 없음 (관리자 전용)</h2>
+          <h2 style={{ color: '#0f172a', fontSize: '1.6rem', fontWeight: '900', margin: '0 0 0.7rem' }}>접근 권한 없음 (관리자 전용)</h2>
           <p style={{ color: '#64748b', fontSize: '0.95rem', lineHeight: '1.65', marginBottom: '1.8rem' }}>
             중앙 통계는 등록된 <b>관리자 구글 계정</b>으로 로그인한 사용자만 볼 수 있습니다.<br />
             현재 계정: <b style={{ color: '#e11d48' }}>{user?.email || '미로그인'}</b>
           </p>
           <button
-            onClick={() => window.location.href = '/settings'}
+            onClick={() =>window.location.href = '/settings'}
             style={{ width: '100%', padding: '1rem', background: '#2563eb', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '900', fontSize: '1rem', cursor: 'pointer' }}
           >
             설정에서 관리자 계정으로 로그인하기
@@ -502,7 +502,7 @@ const AdminStats = () => {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
             <span style={{ background: 'rgba(254, 202, 87, 0.18)', color: '#feca57', padding: '5px 12px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '900', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <Shield size={14} /> 100% 무료 통합 보안 · 활동 로그 센터
+              <Shield size={14} />100% 무료 통합 보안 · 활동 로그 센터
             </span>
             <span style={{
               background: sourcesStatus.pcServer.connected ? 'rgba(16, 185, 129, 0.2)' : 'rgba(148, 163, 184, 0.2)',
@@ -512,11 +512,11 @@ const AdminStats = () => {
               fontSize: '0.78rem',
               fontWeight: '800'
             }}>
-              {sourcesStatus.pcServer.connected ? '🟢 내 PC 로그 서버 실시간 연결됨' : '⚪ 내 PC 서버 대기중'}
+              {sourcesStatus.pcServer.connected ? '내 PC 로그 서버 실시간 연결됨' : '내 PC 서버 대기중'}
             </span>
             {sourcesStatus.googleSheets.connected && (
               <span style={{ background: 'rgba(59, 130, 246, 0.22)', color: '#93c5fd', padding: '5px 12px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '800' }}>
-                🟢 구글 시트 24시간 서버 연결됨
+                 구글 시트 24시간 서버 연결됨
               </span>
             )}
           </div>
@@ -538,22 +538,22 @@ const AdminStats = () => {
             <input
               type="checkbox"
               checked={autoRefresh}
-              onChange={(e) => setAutoRefresh(e.target.checked)}
+              onChange={(e) =>setAutoRefresh(e.target.checked)}
               style={{ accentColor: '#10b981' }}
             />
             10초 자동갱신
           </label>
           <button
-            onClick={() => exportLogsToCSV(filteredLogs.length > 0 ? filteredLogs : logs)}
+            onClick={() =>exportLogsToCSV(filteredLogs.length >0 ? filteredLogs : logs)}
             style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '0.68rem 1.05rem', background: '#10b981', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '800', fontSize: '0.85rem', cursor: 'pointer' }}
           >
-            <Download size={16} /> 엑셀(CSV) 백업
+            <Download size={16} />엑셀(CSV) 백업
           </button>
           <button
-            onClick={() => loadAllLogs(true, false)}
+            onClick={() =>loadAllLogs(true, false)}
             style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '0.68rem 1.1rem', background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '800', fontSize: '0.85rem', cursor: 'pointer' }}
           >
-            <RefreshCw size={16} className={isLoading ? 'spin' : ''} /> 새로고침
+            <RefreshCw size={16} className={isLoading ? 'spin' : ''} />새로고침
           </button>
         </div>
       </div>
@@ -565,7 +565,7 @@ const AdminStats = () => {
           bg="#eff6ff"
           title="총 기록된 활동 로그"
           value={`${analytics.totalLogs.toLocaleString()}건`}
-          sub={pendingCount > 0 ? `미전송 대기열 ${pendingCount}건 보관중` : '모든 활동 실시간 기록 중'}
+          sub={pendingCount >0 ? `미전송 대기열 ${pendingCount}건 보관중` : '모든 활동 실시간 기록 중'}
         />
         <KpiCard
           icon={<Users size={22} color="#059669" />}
@@ -593,14 +593,14 @@ const AdminStats = () => {
       {/* 메인 탭 네비게이션 */}
       <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.3rem', flexWrap: 'wrap', background: '#f1f5f9', padding: '0.4rem', borderRadius: '18px' }}>
         {[
-          { id: 'timeline', label: `📋 실시간 전체 활동 로그 (${filteredLogs.length.toLocaleString()})` },
-          { id: 'users', label: `👥 사용자 · 국가 · IP별 분석 (${analytics.uniqueUsers})` },
-          { id: 'server', label: `🖥️ 내 PC 서버 & 무료 24시간 서버 설정` },
-          { id: 'backup', label: `💾 로그 백업 & 복원 센터` }
+          { id: 'timeline', label: `실시간 전체 활동 로그 (${filteredLogs.length.toLocaleString()})` },
+          { id: 'users', label: `사용자 · 국가 · IP별 분석 (${analytics.uniqueUsers})` },
+          { id: 'server', label: `내 PC 서버 & 무료 24시간 서버 설정` },
+          { id: 'backup', label: `로그 백업 & 복원 센터` }
         ].map((tab) => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() =>setActiveTab(tab.id)}
             style={{
               flex: '1 1 auto',
               padding: '0.78rem 1.1rem',
@@ -628,11 +628,11 @@ const AdminStats = () => {
           {/* 검색 & 필터 바 */}
           <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap', marginBottom: '1.2rem', alignItems: 'center' }}>
             <div style={{ flex: '1 1 260px', position: 'relative' }}>
-              <Search size={17} color="#94a3b8" style={{ position: 'absolute', left: '13px', top: '50%', transform: 'translateY(-50%)' }} />
+              <Search size={17} color="#94a3b8"style={{ position: 'absolute', left: '13px', top: '50%', transform: 'translateY(-50%)' }} />
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) =>setSearchQuery(e.target.value)}
                 placeholder="이메일, 이름, IP 주소, 국가, 도시, 생성 주제, 활동 내용 검색..."
                 style={{ width: '100%', padding: '0.75rem 0.9rem 0.75rem 2.4rem', borderRadius: '14px', border: '1.5px solid #cbd5e1', fontSize: '0.88rem', fontWeight: '600', outline: 'none' }}
               />
@@ -640,10 +640,10 @@ const AdminStats = () => {
 
             <select
               value={countryFilter}
-              onChange={(e) => setCountryFilter(e.target.value)}
+              onChange={(e) =>setCountryFilter(e.target.value)}
               style={{ padding: '0.75rem 0.9rem', borderRadius: '14px', border: '1.5px solid #cbd5e1', fontSize: '0.86rem', fontWeight: '800', background: '#fff', cursor: 'pointer' }}
             >
-              <option value="ALL">🌍 전체 국가 ({analytics.countryList.length})</option>
+              <option value="ALL">전체 국가 ({analytics.countryList.length})</option>
               {analytics.countryList.map((c) => (
                 <option key={c.country} value={c.country}>
                   {c.flag} {c.country} ({c.count})
@@ -653,24 +653,24 @@ const AdminStats = () => {
 
             <select
               value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
+              onChange={(e) =>setCategoryFilter(e.target.value)}
               style={{ padding: '0.75rem 0.9rem', borderRadius: '14px', border: '1.5px solid #cbd5e1', fontSize: '0.86rem', fontWeight: '800', background: '#fff', cursor: 'pointer' }}
             >
-              <option value="ALL">⚡ 전체 행동 유형</option>
-              <option value="auth">🔐 로그인 / 접속</option>
-              <option value="ai">🤖 AI 단어생성 / 번역 / 특강</option>
-              <option value="word">📚 단어장 / 사전 추가·삭제</option>
-              <option value="study">🎓 플래시카드 / 퀴즈 / 스펠링</option>
-              <option value="nav">🧭 메뉴 이동</option>
-              <option value="system">⚙️ 언어 변경 / 백업</option>
+              <option value="ALL">전체 행동 유형</option>
+              <option value="auth">로그인 / 접속</option>
+              <option value="ai">AI 단어생성 / 번역 / 특강</option>
+              <option value="word">단어장 / 사전 추가·삭제</option>
+              <option value="study">플래시카드 / 퀴즈 / 스펠링</option>
+              <option value="nav">메뉴 이동</option>
+              <option value="system">언어 변경 / 백업</option>
             </select>
 
             <select
               value={dateRangeFilter}
-              onChange={(e) => setDateRangeFilter(e.target.value)}
+              onChange={(e) =>setDateRangeFilter(e.target.value)}
               style={{ padding: '0.75rem 0.9rem', borderRadius: '14px', border: '1.5px solid #cbd5e1', fontSize: '0.86rem', fontWeight: '800', background: '#fff', cursor: 'pointer' }}
             >
-              <option value="ALL">📅 전체 기간</option>
+              <option value="ALL">전체 기간</option>
               <option value="TODAY">오늘 (24시간)</option>
               <option value="7D">최근 7일</option>
               <option value="30D">최근 30일</option>
@@ -687,7 +687,7 @@ const AdminStats = () => {
                 }}
                 style={{ padding: '0.72rem 0.95rem', borderRadius: '14px', border: 'none', background: '#fee2e2', color: '#dc2626', fontWeight: '800', fontSize: '0.84rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
               >
-                <X size={15} /> 필터 초기화
+                <X size={15} />필터 초기화
               </button>
             )}
           </div>
@@ -695,10 +695,10 @@ const AdminStats = () => {
           {selectedUserFilter && (
             <div style={{ marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: '14px', background: '#eff6ff', border: '1px solid #bfdbfe', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
               <span style={{ fontSize: '0.88rem', fontWeight: '800', color: '#1e40af' }}>
-                🔍 선택된 대상 집중 조회 중: <b>{selectedUserFilter}</b> (총 {filteredLogs.length.toLocaleString()}건의 시간순 행동)
+                 선택된 대상 집중 조회 중: <b>{selectedUserFilter}</b> (총 {filteredLogs.length.toLocaleString()}건의 시간순 행동)
               </span>
               <button
-                onClick={() => setSelectedUserFilter('')}
+                onClick={() =>setSelectedUserFilter('')}
                 style={{ background: '#2563eb', color: '#fff', border: 'none', borderRadius: '10px', padding: '4px 12px', fontSize: '0.8rem', fontWeight: '800', cursor: 'pointer' }}
               >
                 전체 사용자 보기
@@ -736,7 +736,7 @@ const AdminStats = () => {
 
                       <td style={{ padding: '0.85rem 0.8rem' }}>
                         <button
-                          onClick={() => setSelectedUserFilter(userTargetKey)}
+                          onClick={() =>setSelectedUserFilter(userTargetKey)}
                           title="클릭하면 이 사용자의 전체 행동을 모아봅니다"
                           style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer' }}
                         >
@@ -751,7 +751,7 @@ const AdminStats = () => {
 
                       <td style={{ padding: '0.85rem 0.8rem', whiteSpace: 'nowrap' }}>
                         <div style={{ fontWeight: '800', color: '#1e293b' }}>
-                          {log.flag || '🌐'} {log.country || '미확인'}
+                          {log.flag || ''} {log.country || '미확인'}
                         </div>
                         {(log.city || log.isp) && (
                           <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
@@ -762,7 +762,7 @@ const AdminStats = () => {
 
                       <td style={{ padding: '0.85rem 0.8rem', whiteSpace: 'nowrap' }}>
                         <code
-                          onClick={() => setSelectedUserFilter(log.ip)}
+                          onClick={() =>setSelectedUserFilter(log.ip)}
                           title="클릭하여 이 IP 활동만 필터링"
                           style={{ fontSize: '0.82rem', color: '#2563eb', background: '#eff6ff', padding: '4px 8px', borderRadius: '8px', fontWeight: '800', cursor: 'pointer' }}
                         >
@@ -778,9 +778,9 @@ const AdminStats = () => {
 
                       <td style={{ padding: '0.85rem 0.8rem', maxWidth: '380px', color: '#334155', fontWeight: '600', lineHeight: '1.45' }}>
                         <div>{log.detail || log.topic || '-'}</div>
-                        {(log.tokens_used > 0 || log.cost_usd > 0) && (
+                        {(log.tokens_used >0 || log.cost_usd >0) && (
                           <div style={{ fontSize: '0.75rem', color: '#7c3aed', fontWeight: '800', marginTop: '2px' }}>
-                            🪙 {Number(log.tokens_used || 0).toLocaleString()} T · ${Number(log.cost_usd || 0).toFixed(5)}
+                             {Number(log.tokens_used || 0).toLocaleString()} T · ${Number(log.cost_usd || 0).toFixed(5)}
                           </div>
                         )}
                       </td>
@@ -789,20 +789,20 @@ const AdminStats = () => {
                         <div>{log.device || '-'}</div>
                         {(log.user_lang || log.study_lang) && (
                           <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
-                            언어: {(log.user_lang || 'ko').toUpperCase()} ➔ {(log.study_lang || 'id').toUpperCase()}
+                            언어: {(log.user_lang || 'ko').toUpperCase()}  {(log.study_lang || 'id').toUpperCase()}
                           </div>
                         )}
                       </td>
 
                       <td style={{ padding: '0.85rem 0.8rem', whiteSpace: 'nowrap', fontSize: '0.75rem', fontWeight: '800' }}>
                         {log.source?.includes('pc') ? (
-                          <span style={{ color: '#059669' }}>🖥️ PC서버</span>
+                          <span style={{ color: '#059669' }}>PC서버</span>
                         ) : log.source?.includes('google') ? (
-                          <span style={{ color: '#2563eb' }}>📊 구글시트</span>
+                          <span style={{ color: '#2563eb' }}>구글시트</span>
                         ) : log.source === 'supabase' ? (
-                          <span style={{ color: '#7c3aed' }}>⚡ DB</span>
+                          <span style={{ color: '#7c3aed' }}>DB</span>
                         ) : (
-                          <span style={{ color: '#64748b' }}>💾 로컬</span>
+                          <span style={{ color: '#64748b' }}>로컬</span>
                         )}
                       </td>
                     </tr>
@@ -820,10 +820,10 @@ const AdminStats = () => {
             </table>
           </div>
 
-          {filteredLogs.length > visibleLimit && (
+          {filteredLogs.length >visibleLimit && (
             <div style={{ textAlign: 'center', marginTop: '1.2rem' }}>
               <button
-                onClick={() => setVisibleLimit((prev) => prev + 200)}
+                onClick={() =>setVisibleLimit((prev) =>prev + 200)}
                 style={{ padding: '0.75rem 1.8rem', borderRadius: '14px', border: '1.5px solid #cbd5e1', background: '#f8fafc', fontWeight: '800', color: '#334155', cursor: 'pointer' }}
               >
                 더 보기 ({visibleLimit.toLocaleString()} / {filteredLogs.length.toLocaleString()}건)
@@ -841,7 +841,7 @@ const AdminStats = () => {
           {/* 국가별 통계 */}
           <div style={{ background: '#fff', borderRadius: '26px', padding: '1.6rem', border: '1px solid #e2e8f0' }}>
             <h3 style={{ margin: '0 0 1.1rem', fontSize: '1.15rem', fontWeight: '900', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Globe size={20} color="#2563eb" /> 🌍 접속 국가별 로그인 및 활동 분포
+              <Globe size={20} color="#2563eb" />접속 국가별 로그인 및 활동 분포
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '0.9rem' }}>
               {analytics.countryList.map((c) => (
@@ -862,9 +862,9 @@ const AdminStats = () => {
                     </span>
                   </div>
                   <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: '700', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                    <span>👤 사용자 {c.users.size}명</span>
-                    <span>🔐 로그인 {c.logins}회</span>
-                    <span>🌐 IP {c.ips.size}개</span>
+                    <span>사용자 {c.users.size}명</span>
+                    <span>로그인 {c.logins}회</span>
+                    <span>IP {c.ips.size}개</span>
                   </div>
                   <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '6px' }}>최근 활동: {c.lastTime}</div>
                 </div>
@@ -875,7 +875,7 @@ const AdminStats = () => {
           {/* 사용자별 요약 테이블 */}
           <div style={{ background: '#fff', borderRadius: '26px', padding: '1.6rem', border: '1px solid #e2e8f0' }}>
             <h3 style={{ margin: '0 0 1.1rem', fontSize: '1.15rem', fontWeight: '900', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Users size={20} color="#059669" /> 👤 사용자별 접속 IP · 국가 · 로그인 시각 및 행동 요약
+              <Users size={20} color="#059669" />사용자별 접속 IP · 국가 · 로그인 시각 및 행동 요약
             </h3>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem', textAlign: 'left' }}>
@@ -906,7 +906,7 @@ const AdminStats = () => {
                         <code style={{ background: '#f0fdf4', color: '#059669', padding: '4px 8px', borderRadius: '8px', fontWeight: '800', fontSize: '0.82rem' }}>
                           {u.lastIp}
                         </code>
-                        {u.ips.size > 1 && (
+                        {u.ips.size >1 && (
                           <span style={{ marginLeft: '5px', fontSize: '0.73rem', color: '#94a3b8' }}>(외 {u.ips.size - 1}개)</span>
                         )}
                       </td>
@@ -933,7 +933,7 @@ const AdminStats = () => {
                           }}
                           style={{ padding: '0.5rem 0.9rem', background: '#2563eb', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: '800', fontSize: '0.8rem', cursor: 'pointer' }}
                         >
-                          🔍 전체 행동 보기 ({u.totalActions})
+                           전체 행동 보기 ({u.totalActions})
                         </button>
                       </td>
                     </tr>
@@ -954,7 +954,7 @@ const AdminStats = () => {
           <div style={{ background: '#fff', borderRadius: '26px', padding: '1.8rem', border: '2px solid #3b82f6' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '1rem' }}>
               <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: '900', color: '#1e3a8a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Server size={22} color="#2563eb" /> 1. 내 컴퓨터(PC) 무료 실시간 로그 백업 서버
+                <Server size={22} color="#2563eb" />1. 내 컴퓨터(PC) 무료 실시간 로그 백업 서버
               </h3>
               <span style={{
                 padding: '5px 12px',
@@ -965,21 +965,21 @@ const AdminStats = () => {
                 color: sourcesStatus.pcServer.connected ? '#15803d' : '#64748b'
               }}>
                 {sourcesStatus.pcServer.connected
-                  ? `🟢 연결됨 (${sourcesStatus.pcServer.url} · 총 ${sourcesStatus.pcServer.total.toLocaleString()}건 백업중)`
-                  : '⚪ 현재 미연결 (PC 서버 실행 시 자동 연결)'}
+                  ? `연결됨 (${sourcesStatus.pcServer.url} · 총 ${sourcesStatus.pcServer.total.toLocaleString()}건 백업중)`
+                  : '현재 미연결 (PC 서버 실행 시 자동 연결)'}
               </span>
             </div>
 
             <div style={{ background: '#eff6ff', padding: '1.1rem 1.3rem', borderRadius: '16px', marginBottom: '1.2rem', fontSize: '0.88rem', lineHeight: '1.65', color: '#1e3a8a', fontWeight: '600' }}>
-              <b>💡 유료 서버 비용 0원! 내 컴퓨터를 원클릭으로 로그 서버로 켜는 방법:</b>
+              <b>유료 서버 비용 0원! 내 컴퓨터를 원클릭으로 로그 서버로 켜는 방법:</b>
               <ol style={{ margin: '0.5rem 0 0', paddingLeft: '1.3rem' }}>
-                <li>내 컴퓨터의 프로젝트 폴더 안 <code>pc-log-server</code> 폴더로 이동합니다.</li>
-                <li><b><code>1_내PC_외부연결_로그서버_시작.bat</code></b> 파일을 더블클릭합니다.</li>
-                <li>공유기 포트포워딩 없이 무료 Cloudflare HTTPS 보안 주소가 생성되며, GitHub 채널을 통해 <b><code>indo-word-app.vercel.app</code>에 접속하는 전 세계 모든 사용자의 IP·국가·로그인 시간·활동 내역이 내 PC 하드디스크(<code>pc-log-server\logs</code> 폴더의 JSONL + 날짜별 엑셀 CSV)에 자동 백업</b>됩니다!</li>
+                <li>내 컴퓨터의 프로젝트 폴더 안 <code>pc-log-server</code>폴더로 이동합니다.</li>
+                <li><b><code>1_내PC_외부연결_로그서버_시작.bat</code></b>파일을 더블클릭합니다.</li>
+                <li>공유기 포트포워딩 없이 무료 Cloudflare HTTPS 보안 주소가 생성되며, GitHub 채널을 통해 <b><code>indo-word-app.vercel.app</code>에 접속하는 전 세계 모든 사용자의 IP·국가·로그인 시간·활동 내역이 내 PC 하드디스크(<code>pc-log-server\logs</code>폴더의 JSONL + 날짜별 엑셀 CSV)에 자동 백업</b>됩니다!</li>
               </ol>
               {discoveredInfo.discoveredPcUrl && (
                 <div style={{ marginTop: '0.7rem', padding: '0.55rem 0.8rem', background: '#fff', borderRadius: '10px', fontSize: '0.82rem' }}>
-                  🌐 현재 자동 감지된 내 PC 글로벌 터널 주소: <code>{discoveredInfo.discoveredPcUrl}</code>
+                   현재 자동 감지된 내 PC 글로벌 터널 주소: <code>{discoveredInfo.discoveredPcUrl}</code>
                 </div>
               )}
             </div>
@@ -992,7 +992,7 @@ const AdminStats = () => {
                 <input
                   type="text"
                   value={pcServerUrlInput}
-                  onChange={(e) => setPcServerUrlInput(e.target.value)}
+                  onChange={(e) =>setPcServerUrlInput(e.target.value)}
                   placeholder={discoveredInfo.discoveredPcUrl || '예: http://localhost:4000 또는 https://xxxx.trycloudflare.com'}
                   style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.88rem', fontWeight: '600' }}
                 />
@@ -1004,7 +1004,7 @@ const AdminStats = () => {
                 <input
                   type="text"
                   value={adminKeyInput}
-                  onChange={(e) => setAdminKeyInput(e.target.value)}
+                  onChange={(e) =>setAdminKeyInput(e.target.value)}
                   placeholder="기본값: inko-admin-2026"
                   style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.88rem', fontWeight: '700' }}
                 />
@@ -1016,7 +1016,7 @@ const AdminStats = () => {
                 onClick={handleTestPc}
                 style={{ padding: '0.75rem 1.2rem', borderRadius: '12px', border: '1.5px solid #2563eb', background: '#fff', color: '#2563eb', fontWeight: '800', fontSize: '0.86rem', cursor: 'pointer' }}
               >
-                🔌 내 PC 서버 연결 테스트
+                 내 PC 서버 연결 테스트
               </button>
               <a
                 href="http://localhost:4000"
@@ -1024,7 +1024,7 @@ const AdminStats = () => {
                 rel="noreferrer"
                 style={{ padding: '0.75rem 1.2rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#f8fafc', color: '#334155', fontWeight: '800', fontSize: '0.86rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               >
-                <ExternalLink size={15} /> 내 PC 로컬 서버 모니터 열기 (localhost:4000)
+                <ExternalLink size={15} />내 PC 로컬 서버 모니터 열기 (localhost:4000)
               </a>
             </div>
           </div>
@@ -1033,7 +1033,7 @@ const AdminStats = () => {
           <div style={{ background: '#fff', borderRadius: '26px', padding: '1.8rem', border: '2px solid #10b981' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '0.9rem' }}>
               <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: '900', color: '#065f46', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <FileSpreadsheet size={22} color="#10b981" /> 2. [내 PC가 꺼져 있을 때도 24시간 수집] 무료 Google 스프레드시트 서버
+                <FileSpreadsheet size={22} color="#10b981" />2. [내 PC가 꺼져 있을 때도 24시간 수집] 무료 Google 스프레드시트 서버
               </h3>
               <span style={{
                 padding: '5px 12px',
@@ -1043,13 +1043,13 @@ const AdminStats = () => {
                 background: sourcesStatus.googleSheets.connected ? '#dcfce7' : '#f1f5f9',
                 color: sourcesStatus.googleSheets.connected ? '#15803d' : '#64748b'
               }}>
-                {sourcesStatus.googleSheets.connected ? `🟢 24시간 수집 가동중 (${sourcesStatus.googleSheets.total}건)` : '⚪ 선택 설정'}
+                {sourcesStatus.googleSheets.connected ? `24시간 수집 가동중 (${sourcesStatus.googleSheets.total}건)` : '선택 설정'}
               </span>
             </div>
 
             <p style={{ margin: '0 0 1rem', fontSize: '0.88rem', color: '#475569', lineHeight: '1.6', fontWeight: '600' }}>
               내 컴퓨터를 꺼두는 밤/외출 시간에도 로그를 하나도 놓치지 않으려면, 무료 구글 스프레드시트 웹 앱 URL을 함께 등록해 두세요.
-              <b> 평소엔 구글 시트에 24시간 실시간 저장되고, 나중에 내 PC 서버를 켜면 자동으로 내 PC 하드디스크(CSV/JSONL)로도 전부 다운로드 백업</b>됩니다!
+              <b>평소엔 구글 시트에 24시간 실시간 저장되고, 나중에 내 PC 서버를 켜면 자동으로 내 PC 하드디스크(CSV/JSONL)로도 전부 다운로드 백업</b>됩니다!
             </p>
 
             <div style={{ marginBottom: '0.9rem' }}>
@@ -1059,7 +1059,7 @@ const AdminStats = () => {
               <input
                 type="text"
                 value={googleScriptUrlInput}
-                onChange={(e) => setGoogleScriptUrlInput(e.target.value)}
+                onChange={(e) =>setGoogleScriptUrlInput(e.target.value)}
                 placeholder="https://script.google.com/macros/s/......./exec"
                 style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', fontSize: '0.88rem', fontWeight: '600' }}
               />
@@ -1070,10 +1070,10 @@ const AdminStats = () => {
                 onClick={handleCopyAppsScript}
                 style={{ padding: '0.75rem 1.2rem', borderRadius: '12px', border: 'none', background: '#059669', color: '#fff', fontWeight: '800', fontSize: '0.86rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
               >
-                <Copy size={15} /> 📋 구글 무료 24시간 서버 코드 원클릭 복사
+                <Copy size={15} />구글 무료 24시간 서버 코드 원클릭 복사
               </button>
               <button
-                onClick={() => setShowAppsScriptGuide((prev) => !prev)}
+                onClick={() =>setShowAppsScriptGuide((prev) => !prev)}
                 style={{ padding: '0.75rem 1.2rem', borderRadius: '12px', border: '1.5px solid #10b981', background: '#ecfdf5', color: '#065f46', fontWeight: '800', fontSize: '0.86rem', cursor: 'pointer' }}
               >
                 {showAppsScriptGuide ? '▲ 1분 설치 방법 닫기' : '▼ 1분 설치 방법 보기'}
@@ -1082,20 +1082,20 @@ const AdminStats = () => {
                 onClick={handleTestGoogle}
                 style={{ padding: '0.75rem 1.2rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#fff', color: '#334155', fontWeight: '800', fontSize: '0.86rem', cursor: 'pointer' }}
               >
-                🔌 구글 시트 연결 테스트
+                 구글 시트 연결 테스트
               </button>
             </div>
 
             {showAppsScriptGuide && (
               <div style={{ background: '#f8fafc', padding: '1.1rem 1.3rem', borderRadius: '16px', border: '1px solid #cbd5e1', fontSize: '0.85rem', lineHeight: '1.7', color: '#334155' }}>
-                <b>📌 1분 설치 순서 (평생 100% 무료):</b>
+                <b>1분 설치 순서 (평생 100% 무료):</b>
                 <ol style={{ margin: '0.4rem 0 0.8rem', paddingLeft: '1.2rem' }}>
-                  <li>브라우저 주소창에 <a href="https://sheets.new" target="_blank" rel="noreferrer" style={{ color: '#2563eb', fontWeight: '800' }}>https://sheets.new</a> 를 입력해 새 구글 스프레드시트를 엽니다.</li>
-                  <li>상단 메뉴 <b>[확장 프로그램] ➔ [Apps Script]</b>를 클릭합니다.</li>
-                  <li>기존 코드를 지우고 위 <b>[구글 무료 24시간 서버 코드 원클릭 복사]</b> 버튼으로 복사한 코드를 붙여넣은 뒤 저장(Ctrl+S)합니다.</li>
-                  <li>우측 상단 <b>[배포] ➔ [새 배포]</b> 클릭 ➔ 유형(⚙️)에서 <b>[웹 앱]</b> 선택!</li>
-                  <li><b>다음 사용자 인증 정보로 실행: [나]</b>, <b>액세스 권한이 있는 사용자: [모든 사용자]</b>로 선택하고 <b>[배포]</b> 클릭!</li>
-                  <li>화면에 나온 <code>https://script.google.com/macros/s/.../exec</code> 주소를 위 입력칸에 붙여넣고 아래 <b>[설정 저장 및 즉시 동기화]</b>를 누르면 끝!</li>
+                  <li>브라우저 주소창에 <a href="https://sheets.new"target="_blank"rel="noreferrer"style={{ color: '#2563eb', fontWeight: '800' }}>https://sheets.new</a>를 입력해 새 구글 스프레드시트를 엽니다.</li>
+                  <li>상단 메뉴 <b>[확장 프로그램]  [Apps Script]</b>를 클릭합니다.</li>
+                  <li>기존 코드를 지우고 위 <b>[구글 무료 24시간 서버 코드 원클릭 복사]</b>버튼으로 복사한 코드를 붙여넣은 뒤 저장(Ctrl+S)합니다.</li>
+                  <li>우측 상단 <b>[배포]  [새 배포]</b>클릭  유형()에서 <b>[웹 앱]</b>선택!</li>
+                  <li><b>다음 사용자 인증 정보로 실행: [나]</b>, <b>액세스 권한이 있는 사용자: [모든 사용자]</b>로 선택하고 <b>[배포]</b>클릭!</li>
+                  <li>화면에 나온 <code>https://script.google.com/macros/s/.../exec</code>주소를 위 입력칸에 붙여넣고 아래 <b>[설정 저장 및 즉시 동기화]</b>를 누르면 끝!</li>
                 </ol>
               </div>
             )}
@@ -1112,7 +1112,7 @@ const AdminStats = () => {
               onClick={handleSaveServerSettings}
               style={{ padding: '1.05rem', borderRadius: '18px', border: 'none', background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', fontWeight: '900', fontSize: '1rem', cursor: 'pointer', boxShadow: '0 8px 20px rgba(37, 99, 235, 0.25)' }}
             >
-              💾 서버 연결 설정 저장 및 전체 로그 즉시 동기화
+               서버 연결 설정 저장 및 전체 로그 즉시 동기화
             </button>
           </div>
         </div>
@@ -1124,7 +1124,7 @@ const AdminStats = () => {
       {activeTab === 'backup' && (
         <div style={{ background: '#fff', borderRadius: '26px', padding: '1.8rem', border: '1px solid #e2e8f0' }}>
           <h3 style={{ margin: '0 0 0.6rem', fontSize: '1.2rem', fontWeight: '900', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <HardDrive size={22} color="#2563eb" /> 💾 사용자 접속 · 활동 로그 백업 및 복원 센터
+            <HardDrive size={22} color="#2563eb" />사용자 접속 · 활동 로그 백업 및 복원 센터
           </h3>
           <p style={{ margin: '0 0 1.5rem', color: '#64748b', fontSize: '0.9rem', fontWeight: '600' }}>
             수집된 모든 접속 국가·IP·로그인 시간 및 행동 로그(현재 통합 <b>{logs.length.toLocaleString()}건</b>)를 엑셀(CSV), JSON 파일, 또는 내 구글 드라이브에 언제든 영구 백업하고 복원할 수 있습니다.
@@ -1134,7 +1134,7 @@ const AdminStats = () => {
             {/* 엑셀 CSV 다운로드 */}
             <div style={{ padding: '1.3rem', borderRadius: '20px', border: '1.5px solid #bbf7d0', background: '#f0fdf4' }}>
               <div style={{ fontWeight: '900', color: '#166534', fontSize: '1rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <FileSpreadsheet size={19} /> 엑셀(CSV) 전체 백업
+                <FileSpreadsheet size={19} />엑셀(CSV) 전체 백업
               </div>
               <p style={{ fontSize: '0.82rem', color: '#15803d', margin: '0 0 1rem', lineHeight: '1.5' }}>
                 한글 깨짐 방지(UTF-8 BOM)가 적용되어 엑셀에서 즉시 열어 필터·정렬·보고서로 활용할 수 있습니다.
@@ -1145,14 +1145,14 @@ const AdminStats = () => {
                 }}
                 style={{ width: '100%', padding: '0.8rem', borderRadius: '12px', border: 'none', background: '#16a34a', color: '#fff', fontWeight: '900', cursor: 'pointer' }}
               >
-                📥 전체 로그 엑셀(CSV) 다운로드
+                 전체 로그 엑셀(CSV) 다운로드
               </button>
             </div>
 
             {/* JSON 백업 및 복원 */}
             <div style={{ padding: '1.3rem', borderRadius: '20px', border: '1.5px solid #bfdbfe', background: '#eff6ff' }}>
               <div style={{ fontWeight: '900', color: '#1e40af', fontSize: '1rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <FileJson size={19} /> JSON 원본 백업 & 복원
+                <FileJson size={19} />JSON 원본 백업 & 복원
               </div>
               <p style={{ fontSize: '0.82rem', color: '#1d4ed8', margin: '0 0 1rem', lineHeight: '1.5' }}>
                 전체 원본 로그 필드를 100% 보존하여 파일로 저장하거나 다른 PC/브라우저에서 다시 불러와 병합합니다.
@@ -1164,11 +1164,11 @@ const AdminStats = () => {
                   }}
                   style={{ flex: 1, padding: '0.8rem', borderRadius: '12px', border: 'none', background: '#2563eb', color: '#fff', fontWeight: '900', fontSize: '0.83rem', cursor: 'pointer' }}
                 >
-                  📦 JSON 저장
+                   JSON 저장
                 </button>
                 <label style={{ flex: 1, padding: '0.8rem', borderRadius: '12px', border: '1.5px solid #2563eb', background: '#fff', color: '#2563eb', fontWeight: '900', fontSize: '0.83rem', cursor: 'pointer', textAlign: 'center' }}>
-                  📂 JSON 복원
-                  <input type="file" accept=".json" onChange={handleImportJsonFile} style={{ display: 'none' }} />
+                   JSON 복원
+                  <input type="file"accept=".json"onChange={handleImportJsonFile} style={{ display: 'none' }} />
                 </label>
               </div>
             </div>
@@ -1176,7 +1176,7 @@ const AdminStats = () => {
             {/* 구글 드라이브 클라우드 백업/복원 */}
             <div style={{ padding: '1.3rem', borderRadius: '20px', border: '1.5px solid #ddd6fe', background: '#f5f3ff' }}>
               <div style={{ fontWeight: '900', color: '#5b21b6', fontSize: '1rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Cloud size={19} /> 구글 드라이브 클라우드 백업
+                <Cloud size={19} />구글 드라이브 클라우드 백업
               </div>
               <p style={{ fontSize: '0.82rem', color: '#6d28d9', margin: '0 0 1rem', lineHeight: '1.5' }}>
                 내 구글 드라이브(<code>{ACTIVITY_LOGS_BACKUP_FILE}</code>)에 모든 활동 로그를 백업하고 언제든 복원합니다.
@@ -1187,14 +1187,14 @@ const AdminStats = () => {
                   disabled={isDriveBusy}
                   style={{ flex: 1, padding: '0.8rem', borderRadius: '12px', border: 'none', background: '#7c3aed', color: '#fff', fontWeight: '900', fontSize: '0.83rem', cursor: 'pointer' }}
                 >
-                  ☁️ 드라이브 백업
+                   드라이브 백업
                 </button>
                 <button
                   onClick={handleDriveRestoreLogs}
                   disabled={isDriveBusy}
                   style={{ flex: 1, padding: '0.8rem', borderRadius: '12px', border: '1.5px solid #7c3aed', background: '#fff', color: '#7c3aed', fontWeight: '900', fontSize: '0.83rem', cursor: 'pointer' }}
                 >
-                  📥 드라이브 복원
+                   드라이브 복원
                 </button>
               </div>
             </div>
@@ -1210,14 +1210,14 @@ const AdminStats = () => {
               }}
               style={{ padding: '0.75rem 1.2rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#f8fafc', color: '#334155', fontWeight: '800', fontSize: '0.85rem', cursor: 'pointer' }}
             >
-              📤 미전송 대기 로그 즉시 서버로 전송 ({pendingCount}건)
+               미전송 대기 로그 즉시 서버로 전송 ({pendingCount}건)
             </button>
 
             <button
               onClick={handleSafeArchiveClear}
               style={{ padding: '0.75rem 1.2rem', borderRadius: '12px', border: '1px solid #fecdd3', background: '#fff1f2', color: '#e11d48', fontWeight: '800', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
             >
-              <Trash2 size={15} /> 아카이브 안전 보관 후 현재 로그 목록 비우기
+              <Trash2 size={15} />아카이브 안전 보관 후 현재 로그 목록 비우기
             </button>
           </div>
         </div>

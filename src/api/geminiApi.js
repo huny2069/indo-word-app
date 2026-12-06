@@ -9,7 +9,7 @@ const getLanguageSpecificRulesAndFields = (studyLang, nativeLangName, userLang) 
     specificRules = `
     - [영어 학습자 전용 규칙]:
       * **어근(root)은 오직 인도네시아어에만 존재합니다.** 영어 단어의 경우 root 필드는 반드시 빈 문자열("")로 설정하세요. 절대로 root에 값을 넣지 마세요!
-      * 대신 '어원(Etymology)'과 '뉘앙스(Nuance)' 정보를 ${nativeLangName}로 풍부하고 정확하게 제공하세요.
+      * 대신 '어원(Etymology)'과 '뉘앙스(Nuance)'정보를 ${nativeLangName}로 풍부하고 정확하게 제공하세요.
       * 해당 단어와 관련된 주요 '구동사(Phrasal Verbs)'나 '관용구(Idioms)'를 related 항목에 포함하세요.
       * **grammar_rule (문법 원리)**: 품사 변환 접미사(예: -tion, -ize, -ful, -ly), 불규칙 동사 과거형/과거분사형, 복수형 변칙 형태, 전치사 결합 패턴 등을 ${nativeLangName}로 명쾌하게 설명하세요.
       * 발음 기호(IPA)를 pronunciation에 반드시 포함하세요.`;
@@ -21,9 +21,9 @@ const getLanguageSpecificRulesAndFields = (studyLang, nativeLangName, userLang) 
   } else if (studyLang === 'id') {
     specificRules = `
     - [인도네시아어 학습자 전용 규칙]:
-      * 인도네시아어는 고유의 어근(Kata Dasar) 체계가 있으므로, 'root' 항목에 반드시 정확한 인도네시아어 어근(Kata Dasar)을 기재하세요. (단어 자체가 어근이라면 해당 어근을 그대로 기재)
+      * 인도네시아어는 고유의 어근(Kata Dasar) 체계가 있으므로, 'root'항목에 반드시 정확한 인도네시아어 어근(Kata Dasar)을 기재하세요. (단어 자체가 어근이라면 해당 어근을 그대로 기재)
       * **grammar_rule (문법 변화 원리 - 매우 중요!)**:
-        어떤 문법 규칙/접사(meN-, ber-, di-, peN-, ter-, -kan, -i, ke-...-an 등)에 의해 어근에서 무엇과 무엇이 추가/변환/삭제(예: k/p/t/s 탈락 변환, r 탈락 등)되어 어떤 품사와 의미로 바뀌었는지 단계별 파생 메커니즘을 학생이 무릎을 탁 치며 이해할 수 있게 **${nativeLangName}**로 명쾌하고 깊이 있게 설명하세요. (단순 '접사 결합' 같은 1줄 성의 없는 요약 절대 금지!)
+        어떤 문법 규칙/접사(meN-, ber-, di-, peN-, ter-, -kan, -i, ke-...-an 등)에 의해 어근에서 무엇과 무엇이 추가/변환/삭제(예: k/p/t/s 탈락 변환, r 탈락 등)되어 어떤 품사와 의미로 바뀌었는지 단계별 파생 메커니즘을 학생이 무릎을 탁 치며 이해할 수 있게 **${nativeLangName}**로 명쾌하고 깊이 있게 설명하세요. (단순 '접사 결합'같은 1줄 성의 없는 요약 절대 금지!)
       * 발음 기호(pronunciation)를 가이드로 적어주세요.`;
     specificFields = `
     "root": "인도네시아어 순수 어근(Kata Dasar) - 필수",
@@ -32,7 +32,7 @@ const getLanguageSpecificRulesAndFields = (studyLang, nativeLangName, userLang) 
     specificRules = `
     - [한국어 학습자 전용 규칙]:
       * **어근(root)은 오직 인도네시아어에만 존재합니다.** 한국어 단어의 경우 root 필드는 반드시 빈 문자열("")로 설정하세요. 절대로 root에 값을 넣지 마세요!
-      * 한국어 '높임말(Honorifics)' 구분(존댓말/반말 형태)과 '한자어(Hanja)' 정보(한자 표기 및 각 글자 뜻)를 ${nativeLangName}로 상세히 제공하세요.
+      * 한국어 '높임말(Honorifics)'구분(존댓말/반말 형태)과 '한자어(Hanja)'정보(한자 표기 및 각 글자 뜻)를 ${nativeLangName}로 상세히 제공하세요.
       * **grammar_rule (문법 변화 원리 - 매우 중요!)**:
         받침(Batchim) 유무에 따른 조사 결합(이/가, 을/를, 은/는, 과/와, 으로/로 등) 및 동사/형용사 어미 활용 원리(아/어, (으)시, 았/었, (으)ㄹ 수 있다 등)를 학생이 한눈에 이해할 수 있도록 **${nativeLangName}**로 명쾌하고 상세하게 설명하세요.
       * 상황별 종결어미의 차이를 context와 caution에 적어주세요.`;
@@ -48,7 +48,7 @@ const getLanguageSpecificRulesAndFields = (studyLang, nativeLangName, userLang) 
 export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.8-flash', excludeWords = [], userLang = 'ko', studyLang = 'id', email = null) => {
   const cleanKey = apiKey ? apiKey.trim() : '';
   if (!cleanKey) throw new Error('API 키가 설정되지 않았습니다. 설정 탭에서 Gemini API 키를 입력해주세요.');
-  if (count <= 0 || count > 30) throw new Error('단어 개수는 1에서 30 사이여야 합니다.');
+  if (count <= 0 || count >30) throw new Error('단어 개수는 1에서 30 사이여야 합니다.');
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${cleanKey}`;
 
@@ -66,7 +66,7 @@ export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.
   사용자가 요청한 주제 "${topic}"에 관련된 필수 핵심 ${targetLangName} 단어 ${batchCount}개를 생성해주세요.
   어느 단어 하나도 요약하거나 축약하지 말고 모든 필드를 100% 충실하고 깊이 있게 작성하세요.
 
-  [⚠️ 언어 작성 절대 원칙 - 100% 엄격 준수]
+  [ 언어 작성 절대 원칙 - 100% 엄격 준수]
   학습자의 모국어(User Native Language): **${nativeLangName}**
   학습 대상 언어(Target Study Language): **${targetLangName}**
   * word, example_formal, example_casual 3가지 필드(타겟 학습 언어)를 제외한
@@ -89,7 +89,7 @@ export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.
   - **grammar_rule (핵심 문법)**:
     ${targetLangName}의 문법 결합, 접사 변형 파생 메커니즘(인도네시아어의 경우 k/p/t/s 탈락 규칙 등, 한국어의 경우 받침에 따른 조사/어미 활용 등)을 반드시 **${nativeLangName}**로 상세하고 깊이 있게 설명하세요.
   - **synonym (동의어)** & **antonym (반의어)**:
-    단순 단어만 적지 말고 반드시 '단어 (뜻)' 형식으로 ${nativeLangName} 뜻까지 함께 적으세요 (예: "pintar (똑똑한, 영리한)"). 반대되는 단어나 동의어가 마땅치 않은 경우 빈 문자열("")로 두세요.
+    단순 단어만 적지 말고 반드시 '단어 (뜻)'형식으로 ${nativeLangName} 뜻까지 함께 적으세요 (예: "pintar (똑똑한, 영리한)"). 반대되는 단어나 동의어가 마땅치 않은 경우 빈 문자열("")로 두세요.
   - **context (상황 및 분위기)**:
     대화 중 어떠한 상황(비즈니스, 일상 대화, 쇼핑, 친구 사이 등)에 어울리며 분위기(정중함, 격식, 친근함 등)는 어떠하고, 실제 원어민이 어떤 맥락에서 쓰는 것이 가장 적절한지 반드시 **${nativeLangName}**로 생생하게 설명하세요.
   - **caution (주의할 점)**:
@@ -98,9 +98,9 @@ export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.
     1타 강사의 머리에 쏙쏙 들어오는 연상 암기 비법, 실전 회화 꿀팁을 반드시 **${nativeLangName}**로 적으세요.
   - **word_breakdown (단어별 개별 분리 전수 분석 - 절대 문장 전체를 하나로 묶지 마세요!)**:
     격식체 예문(example_formal)과 구어체 예문(example_casual)에 등장하는 모든 낱단어(어절)를 공백 단위로 1단어씩 완전히 쪼개어 각각의 뜻을 배열에 담으세요.
-    ⚠️ [절대 주의 / 금지사항] 문장 전체나 여러 단어를 통째로 묶어서 하나로 넣지 마세요! 무조건 공백 기준 1단어(1어절) 단위로 분리해야 합니다.
+     [절대 주의 / 금지사항] 문장 전체나 여러 단어를 통째로 묶어서 하나로 넣지 마세요! 무조건 공백 기준 1단어(1어절) 단위로 분리해야 합니다.
     [작성 예시]:
-    - ❌ 절대 금지: [{"word": "저녁 식사 후에 공원에서 산책합니다.", "meaning": "..."}] (문장 전체 묶음 금지!)
+    -  절대 금지: [{"word": "저녁 식사 후에 공원에서 산책합니다.", "meaning": "..."}] (문장 전체 묶음 금지!)
     - ⭕ 올바른 작성:
       [
         {"word": "저녁", "meaning": "${nativeLangName} 뜻"},
@@ -109,7 +109,7 @@ export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.
         {"word": "공원에서", "meaning": "${nativeLangName} 뜻"},
         {"word": "산책합니다", "meaning": "${nativeLangName} 뜻"}
       ]
-    ⚠️ meaning은 반드시 100% **${nativeLangName}**로 작성해야 합니다!
+     meaning은 반드시 100% **${nativeLangName}**로 작성해야 합니다!
 
   [각 요소의 JSON 구조]
   {
@@ -122,8 +122,8 @@ export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.
     "example_formal_kr": "위 격식체 예문의 ${nativeLangName} 번역 (반드시 ${nativeLangName}로 작성)",
     "example_casual": "${targetLangName} 비격식체/구어체 예문",
     "example_casual_kr": "위 구어체 예문의 ${nativeLangName} 번역 (반드시 ${nativeLangName}로 작성)",
-    "antonym": "반대어 ('단어 (뜻)' 형식, 뜻은 ${nativeLangName}로 작성, 없을 시 빈 문자열)",
-    "synonym": "유사어 ('단어 (뜻)' 형식, 뜻은 ${nativeLangName}로 작성, 없을 시 빈 문자열)",
+    "antonym": "반대어 ('단어 (뜻)'형식, 뜻은 ${nativeLangName}로 작성, 없을 시 빈 문자열)",
+    "synonym": "유사어 ('단어 (뜻)'형식, 뜻은 ${nativeLangName}로 작성, 없을 시 빈 문자열)",
     "context": "단어가 쓰이는 구체적인 상황, 분위기, 적절한 활용 맥락 상세 설명 (반드시 ${nativeLangName}로 작성)",
     "caution": "발음/철자 혼동, 뉘앙스, 사용 시 주의점 상세 설명 (반드시 ${nativeLangName}로 작성)",
     "related": "1타 강사의 암기 비법 및 실전 활용 팁 (반드시 ${nativeLangName}로 작성)",
@@ -131,7 +131,7 @@ export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.
     "word_breakdown": [{"word": "예문 속 단어/어절", "meaning": "${nativeLangName} 뜻"}]
   }
 
-  ${currentExcludeList.length > 0 ? `제외할 단어 목록(중복 방지): [${currentExcludeList.join(', ')}]` : ''}
+  ${currentExcludeList.length >0 ? `제외할 단어 목록(중복 방지): [${currentExcludeList.join(', ')}]` : ''}
   `;
 
   // 토큰 초과 및 응답 압축 방지를 위해 1회 최대 5단어씩 정밀 분할 생성(Micro-Batching)
@@ -178,7 +178,7 @@ export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.
 
         const parsed = safeParseJSON(textContent);
         const items = Array.isArray(parsed) ? parsed : [parsed];
-        if (items.length > 0) {
+        if (items.length >0) {
           batchItems = items;
           break;
         }
@@ -186,13 +186,13 @@ export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.
         lastError = err;
         console.warn(`[단어생성 배치] ${attempt}회차 시도 중 오류, 재시도 대기:`, err.message);
         if (attempt < 2) {
-          await new Promise(r => setTimeout(r, 800));
+          await new Promise(r =>setTimeout(r, 800));
         }
       }
     }
 
     if (!batchItems || batchItems.length === 0) {
-      if (allEnrichedWords.length > 0) break;
+      if (allEnrichedWords.length >0) break;
       console.error("Gemini API generateWords Error:", lastError);
       throw lastError || new Error("AI 단어 생성에 실패했습니다.");
     }
@@ -215,7 +215,7 @@ export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.
   }
 
   // 사용량 트래킹 (내부 통계 동기화)
-  if (accumulatedUsage.totalTokenCount > 0) {
+  if (accumulatedUsage.totalTokenCount >0) {
     const prevTokens = parseInt(localStorage.getItem('total_gemini_tokens') || '0', 10);
     localStorage.setItem('total_gemini_tokens', (prevTokens + accumulatedUsage.totalTokenCount).toString());
 
@@ -268,7 +268,7 @@ export const safeParseJSON = (rawText) => {
     endIdx = clean.lastIndexOf(']');
   }
 
-  if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+  if (startIdx !== -1 && endIdx !== -1 && endIdx >startIdx) {
     clean = clean.substring(startIdx, endIdx + 1);
   }
 
@@ -355,12 +355,12 @@ export const normalizeAndEnrichWordBreakdown = (item, studyLang = 'id', userLang
     item.root = '';
   }
 
-  // 동의어/반의어 '없음', 'none', 'n/a', '-' 등인 경우 빈 문자열 처리
+  // 동의어/반의어 '없음', 'none', 'n/a', '-'등인 경우 빈 문자열 처리
   if (item.synonym && /^(없음|none|n\/a|-|tidak ada)$/i.test(item.synonym.trim())) item.synonym = '';
   if (item.antonym && /^(없음|none|n\/a|-|tidak ada)$/i.test(item.antonym.trim())) item.antonym = '';
 
   const clean = (str) => (str || '').replace(/[.,!?()[\]{}"'/-]/g, '').toLowerCase().trim();
-  const existingKeys = new Set(breakdown.map(b => clean(b.word)).filter(Boolean));
+  const existingKeys = new Set(breakdown.map(b =>clean(b.word)).filter(Boolean));
 
   // 예문에서 토큰 추출하여 누락된 토큰 보완 (마우스 호버/클릭 시 누락 방지)
   const sentences = [item.example_formal, item.example_casual].filter(Boolean);
@@ -368,7 +368,7 @@ export const normalizeAndEnrichWordBreakdown = (item, studyLang = 'id', userLang
     const tokens = sentence.split(/\s+/);
     tokens.forEach(t => {
       const c = clean(t);
-      if (c && c.length > 0 && !existingKeys.has(c)) {
+      if (c && c.length >0 && !existingKeys.has(c)) {
         if (clean(item.word) === c || (c.length >= 2 && c.startsWith(clean(item.word)))) {
           breakdown.push({ word: t.replace(/[.,!?()[\]{}"'/-]/g, ''), meaning: item.meaning });
           existingKeys.add(c);
@@ -413,7 +413,7 @@ export const regenerateWordData = async (wordObj, apiKey, modelName = 'gemini-3.
   당신은 ${nativeLangName} 사용자를 대상으로 하는 ${targetLangName} 교육계의 최고 권위 **'1타 스타 강사'**입니다.
   다음 주어진 단어 "${targetWord}" (기존 뜻 참고: "${safeMeaning}")에 대해 모든 학습 데이터를 100% 완벽하고 올바르게 **재생성**해주세요.
 
-  [⚠️ 언어 작성 절대 원칙 - 100% 엄격 준수]
+  [ 언어 작성 절대 원칙 - 100% 엄격 준수]
   학습자의 모국어(User Native Language): **${nativeLangName}**
   학습 대상 언어(Target Study Language): **${targetLangName}**
   * word, example_formal, example_casual 3가지 필드(타겟 학습 언어)를 제외한
@@ -436,7 +436,7 @@ export const regenerateWordData = async (wordObj, apiKey, modelName = 'gemini-3.
   - **grammar_rule (핵심 문법)**:
     ${targetLangName}의 문법 결합, 접사 변형 파생 메커니즘(인도네시아어의 경우 k/p/t/s 탈락 규칙 등, 한국어의 경우 받침에 따른 조사/어미 활용 등)을 반드시 **${nativeLangName}**로 상세하고 깊이 있게 설명하세요.
   - **synonym (동의어)** & **antonym (반의어)**:
-    단순 단어만 적지 말고 반드시 '단어 (뜻)' 형식으로 ${nativeLangName} 뜻까지 함께 적으세요 (예: "pintar (똑똑한, 영리한)"). 반대되는 단어나 동의어가 마땅치 않은 경우 빈 문자열("")로 두세요.
+    단순 단어만 적지 말고 반드시 '단어 (뜻)'형식으로 ${nativeLangName} 뜻까지 함께 적으세요 (예: "pintar (똑똑한, 영리한)"). 반대되는 단어나 동의어가 마땅치 않은 경우 빈 문자열("")로 두세요.
   - **context (상황 및 분위기)**:
     대화 중 어떠한 상황(비즈니스, 일상 대화, 쇼핑, 친구 사이 등)에 어울리며 분위기(정중함, 격식, 친근함 등)는 어떠하고, 실제 원어민이 어떤 맥락에서 쓰는 것이 가장 적절한지 반드시 **${nativeLangName}**로 생생하게 설명하세요.
   - **caution (주의할 점)**:
@@ -445,9 +445,9 @@ export const regenerateWordData = async (wordObj, apiKey, modelName = 'gemini-3.
     1타 강사의 머리에 쏙쏙 들어오는 연상 암기 비법, 실전 회화 꿀팁을 반드시 **${nativeLangName}**로 적으세요.
   - **word_breakdown (단어별 개별 분리 전수 분석 - 절대 문장 전체를 하나로 묶지 마세요!)**:
     격식체 예문(example_formal)과 구어체 예문(example_casual)에 등장하는 모든 낱단어(어절)를 공백 단위로 1단어씩 완전히 쪼개어 각각의 뜻을 배열에 담으세요.
-    ⚠️ [절대 주의 / 금지사항] 문장 전체나 여러 단어를 통째로 묶어서 하나로 넣지 마세요! 무조건 공백 기준 1단어(1어절) 단위로 분리해야 합니다.
+     [절대 주의 / 금지사항] 문장 전체나 여러 단어를 통째로 묶어서 하나로 넣지 마세요! 무조건 공백 기준 1단어(1어절) 단위로 분리해야 합니다.
     [작성 예시]:
-    - ❌ 절대 금지: [{"word": "저녁 식사 후에 공원에서 산책합니다.", "meaning": "..."}] (문장 전체 묶음 금지!)
+    -  절대 금지: [{"word": "저녁 식사 후에 공원에서 산책합니다.", "meaning": "..."}] (문장 전체 묶음 금지!)
     - ⭕ 올바른 작성:
       [
         {"word": "저녁", "meaning": "${nativeLangName} 뜻"},
@@ -456,7 +456,7 @@ export const regenerateWordData = async (wordObj, apiKey, modelName = 'gemini-3.
         {"word": "공원에서", "meaning": "${nativeLangName} 뜻"},
         {"word": "산책합니다", "meaning": "${nativeLangName} 뜻"}
       ]
-    ⚠️ meaning은 반드시 100% **${nativeLangName}**로 작성해야 합니다!
+     meaning은 반드시 100% **${nativeLangName}**로 작성해야 합니다!
 
   [JSON 응답 스키마]
   {
@@ -468,8 +468,8 @@ export const regenerateWordData = async (wordObj, apiKey, modelName = 'gemini-3.
     "example_formal_kr": "위 격식체 예문의 ${nativeLangName} 번역 (반드시 ${nativeLangName}로 작성)",
     "example_casual": "${targetLangName} 비격식체/구어체 예문",
     "example_casual_kr": "위 구어체 예문의 ${nativeLangName} 번역 (반드시 ${nativeLangName}로 작성)",
-    "antonym": "반대어 ('단어 (뜻)' 형식, 뜻은 ${nativeLangName}로 작성, 없을 시 빈 문자열)",
-    "synonym": "유사어 ('단어 (뜻)' 형식, 뜻은 ${nativeLangName}로 작성, 없을 시 빈 문자열)",
+    "antonym": "반대어 ('단어 (뜻)'형식, 뜻은 ${nativeLangName}로 작성, 없을 시 빈 문자열)",
+    "synonym": "유사어 ('단어 (뜻)'형식, 뜻은 ${nativeLangName}로 작성, 없을 시 빈 문자열)",
     "context": "단어가 쓰이는 구체적인 상황, 분위기, 적절한 활용 맥락 상세 설명 (반드시 ${nativeLangName}로 작성)",
     "caution": "발음/철자 혼동, 뉘앙스, 사용 시 주의점 상세 설명 (반드시 ${nativeLangName}로 작성)",
     "related": "1타 강사의 암기 비법 및 실전 활용 팁 (반드시 ${nativeLangName}로 작성)",
@@ -521,7 +521,7 @@ export const regenerateWordData = async (wordObj, apiKey, modelName = 'gemini-3.
       lastError = error;
       console.warn(`[재생성] "${targetWord}" ${attempt}회차 시도 중 오류 발생, 재시도 대기:`, error.message);
       if (attempt < 2) {
-        await new Promise(res => setTimeout(res, 800)); // 0.8초 대기 후 재시도
+        await new Promise(res =>setTimeout(res, 800)); // 0.8초 대기 후 재시도
       }
     }
   }
@@ -543,8 +543,8 @@ export const CURATED_MODELS = [
     name: 'Gemini 4 Hydrogen',
     shortDesc: 'Balanced, efficient Gemini 4 model for multimodal tasks',
     googleDescription: 'A balanced, highly efficient Gemini 4 model suited for general multimodal tasks and fast iteration.',
-    speed: '🚀 매우 빠름', speed_key: 'very_fast',
-    tokens: '📉 낮음', tokens_key: 'low'
+    speed: '매우 빠름', speed_key: 'very_fast',
+    tokens: '낮음', tokens_key: 'low'
   },
   {
     id: 'gemini-4-neon',
@@ -552,8 +552,8 @@ export const CURATED_MODELS = [
     name: 'Gemini 4 Neon',
     shortDesc: 'High-speed, deep analytical workflows and multi-step execution',
     googleDescription: 'Optimized for high-speed, deep analytical workflows and complex multi-step execution.',
-    speed: '⚡ 빠름', speed_key: 'fast',
-    tokens: '⚖️ 보통', tokens_key: 'normal'
+    speed: '빠름', speed_key: 'fast',
+    tokens: '보통', tokens_key: 'normal'
   },
   {
     id: 'gemini-4-carbon',
@@ -561,8 +561,8 @@ export const CURATED_MODELS = [
     name: 'Gemini 4 Carbon',
     shortDesc: 'Highest-tier reasoning model for complex tasks',
     googleDescription: 'Google\'s highest-tier reasoning model built for complex engineering, advanced reasoning, and deep analysis.',
-    speed: '🐢 느림', speed_key: 'slow',
-    tokens: '💎 높음', tokens_key: 'high'
+    speed: '느림', speed_key: 'slow',
+    tokens: '높음', tokens_key: 'high'
   },
   {
     id: 'gemini-3.8-flash',
@@ -570,8 +570,8 @@ export const CURATED_MODELS = [
     name: 'Gemini 3.8 Flash',
     shortDesc: 'Cost-effective, high-speed model with adjustable thinking',
     googleDescription: 'A cost-effective, high-speed workhorse model featuring adjustable thinking capabilities to balance latency, reasoning depth, and price.',
-    speed: '🚀 매우 빠름', speed_key: 'very_fast',
-    tokens: '📉 낮음', tokens_key: 'low'
+    speed: '매우 빠름', speed_key: 'very_fast',
+    tokens: '낮음', tokens_key: 'low'
   },
   {
     id: 'gemini-3.6-flash',
@@ -579,8 +579,8 @@ export const CURATED_MODELS = [
     name: 'Gemini 3.6 Flash',
     shortDesc: 'Stable Flash tier option for everyday multimodal workloads',
     googleDescription: 'Stable Flash tier option for everyday multimodal workloads.',
-    speed: '⚡ 빠름', speed_key: 'fast',
-    tokens: '📉 낮음', tokens_key: 'low'
+    speed: '빠름', speed_key: 'fast',
+    tokens: '낮음', tokens_key: 'low'
   }
 ];
 
@@ -603,7 +603,7 @@ export const isDeprecatedOrUnsupportedModel = (modelId, description = '') => {
     'bison', 'robotics', 'live', 'transcribe', 'decision',
     'gecko', 'nano-banana', 'image-generation'
   ];
-  if (blacklist.some(term => id.includes(term))) return true;
+  if (blacklist.some(term =>id.includes(term))) return true;
 
   // 구글 API 설명에 해당 모델 자체의 폐기/지원 중단이 명시된 경우 제외
   const desc = (description || '').trim();
@@ -671,7 +671,7 @@ const extractShortPromo = (description) => {
   if (!description) return '';
   const cleaned = description.replace(/\s+/g, ' ').trim();
   const firstSentence = cleaned.split(/(?<=[.!?])\s+/)[0] || cleaned;
-  return firstSentence.length > 75 ? `${firstSentence.slice(0, 72)}...` : firstSentence;
+  return firstSentence.length >75 ? `${firstSentence.slice(0, 72)}...` : firstSentence;
 };
 
 /**
@@ -735,7 +735,7 @@ export const fetchGeminiModels = async (apiKey) => {
       const isLite = lowerId.includes('lite') || lowerId.includes('8b');
       const isFast = lowerId.includes('flash') || lowerId.includes('hydrogen') || lowerId.includes('neon');
 
-      const cleanName = m.displayName || id.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
+      const cleanName = m.displayName || id.split('-').map(p =>p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
       const googleDescription = (m.description || '').trim();
       const shortDesc = extractShortPromo(googleDescription);
 
@@ -746,9 +746,9 @@ export const fetchGeminiModels = async (apiKey) => {
         displayName: cleanName,
         shortDesc,
         googleDescription,
-        speed: isPro ? '🐢 느림' : isLite ? '🚀 매우 빠름' : isFast ? '⚡ 빠름' : '⚡ 표준',
+        speed: isPro ? '느림' : isLite ? '매우 빠름' : isFast ? '빠름' : '표준',
         speed_key: isPro ? 'slow' : isLite ? 'very_fast' : 'fast',
-        tokens: isPro ? '💎 높음' : isLite ? '📉 매우 낮음' : '📉 낮음',
+        tokens: isPro ? '높음' : isLite ? '매우 낮음' : '낮음',
         tokens_key: isPro ? 'high' : isLite ? 'very_low' : 'low',
         inputTokenLimit: m.inputTokenLimit,
         outputTokenLimit: m.outputTokenLimit
@@ -785,9 +785,9 @@ export const generateWordLecture = async (wordData, apiKey, modelName = 'gemini-
   
   [중요 지침]
   1. **이모지 사용 절대 금지**: 대본의 어느 곳에도 이모지(Emoji)를 넣지 마세요.
-  2. **특수기호 사용 주의**: TTS(음성 합성) 엔진이 읽을 것을 고려하여 '~', '?', '!' 등의 특수기호 남발을 자제하세요.
-     특히 '~하다', '~에 가다' 같은 표현을 쓸 때 기호 '~'를 쓰지 말고, 문맥에 맞게 '무엇무엇을 하다', '어디어디에 가다', '누구누구와' 처럼 글자 그대로 자연스럽게 풀어서 작성하세요. (TTS가 '물결표'라고 어색하게 읽는 것을 방지하기 위함입니다)
-  3. 설명이나 예문 중에 나타나는 ${targetLangName} 단어나 문장은 발음 구분을 위해 반드시 <target>단어</target> 태그로 감싸서 응답하세요. 
+  2. **특수기호 사용 주의**: TTS(음성 합성) 엔진이 읽을 것을 고려하여 '~', '?', '!'등의 특수기호 남발을 자제하세요.
+     특히 '~하다', '~에 가다'같은 표현을 쓸 때 기호 '~'를 쓰지 말고, 문맥에 맞게 '무엇무엇을 하다', '어디어디에 가다', '누구누구와'처럼 글자 그대로 자연스럽게 풀어서 작성하세요. (TTS가 '물결표'라고 어색하게 읽는 것을 방지하기 위함입니다)
+  3. 설명이나 예문 중에 나타나는 ${targetLangName} 단어나 문장은 발음 구분을 위해 반드시 <target>단어</target>태그로 감싸서 응답하세요. 
   예시: "<target>hampir</target>만 써도 거의 무엇무엇을 할 뻔했다는 뜻이 되지만, 뒤에 <target>saja</target>를 붙이면..."
   
   반드시 다음 형식의 JSON 배열로 반환해야 합니다. 배열 안에는 객체들이 들어가야 하며 마크다운 백틱(\`\`\`)을 쓰지 마세요:
@@ -888,7 +888,7 @@ export const translateText = async (text, fromLang, toLang, apiKey, modelName = 
   [핵심 지침]
   1. ${styleInstruction}
   2. 인도네시아어와 한국어 번역 시 조사, 어근(Kata Dasar), 접사(Affix)의 결합 논리를 원어민 수준으로 매끄럽게 녹여내세요.
-  3. 다른 부연 설명, 해석, 서론, 결론, 혹은 마크다운 백틱(\`\`\`) 등은 절대로 출력하지 마십시오. 오직 '번역된 최종 문장' 그 자체만 단 한 단어도 덧붙이지 말고 반환하십시오.
+  3. 다른 부연 설명, 해석, 서론, 결론, 혹은 마크다운 백틱(\`\`\`) 등은 절대로 출력하지 마십시오. 오직 '번역된 최종 문장'그 자체만 단 한 단어도 덧붙이지 말고 반환하십시오.
   
   텍스트: "${text}"
   `;
@@ -951,7 +951,7 @@ export const translateText = async (text, fromLang, toLang, apiKey, modelName = 
 
   } catch (error) {
     if (error.name === 'AbortError') {
-      console.log(`[Translate-API] ⚡ 이전 중복 요청 취소 완료: "${text.substring(0, 10)}..."`);
+      console.log(`[Translate-API]  이전 중복 요청 취소 완료: "${text.substring(0, 10)}..."`);
       return null;
     }
     console.error("translateText Error:", error);

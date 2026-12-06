@@ -45,7 +45,7 @@ const Settings = () => {
       setUsageStats(e.detail?.stats || getTokenUsageStats());
     };
     window.addEventListener('token_usage_updated', handleStatsUpdate);
-    return () => window.removeEventListener('token_usage_updated', handleStatsUpdate);
+    return () =>window.removeEventListener('token_usage_updated', handleStatsUpdate);
   }, []);
 
   const handleToggleTokenCost = (checked) => {
@@ -55,14 +55,14 @@ const Settings = () => {
 
   const handleResetTokenStats = () => {
     const confirmMsg = userLang === 'id'
-      ? '🪙 Apakah Anda yakin ingin mengatur ulang semua statistik penggunaan token dan biaya ke 0?'
+      ? 'Apakah Anda yakin ingin mengatur ulang semua statistik penggunaan token dan biaya ke 0?'
       : userLang === 'en'
-        ? '🪙 Are you sure you want to reset all cumulative token usage and cost statistics to 0?'
-        : '🪙 지금까지 누적된 모든 토큰 사용량과 요금 통계를 0으로 초기화하시겠습니까?';
+        ? 'Are you sure you want to reset all cumulative token usage and cost statistics to 0?'
+        : '지금까지 누적된 모든 토큰 사용량과 요금 통계를 0으로 초기화하시겠습니까?';
     if (window.confirm(confirmMsg)) {
       resetTokenUsageStats();
       setUsageStats(getTokenUsageStats());
-      alert(userLang === 'id' ? '✅ Statistik token dan biaya telah diatur ulang.' : userLang === 'en' ? '✅ Cumulative token and cost statistics have been reset.' : '✅ 누적 토큰 및 요금 통계가 깨끗하게 초기화되었습니다.');
+      alert(userLang === 'id' ? 'Statistik token dan biaya telah diatur ulang.' : userLang === 'en' ? 'Cumulative token and cost statistics have been reset.' : '누적 토큰 및 요금 통계가 깨끗하게 초기화되었습니다.');
     }
   };
 
@@ -81,9 +81,9 @@ const Settings = () => {
   const [gcpAccessToken, setGcpAccessToken] = useState(localStorage.getItem('gcp_access_token') || '');
   const [userEmail, setUserEmail] = useState(localStorage.getItem('user_email') || '');
   
-  const idVoices = React.useMemo(() => googleVoiceList.filter(v => v.languageCodes.some(lc => lc.startsWith('id'))), [googleVoiceList]);
-  const krVoices = React.useMemo(() => googleVoiceList.filter(v => v.languageCodes.some(lc => lc.startsWith('ko'))), [googleVoiceList]);
-  const enVoices = React.useMemo(() => googleVoiceList.filter(v => v.languageCodes.some(lc => lc.startsWith('en'))), [googleVoiceList]);
+  const idVoices = React.useMemo(() =>googleVoiceList.filter(v =>v.languageCodes.some(lc =>lc.startsWith('id'))), [googleVoiceList]);
+  const krVoices = React.useMemo(() =>googleVoiceList.filter(v =>v.languageCodes.some(lc =>lc.startsWith('ko'))), [googleVoiceList]);
+  const enVoices = React.useMemo(() =>googleVoiceList.filter(v =>v.languageCodes.some(lc =>lc.startsWith('en'))), [googleVoiceList]);
 
   // 모델 ID를 translations.js 키 규격(예: 3_8_flash)으로 정규화하는 헬퍼
   const normalizeModelKey = (modelId) => {
@@ -98,25 +98,25 @@ const Settings = () => {
   const getModelField = (model, field) => {
     if (!model) return '';
     if (model[field]) return model[field];
-    const curated = CURATED_MODELS.find(c => c.id === model.id);
+    const curated = CURATED_MODELS.find(c =>c.id === model.id);
     if (curated && curated[field]) return curated[field];
     return '';
   };
 
   // API를 통해 동적으로 가져온 modelList가 있는 경우 이를 우선 렌더링 대상으로 지정
   const displayModels = React.useMemo(() => {
-    if (modelList && modelList.length > 0) {
+    if (modelList && modelList.length >0) {
       return modelList.map(item => {
         const modelId = typeof item === 'string' ? item : item.id;
         const lowerId = modelId.toLowerCase();
         const normKey = normalizeModelKey(modelId);
-        const curated = CURATED_MODELS.find(m => m.id === modelId);
+        const curated = CURATED_MODELS.find(m =>m.id === modelId);
 
         const isPro = lowerId.includes('pro') || lowerId.includes('carbon');
         const isLite = lowerId.includes('lite') || lowerId.includes('8b');
         const cleanName = typeof item === 'object' && (item?.displayName || item?.name)
           ? (item.displayName || item.name)
-          : modelId.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+          : modelId.split('-').map(part =>part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
 
         const googleDesc = (typeof item === 'object' ? (item.googleDescription || item.description || '') : '').trim()
           || curated?.googleDescription
@@ -131,9 +131,9 @@ const Settings = () => {
           name: cleanName,
           shortDesc,
           googleDescription: googleDesc,
-          speed: (typeof item === 'object' && item.speed) || curated?.speed || (isPro ? '🐢 느림' : isLite ? '🚀 매우 빠름' : '⚡ 빠름'),
+          speed: (typeof item === 'object' && item.speed) || curated?.speed || (isPro ? '느림' : isLite ? '매우 빠름' : '빠름'),
           speed_key: (typeof item === 'object' && item.speed_key) || curated?.speed_key || (isPro ? 'slow' : isLite ? 'very_fast' : 'fast'),
-          tokens: (typeof item === 'object' && item.tokens) || curated?.tokens || (isPro ? '💎 높음' : isLite ? '📉 매우 낮음' : '📉 낮음'),
+          tokens: (typeof item === 'object' && item.tokens) || curated?.tokens || (isPro ? '높음' : isLite ? '매우 낮음' : '낮음'),
           tokens_key: (typeof item === 'object' && item.tokens_key) || curated?.tokens_key || (isPro ? 'high' : isLite ? 'very_low' : 'low'),
           inputTokenLimit: typeof item === 'object' ? item.inputTokenLimit : undefined,
           outputTokenLimit: typeof item === 'object' ? item.outputTokenLimit : undefined
@@ -147,7 +147,7 @@ const Settings = () => {
   // 선택된 모델의 상세 정보를 콤팩트 카드에 바인딩하기 위해 색출하는 훅
   const selectedModelInfo = React.useMemo(() => {
     if (!displayModels || displayModels.length === 0) return null;
-    return displayModels.find(m => m.id === selectedGeminiModel) || displayModels[0];
+    return displayModels.find(m =>m.id === selectedGeminiModel) || displayModels[0];
   }, [displayModels, selectedGeminiModel]);
 
   const [isDriveOperating, setIsDriveOperating] = useState(false);
@@ -246,7 +246,7 @@ const Settings = () => {
     try {
         const voices = await fetchGoogleVoices(gcpAccessToken);
         const filtered = voices.filter(v => 
-            v.languageCodes.some(lc => lc.startsWith('ko') || lc.startsWith('id') || lc.startsWith('en'))
+            v.languageCodes.some(lc =>lc.startsWith('ko') || lc.startsWith('id') || lc.startsWith('en'))
         );
         setGoogleVoiceList(filtered);
         localStorage.setItem('google_voice_list', JSON.stringify(filtered));
@@ -267,10 +267,10 @@ const Settings = () => {
     } catch (e) {
       if (e.message.includes('billing')) {
           const billingUrl = `https://console.cloud.google.com/billing/enable?project=1002533566733`;
-          alert(`❌ [GCP 결제 계정 연동 필요]\n\n이 기능을 사용하려면 구글 클라우드 콘솔에서 결제 계정이 연동되어 있어야 합니다.\n\n링크: ${billingUrl}`);
+          alert(`[GCP 결제 계정 연동 필요]\n\n이 기능을 사용하려면 구글 클라우드 콘솔에서 결제 계정이 연동되어 있어야 합니다.\n\n링크: ${billingUrl}`);
           window.open(billingUrl, '_blank');
       } else {
-          alert(`❌ 테스트 실패: ${e.message}`);
+          alert(`테스트 실패: ${e.message}`);
       }
     }
   };
@@ -286,6 +286,7 @@ const Settings = () => {
       link.setAttribute('href', url);
       link.setAttribute('download', `Inko_Backup_${new Date().toISOString().slice(0,10)}.csv`);
       link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       trackActivity('DATA_BACKUP_RESTORE', { detail: `개인 단어장 CSV 내보내기 (${words.length}개 단어)` });
     } catch (err) { alert(t('msg_export_csv_error')); }
   };
@@ -298,7 +299,7 @@ const Settings = () => {
     if (!catId || catId === 'all') {
       return userLang === 'id' ? 'Seluruh Kamus 10K Kata' : userLang === 'en' ? 'All 10K Dictionary Words' : '전체 1만 단어 사전';
     }
-    const found = OFFLINE_CATEGORIES.find(c => c.id === catId);
+    const found = OFFLINE_CATEGORIES.find(c =>c.id === catId);
     return found ? `${found.icon} ${getCategoryDisplayName(found, userLang)}` : catId;
   };
 
@@ -310,14 +311,14 @@ const Settings = () => {
       if (overrides[key]) return { ...item, ...overrides[key], category_id: item.category_id };
       return item;
     });
-    const existingKeys = new Set(ALL_OFFLINE_WORDS.map(item => normalizeDictWord(item.word)));
-    const extraWords = Object.values(overrides).filter(w => w && w.word && !existingKeys.has(normalizeDictWord(w.word)));
+    const existingKeys = new Set(ALL_OFFLINE_WORDS.map(item =>normalizeDictWord(item.word)));
+    const extraWords = Object.values(overrides).filter(w =>w && w.word && !existingKeys.has(normalizeDictWord(w.word)));
     const fullList = [...mapped, ...extraWords];
 
     if (!catId || catId === 'all') {
       return fullList;
     }
-    return fullList.filter(item => item.category_id === catId);
+    return fullList.filter(item =>item.category_id === catId);
   };
 
   // 1만단어 사전 선택 카테고리 CSV 내보내기 (기본: 문장 연결 & 담화 표지)
@@ -337,7 +338,8 @@ const Settings = () => {
       const safePrefix = selectedDictCat === 'all' ? '10K_All' : `10K_${selectedDictCat}`;
       link.setAttribute('download', `Inko_${safePrefix}_Export_${new Date().toISOString().slice(0,10)}.csv`);
       link.click();
-      alert(`🎉 [${catName}] CSV 내보내기 완료!\n\n총 ${targetWords.length}개의 단어가 성공적으로 다운로드되었습니다.`);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      alert(`[${catName}] CSV 내보내기 완료!\n\n총 ${targetWords.length}개의 단어가 성공적으로 다운로드되었습니다.`);
     } catch (err) {
       alert('1만단어 사전 CSV 내보내기 실패: ' + err.message);
     }
@@ -357,8 +359,8 @@ const Settings = () => {
         }
 
         const overrides = JSON.parse(localStorage.getItem('inko_dict_overrides') || '{}');
-        const existingKeys = new Set(ALL_OFFLINE_WORDS.map(item => normalizeDictWord(item.word)));
-        Object.keys(overrides).forEach(k => existingKeys.add(k));
+        const existingKeys = new Set(ALL_OFFLINE_WORDS.map(item =>normalizeDictWord(item.word)));
+        Object.keys(overrides).forEach(k =>existingKeys.add(k));
 
         let addedCount = 0;
         let skipCount = 0;
@@ -381,7 +383,7 @@ const Settings = () => {
 
         localStorage.setItem('inko_dict_overrides', JSON.stringify(overrides));
         window.dispatchEvent(new CustomEvent('dict_overrides_updated'));
-        alert(`🎉 1만 단어 사전 CSV 불러오기 완료!\n\n- 전체 분석된 단어: ${parsedWords.length}개\n- 이미 존재하여 건너뜀(Skip): ${skipCount}개\n- 신규로 사전에 추가됨: ${addedCount}개\n\n1만단어 사전 메뉴에서 바로 확인하실 수 있습니다.`);
+        alert(`1만 단어 사전 CSV 불러오기 완료!\n\n- 전체 분석된 단어: ${parsedWords.length}개\n- 이미 존재하여 건너뜀(Skip): ${skipCount}개\n- 신규로 사전에 추가됨: ${addedCount}개\n\n1만단어 사전 메뉴에서 바로 확인하실 수 있습니다.`);
         e.target.value = ''; // 동일 파일 재선택 가능하게 리셋
       } catch (err) {
         alert('1만단어 사전 CSV 파일 불러오기 오류: ' + err.message);
@@ -438,7 +440,7 @@ const Settings = () => {
       ? DICT_BACKUP_FILE 
       : `indo-10k-dict-${selectedDictCat}-backup.json`;
 
-    if (!window.confirm(`☁️ [${catName}] 데이터를 구글 드라이브에 백업하시겠습니까?\n\n- 백업 대상 단어: 총 ${targetWords.length}개\n- 파일명: ${targetFileName}\n\n구글 드라이브에 안전하게 보관됩니다.`)) {
+    if (!window.confirm(`[${catName}] 데이터를 구글 드라이브에 백업하시겠습니까?\n\n- 백업 대상 단어: 총 ${targetWords.length}개\n- 파일명: ${targetFileName}\n\n구글 드라이브에 안전하게 보관됩니다.`)) {
       return;
     }
 
@@ -456,9 +458,9 @@ const Settings = () => {
         overrides: overrides
       };
       await uploadBackupToDrive(gcpAccessToken, backupPayload, targetFileName);
-      alert(`🎉 [${catName}] 데이터가 구글 드라이브에 성공적으로 백업되었습니다!\n(파일명: ${targetFileName}, 총 ${targetWords.length}개 단어)`);
+      alert(`[${catName}] 데이터가 구글 드라이브에 성공적으로 백업되었습니다!\n(파일명: ${targetFileName}, 총 ${targetWords.length}개 단어)`);
     } catch (err) {
-      alert(`❌ 1만 단어 사전 구글 백업 실패: ${err.message}`);
+      alert(`1만 단어 사전 구글 백업 실패: ${err.message}`);
     } finally {
       setIsDriveOperating(false);
     }
@@ -491,7 +493,7 @@ const Settings = () => {
       }
 
       const catName = getCategoryName(selectedDictCat);
-      if (!window.confirm(`📥 구글 드라이브에서 [${catName}] 백업을 불러오시겠습니까?\n\n- 백업 일시: ${new Date(backupFile.modifiedTime).toLocaleString()}\n- 기존에 사전에 있던 중복 단어는 건너뛰며(Skip), 신규 및 수정 단어를 안전하게 병합합니다.`)) {
+      if (!window.confirm(`구글 드라이브에서 [${catName}] 백업을 불러오시겠습니까?\n\n- 백업 일시: ${new Date(backupFile.modifiedTime).toLocaleString()}\n- 기존에 사전에 있던 중복 단어는 건너뛰며(Skip), 신규 및 수정 단어를 안전하게 병합합니다.`)) {
         return;
       }
 
@@ -502,8 +504,8 @@ const Settings = () => {
       }
 
       const currentOverrides = JSON.parse(localStorage.getItem('inko_dict_overrides') || '{}');
-      const existingKeys = new Set(ALL_OFFLINE_WORDS.map(item => normalizeDictWord(item.word)));
-      Object.keys(currentOverrides).forEach(k => existingKeys.add(k));
+      const existingKeys = new Set(ALL_OFFLINE_WORDS.map(item =>normalizeDictWord(item.word)));
+      Object.keys(currentOverrides).forEach(k =>existingKeys.add(k));
 
       let addedCount = 0;
       let skipCount = 0;
@@ -540,9 +542,9 @@ const Settings = () => {
 
       localStorage.setItem('inko_dict_overrides', JSON.stringify(currentOverrides));
       window.dispatchEvent(new CustomEvent('dict_overrides_updated'));
-      alert(`🎉 [${catName}] 구글 드라이브 복원 완료!\n\n- 이미 존재하여 건너뜀(Skip): ${skipCount}개\n- 신규로 사전에 추가/반영됨: ${addedCount}개\n\n1만단어 사전 메뉴에서 바로 확인하실 수 있습니다.`);
+      alert(`[${catName}] 구글 드라이브 복원 완료!\n\n- 이미 존재하여 건너뜀(Skip): ${skipCount}개\n- 신규로 사전에 추가/반영됨: ${addedCount}개\n\n1만단어 사전 메뉴에서 바로 확인하실 수 있습니다.`);
     } catch (err) {
-      alert(`❌ 1만 단어 사전 구글 복원 실패: ${err.message}`);
+      alert(`1만 단어 사전 구글 복원 실패: ${err.message}`);
     } finally {
       setIsDriveOperating(false);
     }
@@ -570,13 +572,13 @@ const Settings = () => {
       setApiStatus('valid');
 
       // 선택 모델 유효성 체크 및 최신 모델 자동 승계
-      const validIds = fetched.map(m => typeof m === 'string' ? m : m.id);
+      const validIds = fetched.map(m =>typeof m === 'string' ? m : m.id);
       let targetModel = selectedGeminiModel;
       
       // 구형/지원 종료 모델이거나 현재 목록에 없는 모델일 경우 최신 대표 모델로 자동 승계
       const isOutdated = !targetModel || !validIds.includes(targetModel) || isDeprecatedOrUnsupportedModel(targetModel);
       if (isOutdated) {
-        const bestModel = validIds.find(id => id.includes('hydrogen') || (id.includes('flash') && !id.includes('lite'))) ||
+        const bestModel = validIds.find(id =>id.includes('hydrogen') || (id.includes('flash') && !id.includes('lite'))) ||
                           validIds[0] ||
                           'gemini-4-hydrogen';
         targetModel = bestModel;
@@ -585,19 +587,19 @@ const Settings = () => {
       localStorage.setItem('selectedGeminiModel', targetModel);
 
       if (showSuccessAlert) {
-        alert(`✅ API 키가 저장되었습니다!\n구글에서 현재 실제로 사용 중인 최신 AI 모델 ${fetched.length}개를 성공적으로 불러왔습니다. ✨\n\n적용된 모델: ${targetModel}`);
+        alert(`API 키가 저장되었습니다!\n구글에서 현재 실제로 사용 중인 최신 AI 모델 ${fetched.length}개를 성공적으로 불러왔습니다. \n\n적용된 모델: ${targetModel}`);
       }
       return true;
     } catch (e) {
       setApiStatus('invalid');
-      alert(`❌ 최신 모델 불러오기 실패:\n${e.message || 'API 키가 유효하지 않거나 구글 서버와 통신할 수 없습니다.'}`);
+      alert(`최신 모델 불러오기 실패:\n${e.message || 'API 키가 유효하지 않거나 구글 서버와 통신할 수 없습니다.'}`);
       return false;
     } finally {
       setLoadingModels(false);
     }
   };
 
-  const handleFetchModels = () => syncModelsFromGoogle(geminiKey, true);
+  const handleFetchModels = () =>syncModelsFromGoogle(geminiKey, true);
 
   const saveApiKeys = async () => {
     const cleanKey = (geminiKey || '').trim();
@@ -639,7 +641,7 @@ const Settings = () => {
   };
 
   return (
-    <div className="page" style={{ maxWidth: '800px', margin: '0 auto' }}>
+    <div className="page"style={{ maxWidth: '800px', margin: '0 auto' }}>
       <header style={{ textAlign: 'center', marginBottom: '2rem' }}>
         <h2 style={{ fontSize: '1.8rem', fontWeight: '900', color: 'var(--nana-dark)', marginBottom: '0.6rem' }}>{t('set_title')}</h2>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.6rem' }}>
@@ -661,7 +663,7 @@ const Settings = () => {
             </span>
             {isAdminUser(user) && (
               <button
-                onClick={() => setShowPatchNotes(prev => !prev)}
+                onClick={() =>setShowPatchNotes(prev => !prev)}
                 style={{
                   background: showPatchNotes ? '#1e293b' : '#2563eb',
                   color: '#fff',
@@ -678,7 +680,7 @@ const Settings = () => {
                   boxShadow: '0 2px 4px rgba(37, 99, 235, 0.2)'
                 }}
               >
-                🔒 {userLang === 'id' ? (showPatchNotes ? 'Tutup Catatan ▲' : 'Catatan Patch ▼') : userLang === 'en' ? (showPatchNotes ? 'Hide Patch Notes ▲' : 'Patch Notes ▼') : `패치 내역 ${showPatchNotes ? '닫기 ▲' : '보기 ▼'}`}
+                 {userLang === 'id' ? (showPatchNotes ? 'Tutup Catatan ▲' : 'Catatan Patch ▼') : userLang === 'en' ? (showPatchNotes ? 'Hide Patch Notes ▲' : 'Patch Notes ▼') : `패치 내역 ${showPatchNotes ? '닫기 ▲' : '보기 ▼'}`}
               </button>
             )}
           </div>
@@ -696,7 +698,7 @@ const Settings = () => {
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '0.8rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '1.3rem' }}>🚀</span>
+                  <span style={{ fontSize: '1.3rem' }}></span>
                   <div>
                     <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: '900', color: '#1e293b' }}>
                       {userLang === 'id' ? 'Catatan Pembaruan & Rilis (Release Notes)' : userLang === 'en' ? 'Update & Patch History (Release Notes)' : '업데이트 및 패치 내역 (Release Notes)'}
@@ -755,7 +757,7 @@ const Settings = () => {
                           </span>
                         </div>
                         <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: '700' }}>
-                          📅 {note.date}
+                           {note.date}
                         </span>
                       </div>
 
@@ -776,7 +778,7 @@ const Settings = () => {
       </header>
 
       {/* 1. UI 언어 설정 */}
-      <div className="settings-card" style={{ marginBottom: '1.5rem' }}>
+      <div className="settings-card"style={{ marginBottom: '1.5rem' }}>
         <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '1.2rem', fontWeight: '900', marginBottom: '1.2rem' }}>
             <Monitor size={20} color="#feca57" /> {t('set_lang_title')}
         </h3>
@@ -788,7 +790,7 @@ const Settings = () => {
             ].map(langOption => (
                 <button 
                     key={langOption.code} 
-                    onClick={() => changeUserLang(langOption.code)}
+                    onClick={() =>changeUserLang(langOption.code)}
                     style={{ 
                         padding: '0.8rem 0.4rem', 
                         borderRadius: '12px', 
@@ -813,8 +815,8 @@ const Settings = () => {
             <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '1.2rem', fontWeight: '900' }}>
                 <Volume2 size={20} color="#feca57" /> {t('set_audio_title')}
             </h3>
-            <label className="switch" style={{ transform: 'scale(0.8)' }}>
-                <input type="checkbox" checked={isAudioEnabled} onChange={e => {
+            <label className="switch"style={{ transform: 'scale(0.8)' }}>
+                <input type="checkbox"checked={isAudioEnabled} onChange={e => {
                     localStorage.setItem('is_audio_enabled', e.target.checked);
                     setIsAudioEnabled(e.target.checked);
                 }}/>
@@ -827,7 +829,7 @@ const Settings = () => {
             <span style={{ fontSize: '0.9rem', fontWeight: '800', color: '#475569' }}>
                 {t('set_audio_speed') || '말하기 속도 조절'}
             </span>
-            <select value={ttsSpeed} onChange={e => handleTtsSpeedChange(e.target.value)}
+            <select value={ttsSpeed} onChange={e =>handleTtsSpeedChange(e.target.value)}
                 style={{ padding: '0.4rem 0.8rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.85rem', fontWeight: '800', color: '#1e293b', outline: 'none', background: '#fff', cursor: 'pointer' }}>
                 <option value="1.0">{t('set_audio_speed_normal')}</option>
                 <option value="0.7">{t('set_audio_speed_slow')}</option>
@@ -863,21 +865,21 @@ const Settings = () => {
                     </button>
                 </div>
                 <div style={{ display: 'grid', gap: '0.6rem' }}>
-                    {[ {id: 'id', label: '🇮🇩 ID', val: googleTtsModelId, set: setGoogleTtsModelId, list: idVoices, key: 'google_tts_model_id'},
-                       {id: 'ko', label: '🇰🇷 KO', val: googleTtsModelKo, set: setGoogleTtsModelKo, list: krVoices, key: 'google_tts_model_ko'},
-                       {id: 'en', label: '🇺🇸 EN', val: googleTtsModelEn, set: setGoogleTtsModelEn, list: enVoices, key: 'google_tts_model_en'}
+                    {[ {id: 'id', label: 'ID', val: googleTtsModelId, set: setGoogleTtsModelId, list: idVoices, key: 'google_tts_model_id'},
+                       {id: 'ko', label: 'KO', val: googleTtsModelKo, set: setGoogleTtsModelKo, list: krVoices, key: 'google_tts_model_ko'},
+                       {id: 'en', label: 'EN', val: googleTtsModelEn, set: setGoogleTtsModelEn, list: enVoices, key: 'google_tts_model_en'}
                     ].map(m => (
                         <div key={m.id} style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                            <span style={{ fontSize: '0.75rem', fontWeight: '800', minWidth: '40px' }}>{m.label}</span>
+                            <span style={{ fontSize: '0.75rem', fontWeight: '800', minWidth: '32px' }}>{m.label}</span>
                             <select value={m.val} onChange={e => { m.set(e.target.value); localStorage.setItem(m.key, e.target.value); }}
                                 style={{ flex: 1, padding: '0.5rem', borderRadius: '8px', border: '1px solid #ddd', fontSize: '0.8rem', fontWeight: '600' }}>
                                 {m.list.length > 0 ? m.list.map(v => (
                                     <option key={v.name} value={v.name}>
-                                        {v.name.split('-').slice(2).join('-')} ({v.ssmlGender === 'FEMALE' ? '여' : '남'})
+                                        {v.name.split('-').slice(2).join('-')} ({v.ssmlGender === 'FEMALE' ? (userLang === 'en' ? 'F' : userLang === 'id' ? 'W' : '여') : (userLang === 'en' ? 'M' : userLang === 'id' ? 'P' : '남')})
                                     </option>
                                 )) : <option value="">{t('set_google_update_needed') || 'Update Needed'}</option>}
                             </select>
-                            <button onClick={() => handleTestVoice(m.id, m.val)} style={{ padding: '0.5rem', borderRadius: '8px', border: '1px solid #ddd', background: '#fff', cursor: 'pointer' }}>
+                            <button onClick={() =>handleTestVoice(m.id, m.val)} style={{ padding: '0.5rem', borderRadius: '8px', border: '1px solid #ddd', background: '#fff', cursor: 'pointer' }}>
                                 <Volume2 size={16} color="#feca57" />
                             </button>
                         </div>
@@ -888,7 +890,7 @@ const Settings = () => {
       </div>
 
       {/* 3. API 키 설정 */}
-      <div className="settings-card" style={{ border: apiStatus === 'valid' ? '2px solid #bcf0da' : '2px solid #f0f0f0' }}>
+      <div className="settings-card"style={{ border: apiStatus === 'valid' ? '2px solid #bcf0da' : '2px solid #f0f0f0' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem' }}>
             <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '1.2rem', fontWeight: '900' }}>
                 <Sparkles size={20} color="#feca57" /> {t('set_api_title')}
@@ -902,12 +904,12 @@ const Settings = () => {
                 placeholder={t('set_ai_placeholder')} 
                 style={{ width: '100%', padding: '0.8rem', paddingRight: '2.5rem', border: '2px solid #eee', borderRadius: '12px', fontSize: '1rem', outline: 'none' }} 
             />
-            <button onClick={() => setShowApiKey(!showApiKey)} style={{ position: 'absolute', right: '0.8rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#ccc' }}>
+            <button onClick={() =>setShowApiKey(!showApiKey)} style={{ position: 'absolute', right: '0.8rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#ccc' }}>
                 {showApiKey ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
         </div>
 
-        <button onClick={() => navigate('/api-guide')} 
+        <button onClick={() =>navigate('/api-guide')} 
             style={{ width: '100%', padding: '0.6rem', background: '#f8f9fa', color: '#666', border: '1px solid #eee', borderRadius: '10px', marginBottom: '1.2rem', fontWeight: '800', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
             <Info size={14} /> {t('set_guide_btn')}
         </button>
@@ -984,22 +986,22 @@ const Settings = () => {
                             {t(`model_tokens_${selectedModelInfo.tokens_key}`) || selectedModelInfo.tokens}
                         </span>
                         {displayModels[0]?.id === selectedModelInfo.id && (
-                            <span style={{ fontSize: '0.75rem', background: '#fef3c7', border: '1px solid #fde68a', padding: '3px 8px', borderRadius: '6px', fontWeight: '900', color: '#b45309' }}>
-                                ⭐ {userLang === 'id' ? 'Rekomendasi Utama' : userLang === 'en' ? 'Recommended' : '최신 기본 추천'}
+                            <span style={{ fontSize: '0.75rem', background: '#fef3c7', border: '1px solid #fde68a', padding: '3px 8px', borderRadius: '6px', fontWeight: '800', color: '#b45309' }}>
+                                {t('set_model_recommended')}
                             </span>
                         )}
                         {selectedModelInfo.inputTokenLimit && (
                             <span style={{ fontSize: '0.75rem', background: '#fff', border: '1px solid #e2e8f0', padding: '3px 8px', borderRadius: '6px', fontWeight: '700', color: '#64748b' }}>
-                                컨텍스트 {Math.round(selectedModelInfo.inputTokenLimit / 1000).toLocaleString()}K
+                                {t('set_model_context')} {Math.round(selectedModelInfo.inputTokenLimit / 1000).toLocaleString()}K
                             </span>
                         )}
                     </div>
                     
                     <div style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.6', background: '#fff', padding: '0.9rem', borderRadius: '10px', border: '1px solid #f1f5f9' }}>
                         <strong style={{ color: '#2563eb', marginRight: '6px' }}>
-                            ✨ Google 공식 안내:
+                            {t('set_model_official_guide')}:
                         </strong>
-                        {getModelField(selectedModelInfo, 'googleDescription') || 'Google Gemini API를 통해 실시간으로 제공되는 공식 모델입니다.'}
+                        {getModelField(selectedModelInfo, 'googleDescription') || 'Google Gemini API'}
                     </div>
                 </div>
             )}
@@ -1015,17 +1017,17 @@ const Settings = () => {
                 marginBottom: '0.8rem'
             }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.6rem' }}>
-                    <span style={{ fontSize: '1.25rem' }}>📢</span>
+                    <span style={{ fontSize: '1.25rem' }}></span>
                     <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: '900', color: '#1e40af' }}>
                         {t('token_notice_banner_title')}
                     </h4>
                 </div>
                 <div style={{ fontSize: '0.86rem', color: '#334155', lineHeight: '1.6', fontWeight: '600' }}>
                     <p style={{ margin: '0 0 0.5rem 0' }}>
-                        👉 <strong style={{ color: '#1d4ed8' }}>{t('token_notice_banner_paid')}</strong>
+                         <strong style={{ color: '#1d4ed8' }}>{t('token_notice_banner_paid')}</strong>
                     </p>
                     <p style={{ margin: 0, color: '#047857', fontWeight: '800', background: 'rgba(16, 185, 129, 0.1)', padding: '8px 12px', borderRadius: '10px', borderLeft: '4px solid #10b981' }}>
-                        🎁 {t('token_notice_banner_free')}
+                         {t('token_notice_banner_free')}
                     </p>
                 </div>
             </div>
@@ -1050,11 +1052,11 @@ const Settings = () => {
                             </div>
                         </div>
                     </div>
-                    <label className="switch" style={{ transform: 'scale(0.85)' }}>
+                    <label className="switch"style={{ transform: 'scale(0.85)' }}>
                         <input 
                             type="checkbox" 
                             checked={showTokenCost} 
-                            onChange={e => handleToggleTokenCost(e.target.checked)} 
+                            onChange={e =>handleToggleTokenCost(e.target.checked)} 
                         />
                         <span className="slider round"></span>
                     </label>
@@ -1087,10 +1089,10 @@ const Settings = () => {
                                     </div>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '6px', color: '#475569' }}>
                                         <div>
-                                            📥 <strong>{t('token_prompt_input')}</strong> ${rates.input}/1M <span style={{ color: '#059669', fontWeight: '800' }}>({t('token_approx_krw_idr', { krw: inKrw1M.toLocaleString(), idr: inIdr1M.toLocaleString() })})</span>
+                                             <strong>{t('token_prompt_input')}</strong> ${rates.input}/1M <span style={{ color: '#059669', fontWeight: '800' }}>({t('token_approx_krw_idr', { krw: inKrw1M.toLocaleString(), idr: inIdr1M.toLocaleString() })})</span>
                                         </div>
                                         <div>
-                                            📤 <strong>{t('token_response_output')}</strong> ${rates.output}/1M <span style={{ color: '#059669', fontWeight: '800' }}>({t('token_approx_krw_idr', { krw: outKrw1M.toLocaleString(), idr: outIdr1M.toLocaleString() })})</span>
+                                             <strong>{t('token_response_output')}</strong> ${rates.output}/1M <span style={{ color: '#059669', fontWeight: '800' }}>({t('token_approx_krw_idr', { krw: outKrw1M.toLocaleString(), idr: outIdr1M.toLocaleString() })})</span>
                                         </div>
                                     </div>
                                     <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '4px' }}>
@@ -1299,24 +1301,24 @@ const Settings = () => {
 
       {/* 4. 데이터 및 클라우드 */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.2rem' }}>
-        <div className="settings-card" style={{ marginBottom: 0 }}>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: '900', marginBottom: '1rem' }}>📁 {t('set_backup_title')}</h4>
+        <div className="settings-card"style={{ marginBottom: 0 }}>
+            <h4 style={{ fontSize: '0.95rem', fontWeight: '900', marginBottom: '1rem' }}> {t('set_backup_title')}</h4>
             <div style={{ display: 'grid', gap: '0.6rem' }}>
                 <button onClick={handleExportCSV} style={{ padding: '0.7rem', background: '#f0fdf4', color: '#166534', border: 'none', borderRadius: '12px', fontWeight: '800', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}><FileDown size={14} /> {t('set_csv_export')}</button>
                 <label style={{ padding: '0.7rem', background: '#fffbeb', color: '#92400e', borderRadius: '12px', fontWeight: '800', fontSize: '0.8rem', textAlign: 'center', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                    <FileUp size={14} /> {t('set_csv_import')} <input type="file" accept=".csv" onChange={handleImportCSV} style={{ display: 'none' }} />
+                    <FileUp size={14} /> {t('set_csv_import')} <input type="file"accept=".csv"onChange={handleImportCSV} style={{ display: 'none' }} />
                 </label>
             </div>
         </div>
-        <div className="settings-card" style={{ marginBottom: 0, background: '#e8f0fe' }}>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: '900', marginBottom: '1rem' }}>☁️ {t('set_cloud_title_label') || 'Google Cloud'}</h4>
+        <div className="settings-card"style={{ marginBottom: 0, background: '#e8f0fe' }}>
+            <h4 style={{ fontSize: '0.95rem', fontWeight: '900', marginBottom: '1rem' }}> {t('set_cloud_title_label') || 'Google Cloud'}</h4>
             {gcpAccessToken ? (
                 <div style={{ display: 'grid', gap: '0.6rem' }}>
                     <button onClick={handleBackupToDrive} disabled={isDriveOperating} style={{ padding: '0.7rem', background: '#4285f4', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '800', fontSize: '0.8rem' }}><FileUp size={14} /> {t('set_cloud_backup_btn')}</button>
                     <button onClick={handleRestoreFromDrive} disabled={isDriveOperating} style={{ padding: '0.7rem', background: '#34a853', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '800', fontSize: '0.8rem' }}><FileDown size={14} /> {t('set_cloud_restore_btn')}</button>
                 </div>
             ) : (
-                <button onClick={() => handleGoogleLogin()} style={{ width: '100%', padding: '0.8rem', background: '#4285f4', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '900', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                <button onClick={() =>handleGoogleLogin()} style={{ width: '100%', padding: '0.8rem', background: '#4285f4', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '900', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                     <LogIn size={18} /> {t('set_google_login') || 'Login'}
                 </button>
             )}
@@ -1325,7 +1327,7 @@ const Settings = () => {
 
       {/* 5. 1만 단어 사전 전용 데이터 관리 (CSV & 구글 드라이브 동기화) - 운영자 전용 */}
       {isAdminUser(user) && (
-        <div className="settings-card" style={{ marginBottom: '2rem', border: '2px solid #feca57', background: 'linear-gradient(135deg, #fffdf8 0%, #fff9ec 100%)', boxShadow: '0 4px 15px rgba(254, 202, 87, 0.15)' }}>
+        <div className="settings-card"style={{ marginBottom: '2rem', border: '2px solid #feca57', background: 'linear-gradient(135deg, #fffdf8 0%, #fff9ec 100%)', boxShadow: '0 4px 15px rgba(254, 202, 87, 0.15)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.8rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <h4 style={{ fontSize: '1.05rem', fontWeight: '900', margin: 0, color: 'var(--nana-dark)', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <BookMarked size={20} color="#f6b93b" /> {userLang === 'id' ? 'Manajemen Data Kamus 10K Kata (CSV & Google Cloud)' : userLang === 'en' ? '10K Dictionary Data Management (CSV & Google Cloud)' : '1만 단어 사전 데이터 관리 (CSV & 구글 클라우드)'}
@@ -1371,7 +1373,7 @@ const Settings = () => {
 
           <select 
             value={selectedDictCat} 
-            onChange={(e) => setSelectedDictCat(e.target.value)}
+            onChange={(e) =>setSelectedDictCat(e.target.value)}
             style={{
               width: '100%',
               padding: '0.75rem 1rem',
@@ -1386,7 +1388,7 @@ const Settings = () => {
               boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.04)'
             }}
           >
-            <option value="all">🌟 {userLang === 'id' ? 'Seluruh Kamus 10K Kata (Semua Kategori)' : userLang === 'en' ? 'All 10K Dictionary Words (All Categories)' : '전체 1만 단어 사전 (전체 카테고리)'}</option>
+            <option value="all"> {userLang === 'id' ? 'Seluruh Kamus 10K Kata (Semua Kategori)' : userLang === 'en' ? 'All 10K Dictionary Words (All Categories)' : '전체 1만 단어 사전 (전체 카테고리)'}</option>
             {OFFLINE_CATEGORIES.map(cat => (
               <option key={cat.id} value={cat.id}>{cat.icon} {getCategoryDisplayName(cat, userLang)}</option>
             ))}
@@ -1396,7 +1398,7 @@ const Settings = () => {
         {/* 1) CSV 백업 및 가져오기 */}
         <div style={{ marginBottom: '1rem' }}>
           <div style={{ fontSize: '0.8rem', fontWeight: '900', color: '#475569', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
-            📄 {userLang === 'id' ? 'Cadangan File (CSV)' : userLang === 'en' ? 'File Backup (CSV)' : '파일 기반 백업 (CSV)'}
+             {userLang === 'id' ? 'Cadangan File (CSV)' : userLang === 'en' ? 'File Backup (CSV)' : '파일 기반 백업 (CSV)'}
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
             <label style={{ 
@@ -1407,7 +1409,7 @@ const Settings = () => {
               boxShadow: '0 3px 8px rgba(108, 92, 231, 0.25)' 
             }}>
               <FileUp size={16} /> {userLang === 'id' ? 'Impor CSV Kamus 10K' : userLang === 'en' ? 'Import 10K Dict CSV' : '1만단어 사전 CSV 가져오기'}
-              <input type="file" accept=".csv" onChange={handleImportDictCSV} style={{ display: 'none' }} />
+              <input type="file"accept=".csv"onChange={handleImportDictCSV} style={{ display: 'none' }} />
             </label>
 
             <button 
@@ -1436,7 +1438,7 @@ const Settings = () => {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem', flexWrap: 'wrap', gap: '4px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.88rem', fontWeight: '900', color: '#1e3a8a' }}>
-              <Cloud size={18} color="#2563eb" /> ☁️ Google Drive ({getCategoryName(selectedDictCat)})
+              <Cloud size={18} color="#2563eb" />Google Drive ({getCategoryName(selectedDictCat)})
             </div>
             {!gcpAccessToken ? (
               <button 
@@ -1541,7 +1543,7 @@ const Settings = () => {
             </p>
           </div>
           <button
-            onClick={() => navigate('/statistics')}
+            onClick={() =>navigate('/statistics')}
             style={{
               padding: '0.8rem 1.3rem',
               background: '#2563eb',

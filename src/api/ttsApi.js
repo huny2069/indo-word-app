@@ -97,9 +97,12 @@ export async function prefetchGoogleAudio(text, lang) {
     if (response.ok) {
       const data = await response.json();
       if (data.audioContent) {
-        // 성공적으로 미리 받아온 Base64 오디오 컨텐츠를 메모리 맵에 보관
+        // 메모리 누수 방지: 프리페치 캐시는 최대 20건으로 제한
+        const keys = Object.keys(prefetchedAudioMap);
+        if (keys.length >= 20) {
+          delete prefetchedAudioMap[keys[0]];
+        }
         prefetchedAudioMap[cleanedText] = data.audioContent;
-        console.log(`[TTS-PREFETCH] 🚀 백그라운드 미리선점 완료: "${cleanedText.substring(0, 15)}..."`);
       }
     }
   } catch (err) {
@@ -114,6 +117,7 @@ export const stopTTS = () => {
   if (currentAudioElement) {
     currentAudioElement.pause();
     currentAudioElement.currentTime = 0;
+    currentAudioElement.src = '';
     currentAudioElement = null;
   }
   if ('speechSynthesis' in window) {

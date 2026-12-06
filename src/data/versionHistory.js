@@ -4,17 +4,40 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.34';
-export const CURRENT_VERSION_DATE = '2026-12-05';
-export const CURRENT_VERSION_SUMMARY = "1만 단어장 12대 테마·42개 세부 유닛 전면 개편, 10,006단어 자동 재분류 및 심플 UI 적용";
+export const CURRENT_VERSION = 'v20.35';
+export const CURRENT_VERSION_DATE = '2026-12-06';
+export const CURRENT_VERSION_SUMMARY = "전면 심플 UI 개편, 커스텀 이미지 UI 적용, AI 이모지 제거, 3개국어 100% 통일 및 메모리 누수 수정";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Pembaruan 12 Tema Utama & 42 Unit Detail Kamus 10K dengan Klasifikasi Otomatis & UI Simpel';
-  if (lang === 'en') return '10K Dictionary 12-Theme & 42-Unit Taxonomy Redesign, Full 10,006-Word Reclassification & Clean UI';
+  if (lang === 'id') return 'Pembaruan UI Simpel & Gambar Kustom, Penghapusan Emoji AI, Penyelarasan 100% 3 Bahasa & Perbaikan Kebocoran Memori';
+  if (lang === 'en') return 'Minimalist Image UI Overhaul, AI Emoji Removal, 100% 3-Language Unification & Memory Leak Fixes';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.35',
+    date: '2026-12-06',
+    badge: 'MAJOR',
+    title: "전면 심플 UI 개편, 커스텀 이미지 UI 적용, AI 이모지 제거, 3개국어 100% 통일 및 메모리 누수 수정",
+    title_id: "Pembaruan UI Simpel & Gambar Kustom, Penghapusan Emoji AI, Penyelarasan 100% 3 Bahasa & Perbaikan Kebocoran Memori",
+    title_en: "Minimalist Image UI Overhaul, AI Emoji Removal, 100% 3-Language Unification & Memory Leak Fixes",
+    highlights: [
+      "[심플 반응형 UI 및 커스텀 일러스트 이미지 적용] CSS 장식 박스와 불필요한 문구를 전면 정리하고, 데스크톱·태블릿·모바일에서 깔끔하게 동작하는 디자인 시스템(index.css, Layout.jsx)과 자체 제작 일러스트 이미지(hero-study, empty-vocab, dictionary-banner, translate-hero)를 대시보드·로그인·온보딩·오답노트·1만단어장·번역기에 적용했습니다.",
+      "[100% 3개국어(한국어·인도네시아어·영어) 통일 및 AI 이모지 전면 제거] translations.js의 누락 키(한국어 16건, 영어 14건, 인도네시아어 1건)를 모두 채워 606개 키 100% 일치를 달성하고, 번역 파일과 전체 페이지의 AI 특유 이모지를 제거했습니다.",
+      "[메모리 누수 및 코드 정리] CSV/JSON 내보내기 5곳의 URL.createObjectURL 미해제 누수를 수정하고, TTS 프리페치 캐시 상한(20건) 및 Audio 객체 해제를 보강했으며, 미사용 백업 파일(translations_recovered.js)을 삭제했습니다."
+    ],
+    highlights_id: [
+      "[UI Simpel Responsif & Ilustrasi Kustom] Merapikan desain agar optimal di desktop, tablet, dan ponsel dengan ilustrasi editorial kustom tanpa hiasan berlebihan.",
+      "[100% Penyelarasan 3 Bahasa & Tanpa Emoji AI] Melengkapi seluruh 606 kunci terjemahan (KO/ID/EN) hingga 0 kekurangan dan menghapus emoji AI di seluruh antarmuka.",
+      "[Perbaikan Kebocoran Memori] Menambahkan URL.revokeObjectURL pada seluruh ekspor file, membatasi cache prefetch TTS, dan menghapus file usang."
+    ],
+    highlights_en: [
+      "[Minimalist Responsive UI & Custom Illustrations] Rebuilt the design system for desktop, tablet, and mobile using custom editorial illustrations across key pages.",
+      "[100% KO/ID/EN Parity & Zero AI Emojis] Filled all missing translation keys (606 keys across all 3 languages with 0 missing) and stripped AI emojis throughout the UI.",
+      "[Memory Leak & Cleanup Fixes] Added URL.revokeObjectURL across all exports, capped TTS prefetch cache, properly released Audio elements, and removed dead files."
+    ]
+  },
   {
     version: 'v20.34',
     date: '2026-12-05',
