@@ -4,17 +4,35 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.48';
+export const CURRENT_VERSION = 'v20.49';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "단어장 'AI 특강' 라벨 버튼 직관화, 특강 화면 다음 챕터 함께 보기(PC 빈공간 해소) 및 모바일 본문 가독 공간 대폭 확대";
+export const CURRENT_VERSION_SUMMARY = "Malo 라운지 게시글 및 댓글 원클릭 AI 번역 아이콘 버튼 추가";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Tombol "Kuliah AI" Lebih Jelas di Kosakata, Pratinjau Bab Berikutnya & Ruang Baca Lebih Luas di Ponsel';
-  if (lang === 'en') return 'Clear "AI Lesson" Button Label, Dual-Chapter Next-Step View & Maximized Mobile Reading Space';
+  if (lang === 'id') return 'Tombol Ikon Terjemahan AI Sekali Klik untuk Postingan & Komentar di Malo Lounge';
+  if (lang === 'en') return 'One-Click AI Translate Icon Button for Malo Lounge Posts & Comments';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.49',
+    date: '2026-12-06',
+    badge: 'UPDATE',
+    title: "Malo 라운지 게시글 및 댓글 원클릭 AI 번역 아이콘 버튼 추가",
+    title_id: "Tombol Ikon Terjemahan AI Sekali Klik untuk Postingan & Komentar di Malo Lounge",
+    title_en: "One-Click AI Translate Icon Button for Malo Lounge Posts & Comments",
+    highlights: [
+      "[라운지 게시글·댓글 번역 버튼 신설] 각 게시글 하단 리액션 바와 댓글 우측에 번역 아이콘 버튼을 추가해, 클릭 한 번으로 외국인 사용자의 글과 댓글을 내 모국어로 즉시 번역해 볼 수 있습니다.",
+      "[번역 토글 및 캐시] 이미 번역한 글은 다시 눌러도 추가 API 호출 없이 원문/번역 보기를 즉시 전환할 수 있으며, 내 모국어로 쓰인 글은 내가 배우는 언어로 자동 번역됩니다."
+    ],
+    highlights_id: [
+      "[Tombol Terjemahan di Malo Lounge] Menambahkan ikon terjemahan pada setiap postingan dan komentar agar dapat langsung diterjemahkan ke bahasa Anda."
+    ],
+    highlights_en: [
+      "[One-Click Lounge Translation] Added a translate icon button on every post and comment to instantly translate between languages with toggleable cached results."
+    ]
+  },
   {
     version: 'v20.48',
     date: '2026-12-06',

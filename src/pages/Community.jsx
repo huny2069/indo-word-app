@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Heart, MessageCircle, Bookmark, ImagePlus, Smile, Send,
-  Trash2, Plus, X, Hash, RefreshCw, Cloud
+  Trash2, Plus, X, Hash, RefreshCw, Cloud, Languages, Loader2
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { isAdminUser } from '../config/logConfig';
 import { getSavedGitHubToken } from '../api/githubDictDb';
+import { translateText } from '../api/geminiApi';
 
 const STORAGE_KEY = 'malo_community_posts_v1';
 
@@ -82,7 +83,7 @@ const getDefaultSeedPosts = (lang) => {
 
 const Community = () => {
   const { user } = useAuth();
-  const { userLang } = useLanguage();
+  const { userLang, studyLang } = useLanguage();
   const isAdmin = isAdminUser(user);
 
   const ui = useMemo(() => {
@@ -188,6 +189,64 @@ const Community = () => {
   const [syncLoading, setSyncLoading] = useState(false);
   const [serverReady, setServerReady] = useState(true);
   const [syncError, setSyncError] = useState('');
+
+  // 게시글 / 댓글 실시간 번역 상태 (key -> { text, toLang, visible })
+  const [translationsMap, setTranslationsMap] = useState({});
+  const [translatingKey, setTranslatingKey] = useState(null);
+
+  const handleToggleTranslate = async (itemKey, rawText) => {
+    const cleanText = (rawText || '').trim();
+    if (!cleanText) return;
+
+    const existing = translationsMap[itemKey];
+    if (existing) {
+      setTranslationsMap((prev) => ({
+        ...prev,
+        [itemKey]: { ...existing, visible: !existing.visible }
+      }));
+      return;
+    }
+
+    const apiKey = (localStorage.getItem('geminiApiKey') || import.meta.env.VITE_GEMINI_API_KEY || '').trim();
+    if (!apiKey) {
+      const msg = userLang === 'id'
+        ? 'Masukkan Gemini API key di Pengaturan untuk menggunakan fitur terjemahan.'
+        : userLang === 'en'
+          ? 'Please add your Gemini API key in Settings to use translation.'
+          : '번역 기능을 사용하려면 [마이 → 설정]에서 Gemini API 키를 먼저 등록해 주세요.';
+      alert(msg);
+      return;
+    }
+
+    const hasHangul = /[가-힣]/.test(cleanText);
+    const detectedFrom = hasHangul ? 'ko' : (userLang === 'id' ? 'en' : 'id');
+    let targetLang = userLang || 'ko';
+    // 이미 내 모국어(한국어)로 쓰인 글을 눌렀다면 내가 배우는 언어로 번역
+    if (hasHangul && targetLang === 'ko') {
+      targetLang = (studyLang && studyLang !== 'ko') ? studyLang : 'id';
+    } else if (!hasHangul && targetLang !== 'ko' && detectedFrom === targetLang) {
+      targetLang = (studyLang && studyLang !== targetLang) ? studyLang : 'ko';
+    }
+
+    const modelName = localStorage.getItem('selectedGeminiModel') || 'gemini-3.1-flash-lite';
+    setTranslatingKey(itemKey);
+    try {
+      const translated = await translateText(cleanText, detectedFrom, targetLang, apiKey, modelName, 'casual');
+      setTranslationsMap((prev) => ({
+        ...prev,
+        [itemKey]: { text: translated, toLang: targetLang.toUpperCase(), visible: true }
+      }));
+    } catch (err) {
+      const errMsg = userLang === 'id'
+        ? `Gagal menerjemahkan: ${err.message}`
+        : userLang === 'en'
+          ? `Translation failed: ${err.message}`
+          : `번역 실패: ${err.message}`;
+      alert(errMsg);
+    } finally {
+      setTranslatingKey(null);
+    }
+  };
 
   const postFileInputRef = useRef(null);
 
@@ -653,6 +712,24 @@ const Community = () => {
                 {post.text && (
                   <div style={{ padding: '0 1rem 0.75rem', fontSize: '0.92rem', color: 'var(--text-color)', lineHeight: '1.6', whiteSpace: 'pre-wrap' }}>
                     {renderTextWithHashtags(post.text)}
+                    {translationsMap[`post_${post.id}`]?.visible && (
+                      <div style={{
+                        marginTop: '0.55rem',
+                        padding: '0.6rem 0.8rem',
+                        borderRadius: '10px',
+                        background: '#eef2ff',
+                        border: '1px solid #c7d2fe',
+                        fontSize: '0.86rem',
+                        color: '#1e1b4b',
+                        lineHeight: '1.55'
+                      }}>
+                        <div style={{ fontSize: '0.68rem', fontWeight: '800', color: '#4338ca', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <Languages size={11} />
+                          {userLang === 'id' ? 'Terjemahan' : userLang === 'en' ? 'Translated' : '번역'} ({translationsMap[`post_${post.id}`].toLang})
+                        </div>
+                        {translationsMap[`post_${post.id}`].text}
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -696,6 +773,35 @@ const Community = () => {
                       <MessageCircle size={18} />
                       <span>{(post.comments || []).length}</span>
                     </button>
+                    {post.text && (
+                      <button
+                        onClick={() => handleToggleTranslate(`post_${post.id}`, post.text)}
+                        disabled={translatingKey === `post_${post.id}`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          background: translationsMap[`post_${post.id}`]?.visible ? '#eef2ff' : 'none',
+                          border: translationsMap[`post_${post.id}`]?.visible ? '1px solid #c7d2fe' : 'none',
+                          borderRadius: '999px',
+                          padding: translationsMap[`post_${post.id}`]?.visible ? '2px 8px' : '2px 4px',
+                          cursor: 'pointer',
+                          color: translationsMap[`post_${post.id}`]?.visible ? '#4338ca' : 'var(--text-muted)',
+                          fontWeight: '700',
+                          fontSize: '0.8rem'
+                        }}
+                        title={userLang === 'id' ? 'Terjemahkan postingan' : userLang === 'en' ? 'Translate post' : '게시글 번역'}
+                      >
+                        {translatingKey === `post_${post.id}` ? <Loader2 size={15} className="spin" /> : <Languages size={17} />}
+                        <span>
+                          {translatingKey === `post_${post.id}`
+                            ? (userLang === 'id' ? 'Menerjemahkan...' : userLang === 'en' ? 'Translating...' : '번역 중')
+                            : translationsMap[`post_${post.id}`]?.visible
+                              ? (userLang === 'id' ? 'Tutup' : userLang === 'en' ? 'Hide' : '원문만')
+                              : (userLang === 'id' ? 'Terjemah' : userLang === 'en' ? 'Translate' : '번역')}
+                        </span>
+                      </button>
+                    )}
                   </div>
 
                   <button
@@ -721,9 +827,30 @@ const Community = () => {
                             <div style={{ background: '#fff', padding: '0.55rem 0.75rem', borderRadius: '12px', border: '1px solid var(--border-color)', flex: 1 }}>
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2px' }}>
                                 <span style={{ fontWeight: '700', fontSize: '0.78rem', color: 'var(--text-color)' }}>{c.authorName}</span>
-                                <span style={{ fontSize: '0.68rem', color: '#94a3b8' }}>{formatRelTime(c.createdAt)}</span>
+                                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                  {c.text && (
+                                    <button
+                                      onClick={() => handleToggleTranslate(`cmt_${c.id}`, c.text)}
+                                      disabled={translatingKey === `cmt_${c.id}`}
+                                      style={{
+                                        background: 'none', border: 'none', padding: '1px 4px', cursor: 'pointer',
+                                        color: translationsMap[`cmt_${c.id}`]?.visible ? '#4338ca' : '#94a3b8',
+                                        display: 'inline-flex', alignItems: 'center', gap: '2px', fontSize: '0.68rem', fontWeight: '700'
+                                      }}
+                                      title={userLang === 'id' ? 'Terjemahkan komentar' : userLang === 'en' ? 'Translate comment' : '댓글 번역'}
+                                    >
+                                      {translatingKey === `cmt_${c.id}` ? <Loader2 size={11} className="spin" /> : <Languages size={12} />}
+                                    </button>
+                                  )}
+                                  <span style={{ fontSize: '0.68rem', color: '#94a3b8' }}>{formatRelTime(c.createdAt)}</span>
+                                </div>
                               </div>
                               {c.text && <div style={{ fontSize: '0.84rem', color: 'var(--text-color)', lineHeight: '1.45' }}>{c.text}</div>}
+                              {translationsMap[`cmt_${c.id}`]?.visible && (
+                                <div style={{ marginTop: '4px', padding: '4px 8px', borderRadius: '8px', background: '#eef2ff', fontSize: '0.78rem', color: '#312e81', lineHeight: '1.4' }}>
+                                  {translationsMap[`cmt_${c.id}`].text}
+                                </div>
+                              )}
                               {c.photo && (
                                 <img src={c.photo} alt="" style={{ width: '100%', maxWidth: '220px', borderRadius: '8px', marginTop: '6px', display: 'block' }} />
                               )}
