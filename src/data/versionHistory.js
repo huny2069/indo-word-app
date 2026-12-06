@@ -4,17 +4,37 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.46';
+export const CURRENT_VERSION = 'v20.47';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "Malo 고밀도 학습지 스타일 PDF 내보내기 전면 개편(학습 언어 강조·품사/어근/유사어/반대어/암기팁 포함) 및 잔여 나나 문구 완전 제거";
+export const CURRENT_VERSION_SUMMARY = "모바일 선생님 특강 하단 재생 버튼 1줄 슬림 최적화 및 미설정 사용자용 API 키·AI 모델 초기 설정 안내 배너 추가";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Pembaruan Ekspor PDF Bergaya Lembar Belajar Malo (Fokus Bahasa Target, Kelas Kata, Akar, Sinonim & Tips)';
-  if (lang === 'en') return 'Redesigned High-Density Malo Study Sheet PDF Export (Target-Language Focus, POS, Root, Synonyms & Tips)';
+  if (lang === 'id') return 'Tombol Pemutar Kuliah Guru Lebih Ringkas di Ponsel & Panduan Cepat Pengaturan API Key dan Model AI';
+  if (lang === 'en') return 'Compact Single-Row Mobile Tutor Playback Bar & Clean API Key / AI Model Quick-Start Setup Banner';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.47',
+    date: '2026-12-06',
+    badge: 'UPDATE',
+    title: "모바일 선생님 특강 하단 재생 버튼 1줄 슬림 최적화 및 미설정 사용자용 API 키·AI 모델 초기 설정 안내 배너 추가",
+    title_id: "Tombol Pemutar Kuliah Guru Lebih Ringkas di Ponsel & Panduan Cepat Pengaturan API Key dan Model AI",
+    title_en: "Compact Single-Row Mobile Tutor Playback Bar & Clean API Key / AI Model Quick-Start Setup Banner",
+    highlights: [
+      "[모바일 특강 재생 컨트롤 1줄 슬림 개편] 스마트폰에서 3줄로 크게 쌓이던 [이전 · 이 슬라이드 듣기 · 전체 연속 듣기 · 다음] 버튼을 화면 비율에 맞는 36px 단일 가로줄로 압축해 강의 본문 가독 공간을 크게 넓혔습니다.",
+      "[API 키 발급 · AI 모델 선택 초기 설정 배너(ApiSetupBanner) 신설] Gemini API 키가 아직 연결되지 않은 사용자에게 [1. 무료 API 키 발급 및 입력 → 2. AI 모델 선택] 단계와 바로가기 버튼을 깔끔하게 안내하며, 키를 저장하면 즉시 자동으로 사라집니다."
+    ],
+    highlights_id: [
+      "[Kontrol Kuliah 1 Baris di Ponsel] Merampingkan tombol pemutar kuliah di layar ponsel menjadi satu baris tipis (36px) agar teks materi lebih lega.",
+      "[Banner Panduan Awal API Key & Model AI] Menampilkan panduan 2 langkah bersih untuk pengguna baru yang belum memasukkan Gemini API key, dan otomatis hilang setelah tersimpan."
+    ],
+    highlights_en: [
+      "[Compact 1-Row Mobile Tutor Controls] Compressed the 3-row mobile playback bar into a sleek 36px single row so the lesson content has maximum readable space.",
+      "[Clean API Key & Model Quick-Start Banner] Guides first-time users through getting a free Gemini API key and picking a model, then auto-hides the moment a key is saved."
+    ]
+  },
   {
     version: 'v20.46',
     date: '2026-12-06',

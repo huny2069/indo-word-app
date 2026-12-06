@@ -1074,15 +1074,31 @@ const AiTeacherModal = ({
           box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
         }
         @media (max-width: 600px) {
+          .malo-lecture-modal {
+            height: 94vh !important;
+            max-height: 94vh !important;
+            border-radius: 18px !important;
+          }
           .malo-lecture-controls {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 36px 1fr 1.12fr 36px;
+            gap: 0.4rem;
           }
+          .malo-lec-nav-btn {
+            height: 36px;
+            width: 36px;
+            padding: 0;
+            border-radius: 10px;
+          }
+          .malo-lec-nav-btn span {
+            display: none;
+          }
+          .malo-lec-single-btn,
           .malo-lec-all-btn {
-            grid-column: 1 / -1;
-            order: -1;
-          }
-          .malo-lec-single-btn {
-            grid-column: 1 / -1;
+            height: 36px;
+            padding: 0 0.55rem;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            gap: 4px;
           }
         }
         @keyframes fadeInUp {

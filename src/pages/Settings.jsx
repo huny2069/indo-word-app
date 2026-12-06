@@ -641,6 +641,7 @@ const Settings = () => {
       setModelList(fetched);
       localStorage.setItem('geminiModelList', JSON.stringify(fetched));
       localStorage.setItem('geminiApiKey', key);
+      window.dispatchEvent(new Event('gemini_key_updated'));
       setApiStatus('valid');
 
       // 선택 모델 유효성 체크 및 최신 모델 자동 승계

@@ -8,6 +8,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { isAdminUser } from '../config/logConfig';
 import { trackActivity } from '../utils/activityLogger';
+import ApiSetupBanner from './ApiSetupBanner';
 
 const Layout = () => {
   const location = useLocation();
@@ -261,6 +262,7 @@ const Layout = () => {
       </header>
 
       <main className="content">
+        <ApiSetupBanner />
         <Outlet />
       </main>
 
