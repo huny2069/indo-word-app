@@ -4,17 +4,35 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.49';
+export const CURRENT_VERSION = 'v20.50';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "Malo 라운지 게시글 및 댓글 원클릭 AI 번역 아이콘 버튼 추가";
+export const CURRENT_VERSION_SUMMARY = "iOS·안드로이드 홈 화면 바로가기(PWA) 앱 아이콘 및 앱 이름 Malo 마스코트로 전면 교체";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Tombol Ikon Terjemahan AI Sekali Klik untuk Postingan & Komentar di Malo Lounge';
-  if (lang === 'en') return 'One-Click AI Translate Icon Button for Malo Lounge Posts & Comments';
+  if (lang === 'id') return 'Pembaruan Ikon & Nama Aplikasi Layar Utama iOS/Android (PWA) dengan Maskot Malo';
+  if (lang === 'en') return 'Updated iOS & Android Home Screen (PWA) App Icons and Name to Malo Mascot';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.50',
+    date: '2026-12-06',
+    badge: 'UPDATE',
+    title: "iOS·안드로이드 홈 화면 바로가기(PWA) 앱 아이콘 및 앱 이름 Malo 마스코트로 전면 교체",
+    title_id: "Pembaruan Ikon & Nama Aplikasi Layar Utama iOS/Android (PWA) dengan Maskot Malo",
+    title_en: "Updated iOS & Android Home Screen (PWA) App Icons and Name to Malo Mascot",
+    highlights: [
+      "[iOS · 안드로이드 홈 화면 앱 아이콘 Malo 교체] 기존 바나나 나나 아이콘(apple-touch-icon, pwa-192, pwa-512, favicon)을 새 Malo 강아지·토끼 마스코트 정사각형 고화질 아이콘으로 교체했습니다.",
+      "[PWA 매니페스트 및 iOS 메타태그 완비] 홈 화면 설치 시 표시되는 앱 이름을 'Malo'로 변경하고, iOS Safari 전용 apple-touch-icon 링크와 캐시 무효화 쿼리(?v=malo2)를 적용했습니다."
+    ],
+    highlights_id: [
+      "[Ikon Layar Utama Malo Baru] Mengganti semua ikon PWA iOS & Android menjadi maskot Malo dan mengubah nama aplikasi menjadi 'Malo'."
+    ],
+    highlights_en: [
+      "[New Malo Home Screen Icons] Replaced all iOS & Android PWA icons with the new Malo Puppy & Bunny mascot and updated the app short name to 'Malo'."
+    ]
+  },
   {
     version: 'v20.49',
     date: '2026-12-06',
