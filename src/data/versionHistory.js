@@ -4,17 +4,38 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.47';
+export const CURRENT_VERSION = 'v20.48';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "모바일 선생님 특강 하단 재생 버튼 1줄 슬림 최적화 및 미설정 사용자용 API 키·AI 모델 초기 설정 안내 배너 추가";
+export const CURRENT_VERSION_SUMMARY = "단어장 'AI 특강' 라벨 버튼 직관화, 특강 화면 다음 챕터 함께 보기(PC 빈공간 해소) 및 모바일 본문 가독 공간 대폭 확대";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Tombol Pemutar Kuliah Guru Lebih Ringkas di Ponsel & Panduan Cepat Pengaturan API Key dan Model AI';
-  if (lang === 'en') return 'Compact Single-Row Mobile Tutor Playback Bar & Clean API Key / AI Model Quick-Start Setup Banner';
+  if (lang === 'id') return 'Tombol "Kuliah AI" Lebih Jelas di Kosakata, Pratinjau Bab Berikutnya & Ruang Baca Lebih Luas di Ponsel';
+  if (lang === 'en') return 'Clear "AI Lesson" Button Label, Dual-Chapter Next-Step View & Maximized Mobile Reading Space';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.48',
+    date: '2026-12-06',
+    badge: 'UPDATE',
+    title: "단어장 'AI 특강' 라벨 버튼 직관화, 특강 화면 다음 챕터 함께 보기(PC 빈공간 해소) 및 모바일 본문 가독 공간 대폭 확대",
+    title_id: "Tombol 'Kuliah AI' Lebih Jelas di Kosakata, Pratinjau Bab Berikutnya & Ruang Baca Lebih Luas di Ponsel",
+    title_en: "Clear 'AI Lesson' Button Label, Dual-Chapter Next-Step View & Maximized Mobile Reading Space",
+    highlights: [
+      "[단어장 'AI 특강' 버튼 직관성 개선] 기존 학사모 아이콘만 있던 버튼을 아이콘+텍스트 라벨([AI 특강] / [Kuliah AI] / [AI Lesson]) 필 버튼으로 변경해 처음 사용하는 분도 기능을 즉시 알 수 있도록 개선했습니다.",
+      "[특강 다음 챕터 함께 보기 (빈 공간 완벽 활용)] PC와 태블릿에서 현재 챕터 아래 비어 있던 영역에 다음 챕터 전체 내용을 함께 표시하며, 클릭하면 즉시 해당 챕터로 이동합니다.",
+      "[모바일 본문 영역 대폭 확대] 스마트폰에서 헤더·여백·글자 크기를 비율에 맞게 슬림화하여 한 화면에 훨씬 많은 강의 내용이 보이도록 최적화했습니다."
+    ],
+    highlights_id: [
+      "[Tombol 'Kuliah AI' Lebih Jelas] Mengganti ikon tanpa teks menjadi tombol pil berlabel jelas (Kuliah AI).",
+      "[Tampilan 2 Bab Sekaligus & Optimasi Ponsel] Menampilkan bab berikutnya di bawah bab aktif untuk mengisi ruang kosong PC serta memperluas area baca di ponsel."
+    ],
+    highlights_en: [
+      "[Clear 'AI Lesson' Pill Button] Replaced the unlabeled graduation cap icon with an explicit icon + text pill button.",
+      "[Dual-Chapter View & Mobile Density] Displays the next chapter right below the active slide to eliminate blank desktop space and expands readable text area on phones."
+    ]
+  },
   {
     version: 'v20.47',
     date: '2026-12-06',

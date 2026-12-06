@@ -30,6 +30,10 @@ const UI_TEXT = {
     playingAll: '전체 강의 연속 재생 중',
     playingSingle: '현재 슬라이드 재생 중',
     summaryLabel: '핵심 요약',
+    nextChapterBadge: '다음 챕터 · 클릭하여 이동',
+    lessonDoneTitle: '8단계 특강을 모두 확인했습니다',
+    lessonDoneBtn: '1단계부터 다시 보기',
+    nextWordBtn: '다음 단어 특강 보기',
     prevSlide: '이전',
     nextSlide: '다음',
     playSingle: '이 슬라이드 듣기',
@@ -62,6 +66,10 @@ const UI_TEXT = {
     playingAll: 'Memutar seluruh kuliah',
     playingSingle: 'Memutar slide ini',
     summaryLabel: 'Inti Materi',
+    nextChapterBadge: 'Bab Berikutnya · Klik untuk pindah',
+    lessonDoneTitle: 'Semua 8 tahap kuliah selesai',
+    lessonDoneBtn: 'Ulangi dari Tahap 1',
+    nextWordBtn: 'Lanjut ke Kata Berikutnya',
     prevSlide: 'Sebelumnya',
     nextSlide: 'Berikutnya',
     playSingle: 'Putar Slide',
@@ -94,6 +102,10 @@ const UI_TEXT = {
     playingAll: 'Playing full lesson',
     playingSingle: 'Playing slide',
     summaryLabel: 'Key Takeaway',
+    nextChapterBadge: 'Next Chapter · Click to jump',
+    lessonDoneTitle: 'All 8 lesson steps complete',
+    lessonDoneBtn: 'Restart from Step 1',
+    nextWordBtn: 'Next Word Lesson',
     prevSlide: 'Prev',
     nextSlide: 'Next',
     playSingle: 'Listen Slide',
@@ -465,8 +477,10 @@ const AiTeacherModal = ({
   };
 
   const currentSlide = slides[currentIndex];
+  const nextSlide = currentIndex + 1 < slides.length ? slides[currentIndex + 1] : null;
   const getTypeLabel = (type) => ui.types[type] || ui.types.default;
   const currentAccent = TYPE_ACCENT[currentSlide?.type] || TYPE_ACCENT.intro;
+  const nextAccent = TYPE_ACCENT[nextSlide?.type] || TYPE_ACCENT.intro;
 
   const renderTextWithTarget = (text) => {
     const parts = text.split(/(<target>.*?<\/target>)/g);
@@ -528,41 +542,43 @@ const AiTeacherModal = ({
       >
         {/* Top Header */}
         <div
+          className="malo-lec-header"
           style={{
-            padding: '0.95rem 1.25rem',
+            padding: '0.85rem 1.2rem',
             background: '#ffffff',
             borderBottom: '1px solid #e2e8f0',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: '0.75rem'
+            gap: '0.6rem'
           }}
         >
           {/* Left: Malo Bunny Mascot + Word */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 220px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0, flex: '1 1 200px' }}>
             <img
               src="/images/malo/sticker-study.jpg"
               alt="Malo Tutor"
+              className="malo-lec-avatar"
               style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '14px',
+                width: '40px',
+                height: '40px',
+                borderRadius: '12px',
                 objectFit: 'cover',
                 border: '1px solid #e2e8f0',
                 flexShrink: 0
               }}
             />
             <div style={{ minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: '800', color: '#4f46e5', background: '#eef2ff', padding: '2px 8px', borderRadius: '999px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                <span className="malo-lec-brand-badge" style={{ fontSize: '0.7rem', fontWeight: '800', color: '#4f46e5', background: '#eef2ff', padding: '2px 7px', borderRadius: '999px' }}>
                   {ui.tutorTitle}
                 </span>
-                <h2 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a', fontWeight: '800', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <h2 className="malo-lec-word" style={{ margin: 0, fontSize: '1.12rem', color: '#0f172a', fontWeight: '800', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {activeResolved.targetWord || activeWord?.word}
                 </h2>
               </div>
-              <p style={{ margin: '0.15rem 0 0', color: '#64748b', fontSize: '0.84rem', fontWeight: '600', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <p className="malo-lec-meaning" style={{ margin: '0.1rem 0 0', color: '#64748b', fontSize: '0.82rem', fontWeight: '600', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {activeResolved.nativeMeaning || activeWord?.meaning}
               </p>
             </div>
@@ -726,12 +742,13 @@ const AiTeacherModal = ({
         {/* Curriculum Step Tabs */}
         {!isLoading && !error && slides.length > 0 && (
           <div
+            className="malo-lec-tabs"
             style={{
-              padding: '0.65rem 1.25rem',
+              padding: '0.55rem 1.2rem',
               background: '#ffffff',
               borderBottom: '1px solid #e2e8f0',
               display: 'flex',
-              gap: '0.4rem',
+              gap: '0.35rem',
               overflowX: 'auto',
               scrollbarWidth: 'none'
             }}
@@ -772,9 +789,10 @@ const AiTeacherModal = ({
 
         {/* Main Lecture Content Area */}
         <div
+          className="malo-lec-scroll"
           style={{
             flex: 1,
-            padding: '1.25rem',
+            padding: '1rem 1.2rem',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: isLoading || error ? 'center' : 'flex-start',
@@ -812,26 +830,26 @@ const AiTeacherModal = ({
               {error}
             </div>
           ) : currentSlide ? (
-            <div
-              key={`${currentWordIdx}-${currentIndex}`}
-              style={{
-                width: '100%',
-                maxWidth: '720px',
-                background: '#ffffff',
-                borderRadius: '20px',
-                border: isPlaying ? '1.5px solid #6366f1' : '1px solid #e2e8f0',
-                boxShadow: isPlaying ? '0 8px 28px rgba(79, 70, 229, 0.1)' : '0 2px 10px rgba(15, 23, 42, 0.04)',
-                padding: '1.5rem 1.6rem',
-                animation: 'fadeInUp 0.25s ease-out',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1.1rem',
-                margin: '0 auto'
-              }}
-            >
-              {/* Slide Header Row */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ width: '100%', maxWidth: '760px', display: 'flex', flexDirection: 'column', gap: '0.85rem', margin: '0 auto' }}>
+              {/* 현재 활성 챕터 카드 */}
+              <div
+                key={`${currentWordIdx}-${currentIndex}`}
+                className="malo-lec-card"
+                style={{
+                  width: '100%',
+                  background: '#ffffff',
+                  borderRadius: '18px',
+                  border: isPlaying ? '1.5px solid #4f46e5' : '1.5px solid #c7d2fe',
+                  boxShadow: isPlaying ? '0 8px 24px rgba(79, 70, 229, 0.12)' : '0 2px 10px rgba(15, 23, 42, 0.04)',
+                  padding: '1.25rem 1.4rem',
+                  animation: 'fadeInUp 0.22s ease-out',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.85rem'
+                }}
+              >
+                {/* Slide Header Row */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.45rem' }}>
                   <span
                     style={{
                       display: 'inline-flex',
@@ -840,95 +858,194 @@ const AiTeacherModal = ({
                       background: currentAccent.bg,
                       color: currentAccent.color,
                       border: `1px solid ${currentAccent.border}`,
-                      padding: '4px 12px',
+                      padding: '3px 10px',
                       borderRadius: '999px',
                       fontWeight: '800',
-                      fontSize: '0.8rem'
+                      fontSize: '0.78rem'
                     }}
                   >
                     <BookOpen size={13} />
                     {currentIndex + 1} / {slides.length} · {getTypeLabel(currentSlide.type)}
                   </span>
+
+                  {isPlaying && (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        background: '#ecfdf5',
+                        color: '#047857',
+                        padding: '3px 10px',
+                        borderRadius: '999px',
+                        fontWeight: '700',
+                        fontSize: '0.74rem',
+                        border: '1px solid #a7f3d0'
+                      }}
+                    >
+                      <span className="live-indicator" />
+                      {isAutoPlayAll
+                        ? `${ui.playingAll}${playlist.length > 1 ? ` (${currentWordIdx + 1}/${playlist.length})` : ''}`
+                        : ui.playingSingle}
+                    </span>
+                  )}
                 </div>
 
-                {isPlaying && (
-                  <span
+                {/* Optional Slide Title */}
+                {currentSlide.title && (
+                  <h3
+                    className="malo-lec-title"
                     style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      background: '#ecfdf5',
-                      color: '#047857',
-                      padding: '4px 11px',
-                      borderRadius: '999px',
-                      fontWeight: '700',
-                      fontSize: '0.76rem',
-                      border: '1px solid #a7f3d0'
+                      margin: 0,
+                      fontSize: '1.1rem',
+                      fontWeight: '800',
+                      color: '#0f172a',
+                      lineHeight: '1.35'
                     }}
                   >
-                    <span className="live-indicator" />
-                    {isAutoPlayAll
-                      ? `${ui.playingAll}${playlist.length > 1 ? ` (${currentWordIdx + 1}/${playlist.length})` : ''}`
-                      : ui.playingSingle}
-                  </span>
+                    {stripEmojis(currentSlide.title)}
+                  </h3>
+                )}
+
+                {/* Lecture Narration Body */}
+                <div
+                  className="malo-lec-body"
+                  style={{
+                    fontSize: '1.02rem',
+                    lineHeight: '1.78',
+                    fontWeight: '500',
+                    color: '#1e293b',
+                    wordBreak: 'keep-all',
+                    textAlign: 'left',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.55rem'
+                  }}
+                >
+                  {currentSlide.content.split('\n').filter(Boolean).map((line, i) => (
+                    <p key={i} style={{ margin: 0 }}>
+                      {renderTextWithTarget(stripEmojis(line))}
+                    </p>
+                  ))}
+                </div>
+
+                {/* Optional Key Summary Callout */}
+                {currentSlide.summary && (
+                  <div
+                    style={{
+                      marginTop: '0.15rem',
+                      padding: '0.7rem 0.9rem',
+                      borderRadius: '12px',
+                      background: '#f8fafc',
+                      border: '1px solid #e2e8f0',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '0.5rem',
+                      textAlign: 'left'
+                    }}
+                  >
+                    <CheckCircle2 size={16} color="#4f46e5" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <div style={{ fontSize: '0.84rem', lineHeight: '1.5', color: '#334155' }}>
+                      <span style={{ fontWeight: '800', color: '#4f46e5', marginRight: '5px' }}>{ui.summaryLabel}:</span>
+                      <span style={{ fontWeight: '600' }}>{renderTextWithTarget(stripEmojis(currentSlide.summary))}</span>
+                    </div>
+                  </div>
                 )}
               </div>
 
-              {/* Optional Slide Title */}
-              {currentSlide.title && (
-                <h3
-                  style={{
-                    margin: 0,
-                    fontSize: '1.18rem',
-                    fontWeight: '800',
-                    color: '#0f172a',
-                    lineHeight: '1.4'
-                  }}
-                >
-                  {stripEmojis(currentSlide.title)}
-                </h3>
-              )}
-
-              {/* Lecture Narration Body */}
-              <div
-                style={{
-                  fontSize: '1.08rem',
-                  lineHeight: '1.85',
-                  fontWeight: '500',
-                  color: '#1e293b',
-                  wordBreak: 'keep-all',
-                  textAlign: 'left',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.65rem'
-                }}
-              >
-                {currentSlide.content.split('\n').filter(Boolean).map((line, i) => (
-                  <p key={i} style={{ margin: 0 }}>
-                    {renderTextWithTarget(stripEmojis(line))}
-                  </p>
-                ))}
-              </div>
-
-              {/* Optional Key Summary Callout */}
-              {currentSlide.summary && (
+              {/* PC/태블릿: 다음 챕터 바로 아래 함께 표시 (빈 공간 활용 & 클릭 시 즉시 이동) */}
+              {nextSlide ? (
                 <div
+                  className="malo-next-chapter-card"
+                  onClick={() => {
+                    stopPlayback();
+                    setCurrentIndex(currentIndex + 1);
+                  }}
                   style={{
-                    marginTop: '0.25rem',
-                    padding: '0.85rem 1rem',
-                    borderRadius: '14px',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
+                    width: '100%',
+                    background: '#ffffff',
+                    borderRadius: '16px',
+                    border: '1px dashed #cbd5e1',
+                    padding: '1.05rem 1.3rem',
+                    cursor: 'pointer',
+                    opacity: 0.9,
+                    transition: 'all 0.15s ease',
                     display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: '0.6rem',
-                    textAlign: 'left'
+                    flexDirection: 'column',
+                    gap: '0.6rem'
                   }}
                 >
-                  <CheckCircle2 size={17} color="#4f46e5" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <div style={{ fontSize: '0.88rem', lineHeight: '1.55', color: '#334155' }}>
-                    <span style={{ fontWeight: '800', color: '#4f46e5', marginRight: '6px' }}>{ui.summaryLabel}:</span>
-                    <span style={{ fontWeight: '600' }}>{renderTextWithTarget(stripEmojis(currentSlide.summary))}</span>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem' }}>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '5px',
+                        background: nextAccent.bg,
+                        color: nextAccent.color,
+                        border: `1px solid ${nextAccent.border}`,
+                        padding: '2.5px 9px',
+                        borderRadius: '999px',
+                        fontWeight: '800',
+                        fontSize: '0.74rem'
+                      }}
+                    >
+                      {currentIndex + 2} / {slides.length} · {getTypeLabel(nextSlide.type)}
+                    </span>
+                    <span style={{ fontSize: '0.74rem', fontWeight: '700', color: '#4f46e5', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      {ui.nextChapterBadge} <ChevronRight size={14} />
+                    </span>
+                  </div>
+
+                  {nextSlide.title && (
+                    <div style={{ fontSize: '0.98rem', fontWeight: '800', color: '#1e293b', textAlign: 'left' }}>
+                      {stripEmojis(nextSlide.title)}
+                    </div>
+                  )}
+
+                  <div style={{ fontSize: '0.92rem', lineHeight: '1.68', color: '#475569', textAlign: 'left', wordBreak: 'keep-all', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                    {nextSlide.content.split('\n').filter(Boolean).map((line, i) => (
+                      <p key={i} style={{ margin: 0 }}>
+                        {renderTextWithTarget(stripEmojis(line))}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className="malo-next-chapter-card"
+                  style={{
+                    width: '100%',
+                    background: '#ffffff',
+                    borderRadius: '16px',
+                    border: '1px solid #e2e8f0',
+                    padding: '1rem 1.25rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '0.75rem'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.9rem', fontWeight: '800', color: '#0f172a' }}>
+                    <CheckCircle2 size={18} color="#059669" />
+                    <span>{ui.lessonDoneTitle}</span>
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <button
+                      onClick={() => { stopPlayback(); setCurrentIndex(0); }}
+                      style={{ padding: '0.45rem 0.85rem', borderRadius: '9px', border: '1px solid #cbd5e1', background: '#f8fafc', color: '#334155', fontWeight: '700', fontSize: '0.8rem', cursor: 'pointer' }}
+                    >
+                      {ui.lessonDoneBtn}
+                    </button>
+                    {currentWordIdx + 1 < playlist.length && (
+                      <button
+                        onClick={() => handleSelectWord(currentWordIdx + 1)}
+                        style={{ padding: '0.45rem 0.85rem', borderRadius: '9px', border: 'none', background: '#4f46e5', color: '#ffffff', fontWeight: '800', fontSize: '0.8rem', cursor: 'pointer' }}
+                      >
+                        {ui.nextWordBtn}
+                      </button>
+                    )}
                   </div>
                 </div>
               )}
@@ -1073,11 +1190,52 @@ const AiTeacherModal = ({
           white-space: nowrap;
           box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
         }
+        .malo-next-chapter-card:hover {
+          opacity: 1 !important;
+          border-color: #818cf8 !important;
+          background: #fafaff !important;
+        }
         @media (max-width: 600px) {
           .malo-lecture-modal {
-            height: 94vh !important;
-            max-height: 94vh !important;
-            border-radius: 18px !important;
+            height: 95vh !important;
+            max-height: 95vh !important;
+            border-radius: 16px !important;
+          }
+          .malo-lec-header {
+            padding: 0.55rem 0.75rem !important;
+            gap: 0.45rem !important;
+          }
+          .malo-lec-avatar {
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 9px !important;
+          }
+          .malo-lec-brand-badge {
+            display: none !important;
+          }
+          .malo-lec-word {
+            font-size: 1rem !important;
+          }
+          .malo-lec-meaning {
+            font-size: 0.76rem !important;
+          }
+          .malo-lec-tabs {
+            padding: 0.4rem 0.75rem !important;
+          }
+          .malo-lec-scroll {
+            padding: 0.65rem 0.75rem !important;
+          }
+          .malo-lec-card {
+            padding: 0.95rem 1rem !important;
+            border-radius: 14px !important;
+            gap: 0.65rem !important;
+          }
+          .malo-lec-title {
+            font-size: 0.98rem !important;
+          }
+          .malo-lec-body {
+            font-size: 0.93rem !important;
+            line-height: 1.65 !important;
           }
           .malo-lecture-controls {
             grid-template-columns: 36px 1fr 1.12fr 36px;

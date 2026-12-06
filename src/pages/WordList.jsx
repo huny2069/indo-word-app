@@ -957,13 +957,31 @@ const WordList = () => {
                                 {w.topic}
                              </span>
                            )}
-                           <button onClick={(e) => { e.stopPropagation(); setSelectedTeacherWord(w); }} style={{ background: '#fff1f0', border: 'none', borderRadius: '50%', cursor: 'pointer', color: '#ff4d4f', padding: '10px' }} title="AI 선생님 강의 듣기">
-                              <GraduationCap size={20} />
+                           <button
+                             onClick={(e) => { e.stopPropagation(); setSelectedTeacherWord(w); }}
+                             style={{
+                               background: (Array.isArray(w.ai_lecture) && w.ai_lecture.length > 0) ? '#eef2ff' : '#ffffff',
+                               border: (Array.isArray(w.ai_lecture) && w.ai_lecture.length > 0) ? '1px solid #c7d2fe' : '1px solid #cbd5e1',
+                               borderRadius: '999px',
+                               cursor: 'pointer',
+                               color: (Array.isArray(w.ai_lecture) && w.ai_lecture.length > 0) ? '#4338ca' : '#334155',
+                               padding: '6px 11px',
+                               display: 'inline-flex',
+                               alignItems: 'center',
+                               gap: '5px',
+                               fontSize: '0.78rem',
+                               fontWeight: '800',
+                               whiteSpace: 'nowrap'
+                             }}
+                             title={userLang === 'id' ? 'Buka Kuliah Guru Malo (8 Tahap)' : userLang === 'en' ? 'Open 8-Step Malo AI Tutor Lesson' : 'Malo 선생님 8단계 AI 특강 열기'}
+                           >
+                              <GraduationCap size={15} color="#4f46e5" />
+                              <span>{userLang === 'id' ? 'Kuliah AI' : userLang === 'en' ? 'AI Lesson' : 'AI 특강'}</span>
                            </button>
-                           <button onClick={(e) => { e.stopPropagation(); playAudio(w.word, w.study_lang); }} style={{ background: '#f0f7ff', border: 'none', borderRadius: '50%', cursor: 'pointer', color: '#1976d2', padding: '10px' }}>
-                              <Volume2 size={20} />
+                           <button onClick={(e) => { e.stopPropagation(); playAudio(w.word, w.study_lang); }} style={{ background: '#f0f7ff', border: 'none', borderRadius: '50%', cursor: 'pointer', color: '#1976d2', padding: '9px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }} title={t('btn_listen') || '듣기'}>
+                              <Volume2 size={18} />
                            </button>
-                           <span style={{ fontSize: '0.75rem', background: '#f5f5f5', padding: '4px 10px', borderRadius: '50px', color: '#666', minWidth: '40px', textAlign: 'center', fontWeight: '800' }}>{getPosTranslation(w.pos)}</span>
+                           <span style={{ fontSize: '0.75rem', background: '#f5f5f5', padding: '4px 10px', borderRadius: '50px', color: '#666', minWidth: '40px', textAlign: 'center', fontWeight: '800' }}>{getPosTranslation(w.pos, w)}</span>
                         </div>
                       </div>
 
