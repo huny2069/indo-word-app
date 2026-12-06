@@ -4,17 +4,38 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.43';
+export const CURRENT_VERSION = 'v20.44';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "Malo 선생님 특강 마스코트 이미지 누락 수정 및 중앙 통계 24시간 전 세계 사용자 클라우드 로그 수집(/api/logs) 구축";
+export const CURRENT_VERSION_SUMMARY = "Malo 선생님 특강 언어 역전(모국어를 강의하던 버그) 원천 차단 및 잘못 캐시된 강의 자동 재교정";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Perbaikan Gambar Maskot Kuliah Guru Malo & Koleksi Log Pengunjung Cloud 24/7 (/api/logs)';
-  if (lang === 'en') return 'Fixed Malo Tutor Mascot Image & Added 24/7 Cross-Device Cloud Analytics Endpoint (/api/logs)';
+  if (lang === 'id') return 'Perbaikan Bug Arah Bahasa Kuliah Guru Malo (Selalu Mengajar Bahasa Target) & Pembaruan Cache Otomatis';
+  if (lang === 'en') return 'Fixed Malo Tutor Language Direction Bug (Always Teaches Target Language) & Auto-Corrected Cached Lessons';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.44',
+    date: '2026-12-06',
+    badge: 'BUGFIX',
+    title: "Malo 선생님 특강 언어 역전(모국어를 강의하던 버그) 원천 차단 및 잘못 캐시된 강의 자동 재교정",
+    title_id: "Perbaikan Bug Arah Bahasa Kuliah Guru Malo (Selalu Mengajar Bahasa Target) & Pembaruan Cache Otomatis",
+    title_en: "Fixed Malo Tutor Language Direction Bug (Always Teaches Target Language) & Auto-Corrected Cached Lessons",
+    highlights: [
+      "[특강 언어 역전 버그 완벽 수정] 단어장에 역방향으로 저장된 단어(예: word='도와주다', meaning='membantu, menolong')나 study_lang이 모국어와 겹치는 단어에서도 반드시 학습 대상 언어(예: 인도네시아어)를 모국어로 강의하도록 자동 교정 로직을 적용했습니다.",
+      "[잘못 캐시된 구버전 특강 자동 감지·재생성] 이미 모국어 단어를 강의하도록 잘못 저장된 기존 특강 캐시가 있으면 자동으로 감지해 올바른 학습 언어 강의로 즉시 다시 생성합니다.",
+      "[특강 카드 상단 여백 최적화] 단계 탭 바로 아래에 강의 카드가 깔끔하게 배치되도록 상단 불필요한 빈 여백을 제거했습니다."
+    ],
+    highlights_id: [
+      "[Perbaikan Arah Bahasa Kuliah] Secara otomatis mendeteksi dan memperbaiki kata yang tersimpan terbalik agar guru selalu mengajarkan bahasa yang sedang dipelajari.",
+      "[Auto-Perbarui Cache Salah] Jika kuliah lama tersimpan dalam arah bahasa yang keliru, sistem otomatis membuat ulang dengan bahasa target yang benar."
+    ],
+    highlights_en: [
+      "[Fixed Reversed-Language Lectures] Automatically detects swapped word/meaning entries or mismatched study_lang so Malo Tutor always teaches your active target language.",
+      "[Auto-Regenerate Bad Cached Lectures] Detects and automatically regenerates previously cached lectures that taught the native language by mistake."
+    ]
+  },
   {
     version: 'v20.43',
     date: '2026-12-06',

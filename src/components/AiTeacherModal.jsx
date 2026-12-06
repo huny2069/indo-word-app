@@ -125,6 +125,60 @@ const TYPE_ACCENT = {
   answer: { bg: '#f0fdfa', color: '#0f766e', border: '#99f6e4' }
 };
 
+const HAS_HANGUL = /[가-힣]/;
+
+const resolveLectureTarget = (wordObj, userLang, studyLang) => {
+  const effectiveStudyLang = (studyLang && studyLang !== userLang)
+    ? studyLang
+    : (userLang === 'ko' ? 'id' : 'ko');
+
+  if (!wordObj) {
+    return { targetWord: '', nativeMeaning: '', effectiveStudyLang };
+  }
+
+  let targetWord = (wordObj.word || '').trim();
+  let nativeMeaning = (wordObj.meaning || '').trim();
+
+  // 한국어 사용자가 외국어(인도네시아어/영어)를 배울 때, word에 한국어가 들어가고 meaning에 외국어가 들어간 역방향 단어 자동 교정
+  if (userLang === 'ko' && effectiveStudyLang !== 'ko') {
+    if (HAS_HANGUL.test(targetWord) && nativeMeaning && !HAS_HANGUL.test(nativeMeaning)) {
+      const tmp = targetWord;
+      targetWord = nativeMeaning;
+      nativeMeaning = tmp;
+    }
+  }
+  // 외국인 사용자가 한국어를 배울 때, word에 외국어가 들어가고 meaning에 한국어가 들어간 역방향 단어 자동 교정
+  if (userLang !== 'ko' && effectiveStudyLang === 'ko') {
+    if (!HAS_HANGUL.test(targetWord) && nativeMeaning && HAS_HANGUL.test(nativeMeaning)) {
+      const tmp = targetWord;
+      targetWord = nativeMeaning;
+      nativeMeaning = tmp;
+    }
+  }
+
+  return { targetWord, nativeMeaning, effectiveStudyLang };
+};
+
+const isWrongLanguageCachedLecture = (lectureSlides, userLang, effectiveStudyLang) => {
+  if (!Array.isArray(lectureSlides) || lectureSlides.length === 0) return true;
+  const allTargets = lectureSlides
+    .map(s => (s?.content || ''))
+    .join(' ')
+    .match(/<target>(.*?)<\/target>/gi) || [];
+
+  if (allTargets.length === 0) return false;
+  const innerTexts = allTargets.map(t => t.replace(/<\/?target>/gi, '').trim()).filter(Boolean);
+
+  // 한국어 사용자가 인도네시아어/영어를 배우는데 <target> 안에 한글이 들어가 있으면 잘못 생성된 구버전 캐시
+  if (userLang === 'ko' && effectiveStudyLang !== 'ko') {
+    const hangulTargets = innerTexts.filter(txt => HAS_HANGUL.test(txt));
+    if (hangulTargets.length > 0 && hangulTargets.length >= innerTexts.length * 0.5) {
+      return true;
+    }
+  }
+  return false;
+};
+
 const AiTeacherModal = ({
   wordData,
   wordList = null,
@@ -143,6 +197,7 @@ const AiTeacherModal = ({
   const playlist = Array.isArray(wordList) && wordList.length > 0 ? wordList : (wordData ? [wordData] : []);
   const [currentWordIdx, setCurrentWordIdx] = useState(initialWordIndex);
   const activeWord = playlist[currentWordIdx] || wordData;
+  const activeResolved = resolveLectureTarget(activeWord, userLang, studyLang);
 
   const [slides, setSlides] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -183,13 +238,28 @@ const AiTeacherModal = ({
       setIsLoading(true);
       setError(null);
 
-      if (!forceRegenerate && targetWord.ai_lecture && Array.isArray(targetWord.ai_lecture) && targetWord.ai_lecture.length > 0) {
+      const resolved = resolveLectureTarget(targetWord, userLang, studyLang);
+      const cachedValid =
+        !forceRegenerate &&
+        targetWord.ai_lecture &&
+        Array.isArray(targetWord.ai_lecture) &&
+        targetWord.ai_lecture.length > 0 &&
+        (!targetWord._lectureStudyLang || targetWord._lectureStudyLang === resolved.effectiveStudyLang) &&
+        !isWrongLanguageCachedLecture(targetWord.ai_lecture, userLang, resolved.effectiveStudyLang);
+
+      if (cachedValid) {
         setSlides(targetWord.ai_lecture);
         setIsLoading(false);
         return targetWord.ai_lecture;
       }
 
-      const data = await generateWordLecture(targetWord, apiKey, modelName, userLang, targetWord.study_lang || studyLang);
+      const normalizedWordForLecture = {
+        ...targetWord,
+        word: resolved.targetWord,
+        meaning: resolved.nativeMeaning
+      };
+
+      const data = await generateWordLecture(normalizedWordForLecture, apiKey, modelName, userLang, resolved.effectiveStudyLang);
       if (data && Array.isArray(data)) {
         setSlides(data);
         setCurrentIndex(0);
@@ -197,7 +267,12 @@ const AiTeacherModal = ({
           usageMetadata: data._usageMetadata,
           modelUsed: data._modelUsed || modelName
         } : null;
-        const updatedWord = { ...targetWord, ai_lecture: data, _lectureUsage: usageObj };
+        const updatedWord = {
+          ...targetWord,
+          ai_lecture: data,
+          _lectureUsage: usageObj,
+          _lectureStudyLang: resolved.effectiveStudyLang
+        };
         await updateWord(updatedWord);
         if (onUpdateWord) onUpdateWord(updatedWord);
 
@@ -484,11 +559,11 @@ const AiTeacherModal = ({
                   {ui.tutorTitle}
                 </span>
                 <h2 style={{ margin: 0, fontSize: '1.15rem', color: '#0f172a', fontWeight: '800', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {activeWord?.word}
+                  {activeResolved.targetWord || activeWord?.word}
                 </h2>
               </div>
               <p style={{ margin: '0.15rem 0 0', color: '#64748b', fontSize: '0.84rem', fontWeight: '600', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {activeWord?.meaning}
+                {activeResolved.nativeMeaning || activeWord?.meaning}
               </p>
             </div>
           </div>
@@ -751,7 +826,7 @@ const AiTeacherModal = ({
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '1.1rem',
-                margin: 'auto 0'
+                margin: '0 auto'
               }}
             >
               {/* Slide Header Row */}

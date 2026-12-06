@@ -743,10 +743,25 @@ export const generateWordLecture = async (wordData, apiKey, modelName = 'gemini-
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${cleanKey}`;
 
-  // 언어 이름 매핑
+  // 언어 이름 매핑 (모국어와 학습언어가 절대 같아지지 않도록 안전장치 적용)
   const langNames = { ko: '한국어(Korean)', id: '인도네시아어(Indonesian)', en: '영어(English)' };
-  const targetLangName = langNames[studyLang] || '인도네시아어(Indonesian)';
+  const safeStudyLang = (studyLang && studyLang !== userLang) ? studyLang : (userLang === 'ko' ? 'id' : 'ko');
+  const targetLangName = langNames[safeStudyLang] || '인도네시아어(Indonesian)';
   const nativeLangName = langNames[userLang] || '한국어(Korean)';
+
+  // 역방향 저장 단어 안전 교정 (예: 한국어 사용자가 외국어를 배우는데 word에 한글, meaning에 외국어가 들어온 경우)
+  const hasHangul = /[가-힣]/;
+  let targetWordStr = (wordData.word || '').trim();
+  let nativeMeaningStr = (wordData.meaning || '').trim();
+  if (userLang === 'ko' && safeStudyLang !== 'ko' && hasHangul.test(targetWordStr) && nativeMeaningStr && !hasHangul.test(nativeMeaningStr)) {
+    const tmp = targetWordStr;
+    targetWordStr = nativeMeaningStr;
+    nativeMeaningStr = tmp;
+  } else if (userLang !== 'ko' && safeStudyLang === 'ko' && !hasHangul.test(targetWordStr) && nativeMeaningStr && hasHangul.test(nativeMeaningStr)) {
+    const tmp = targetWordStr;
+    targetWordStr = nativeMeaningStr;
+    nativeMeaningStr = tmp;
+  }
 
   const extraContext = [
     wordData.pos ? `품사: ${wordData.pos}` : '',
@@ -757,14 +772,19 @@ export const generateWordLecture = async (wordData, apiKey, modelName = 'gemini-
   ].filter(Boolean).join(' / ');
 
   const promptText = `
-당신은 ${nativeLangName} 학습자에게 ${targetLangName}를 가르치는 최정상급 언어 교육 전문가이자 친절한 1:1 전담 튜터입니다.
-학습자가 단어 "${wordData.word}" (뜻: ${wordData.meaning}${extraContext ? ` | 참고정보: ${extraContext}` : ''})를 완벽하게 이해하고 실제 회화에서 바로 써먹을 수 있도록, 체계적이고 깊이 있는 8단계 커리큘럼 강의를 설계해 주세요.
+당신은 ${nativeLangName} 사용자를 대상으로 **${targetLangName}**를 가르치는 최정상급 언어 교육 전문가이자 친절한 1:1 전담 튜터입니다.
+학습자가 배우려는 **${targetLangName}** 단어 "${targetWordStr}" (${nativeLangName} 뜻: ${nativeMeaningStr}${extraContext ? ` | 참고정보: ${extraContext}` : ''})를 완벽하게 이해하고 실제 회화에서 바로 써먹을 수 있도록, 체계적이고 깊이 있는 8단계 커리큘럼 강의를 설계해 주세요.
+
+[절대 준수: 언어 방향 규칙]
+- 가르쳐야 할 대상 단어는 **${targetLangName}**의 "${targetWordStr}" 입니다. 절대 모국어(${nativeLangName}) 단어("${nativeMeaningStr}")를 가르치거나 분석하지 마세요!
+- 강의 설명 언어는 반드시 **${nativeLangName}**로 작성하세요.
+- <target>...</target> 태그 안에는 오직 **${targetLangName}** 단어·구·문장만 넣으세요. 모국어(${nativeLangName}) 텍스트는 절대 <target> 태그로 감싸지 마세요.
 
 [핵심 강의 품질 기준]
 1. 뻔하고 추상적인 칭찬이나 빈말을 줄이고, 학습자가 "아, 이렇게 쓰면 되는구나!" 하고 무릎을 칠 만한 구체적이고 실용적인 정보를 담으세요.
 2. 모든 설명은 반드시 **${nativeLangName}**로 작성하고, 자연스럽고 친근한 강의 말투로 작성하세요.
 3. 설명과 예문 속에 나오는 모든 **${targetLangName}** 단어·구·문장은 TTS 발음 전환과 시각적 강조를 위해 반드시 <target>표현</target> 태그로 감싸세요.
-   예시: "<target>termotivasi</target>는 어근 <target>motivasi</target>에 접두사 <target>ter</target>가 결합해, 의도하지 않았는데 저절로 의욕이 솟아오른 상태를 뜻합니다."
+   예시: "<target>membantu</target>는 어근 <target>bantu</target>에 접두사 <target>mem</target>이 결합해 누군가를 돕는다는 능동 동사가 됩니다."
 4. **이모지 사용 절대 금지**: 어떤 필드에도 이모지를 넣지 마세요.
 5. **TTS 친화적 문장 작성**: 음성 합성이 어색하게 읽지 않도록 물결표(~), 과도한 느낌표/물음표, 괄호 남발을 피하세요. '~하다', '~에' 대신 '무엇을 하다', '어디에'처럼 자연스럽게 풀어서 작성하세요.
 6. 각 슬라이드의 "content"는 3~5문장 분량으로 충분히 알차게 작성하고, "summary"에는 한눈에 복습할 핵심 공식이나 요약 1줄을 담으세요.
@@ -774,50 +794,50 @@ export const generateWordLecture = async (wordData, apiKey, modelName = 'gemini-
   {
     "type": "intro",
     "title": "핵심 이미지와 첫인상 (${nativeLangName}로 작성)",
-    "summary": "이 단어의 핵심 느낌을 1줄로 요약",
-    "content": "이 단어('${wordData.word}')가 원어민 머릿속에 어떤 장면과 이미지로 떠오르는지 생생하게 설명하고, 발음이나 강세에서 주의할 포인트 1가지를 짚어주세요."
+    "summary": "이 ${targetLangName} 단어의 핵심 느낌을 1줄로 요약",
+    "content": "${targetLangName} 단어 <target>${targetWordStr}</target>가 원어민 머릿속에 어떤 장면과 이미지로 떠오르는지 생생하게 설명하고, 발음이나 강세에서 주의할 포인트 1가지를 짚어주세요."
   },
   {
     "type": "grammar",
     "title": "어근·접사 해부와 파생어 확장 (${nativeLangName}로 작성)",
     "summary": "어근 + 접사 결합 공식 및 핵심 파생어",
-    "content": "품사, 어근(Kata Dasar 또는 어원), 접두사/접미사가 결합되어 지금의 뜻이 만들어진 원리를 명쾌하게 분해해 주세요. 같은 어근에서 파생되어 함께 외우면 좋은 관련 단어 2개도 <target>태그</target>로 묶어 뜻과 함께 알려주세요."
+    "content": "<target>${targetWordStr}</target>의 품사, 어근(Kata Dasar 또는 어원), 접두사/접미사가 결합되어 지금의 뜻이 만들어진 원리를 명쾌하게 분해해 주세요. 같은 어근에서 파생되어 함께 외우면 좋은 관련 ${targetLangName} 단어 2개도 <target>태그</target>로 묶어 뜻과 함께 알려주세요."
   },
   {
     "type": "collocation",
     "title": "원어민 필수 단짝 표현 (${nativeLangName}로 작성)",
     "summary": "자주 붙어 다니는 핵심 청크(Chunk) 2~3개",
-    "content": "이 단어 혼자 외우지 않고 통째로 외워야 하는 필수 단짝 표현(동사+명사, 부사+형용사 등) 2~3가지를 <target>표현</target>과 해석으로 알려주고, 어떤 상황에서 쓰는지 설명해 주세요."
+    "content": "<target>${targetWordStr}</target> 혼자 외우지 않고 통째로 외워야 하는 ${targetLangName} 필수 단짝 표현(동사+명사, 부사+형용사 등) 2~3가지를 <target>표현</target>과 ${nativeLangName} 해석으로 알려주고, 어떤 상황에서 쓰는지 설명해 주세요."
   },
   {
     "type": "usage",
     "title": "상황별 실전 예문: 격식 vs 일상 (${nativeLangName}로 작성)",
     "summary": "공식 상황과 일상 대화에서의 활용 비교",
-    "content": "직장·뉴스 등 격식 있는 자리에서 쓰는 문장 1개와, 친구·가족과의 일상 대화에서 쓰는 문장 1개를 각각 <target>예문</target>과 자연스러운 ${nativeLangName} 해석, 그리고 문장 구조 포인트와 함께 제시해 주세요."
+    "content": "직장·뉴스 등 격식 있는 자리에서 쓰는 ${targetLangName} 문장 1개와, 친구·가족과의 일상 대화에서 쓰는 ${targetLangName} 문장 1개를 각각 <target>예문</target>과 자연스러운 ${nativeLangName} 해석, 그리고 문장 구조 포인트와 함께 제시해 주세요."
   },
   {
     "type": "spoken",
     "title": "현지인 구어체와 대화 어조 팁 (${nativeLangName}로 작성)",
     "summary": "실제 현지 대화에서 자연스럽게 들리는 비결",
-    "content": "교과서와 다른 실제 현지인의 구어체 활용법(줄임말, 자주 붙는 어미·추임새, 말할 때의 감정과 톤)을 생생한 짧은 대화 예시와 함께 전수해 주세요."
+    "content": "교과서와 다른 실제 ${targetLangName} 원어민의 구어체 활용법(줄임말, 자주 붙는 어미·추임새, 말할 때의 감정과 톤)을 생생한 짧은 대화 예시와 함께 전수해 주세요."
   },
   {
     "type": "nuance",
     "title": "유사어 비교와 흔한 실수 주의 (${nativeLangName}로 작성)",
     "summary": "헷갈리는 표현과의 결정적 차이점",
-    "content": "학습자가 가장 자주 헷갈려 하는 유사어 1~2개(또는 반대어)와 정확히 어떤 뉘앙스·상황 차이가 있는지 비교하고, 외국인이 흔히 저지르는 어색한 표현 실수 1가지를 짚어 바로잡아 주세요."
+    "content": "학습자가 가장 자주 헷갈려 하는 ${targetLangName} 유사어 1~2개(또는 반대어)와 정확히 어떤 뉘앙스·상황 차이가 있는지 비교하고, 외국인이 흔히 저지르는 어색한 표현 실수 1가지를 짚어 바로잡아 주세요."
   },
   {
     "type": "question",
     "title": "실전 확인 돌발 퀴즈 (${nativeLangName}로 작성)",
     "summary": "오늘 배운 뉘앙스와 활용을 직접 확인해 보세요",
-    "content": "방금 배운 핵심 문법이나 뉘앙스를 제대로 이해했는지 점검하는 실전 빈칸 채우기 또는 상황 선택 퀴즈 1문제를 내주세요. 보기(1번, 2번, 3번)를 깔끔하게 제시하되 정답은 절대 여기에 공개하지 마세요."
+    "content": "방금 배운 ${targetLangName} 핵심 문법이나 뉘앙스를 제대로 이해했는지 점검하는 실전 빈칸 채우기 또는 상황 선택 퀴즈 1문제를 내주세요. 보기(1번, 2번, 3번)를 깔끔하게 제시하되 정답은 절대 여기에 공개하지 마세요."
   },
   {
     "type": "answer",
     "title": "정답 해설과 오늘의 최종 정리 (${nativeLangName}로 작성)",
     "summary": "정답 핵심 근거 + 한 줄 암기 정리",
-    "content": "퀴즈의 정답을 공개하고 왜 그 보기가 정답이고 다른 보기는 어색한지 짧고 명확하게 해설해 주세요. 마지막으로 오늘 배운 '${wordData.word}'를 오래 기억할 수 있는 한 줄 핵심 정리로 마무리하세요."
+    "content": "퀴즈의 정답을 공개하고 왜 그 보기가 정답이고 다른 보기는 어색한지 짧고 명확하게 해설해 주세요. 마지막으로 오늘 배운 ${targetLangName} 단어 <target>${targetWordStr}</target>를 오래 기억할 수 있는 한 줄 핵심 정리로 마무리하세요."
   }
 ]
 `;
