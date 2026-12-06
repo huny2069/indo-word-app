@@ -3,7 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import {
   Home, BookOpen, BookMarked, GraduationCap, Settings as SettingsIcon,
   Sparkles, AlertCircle, Info, Languages, ChevronDown, BarChart3,
-  LogOut, ArrowRight
+  LogOut, ArrowRight, MessageCircleHeart
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -52,6 +52,7 @@ const Layout = () => {
       '/learn': 'Learn',
       '/incorrect': 'Incorrect Notes',
       '/guide': 'Guide',
+      '/community': 'Malo Lounge',
       '/api-guide': 'API Guide',
       '/settings': 'Settings',
       '/statistics': 'Statistics'
@@ -67,12 +68,15 @@ const Layout = () => {
     }
   }, [location.pathname]);
 
+  const communityLabel = userLang === 'id' ? 'Lounge' : userLang === 'en' ? 'Lounge' : '라운지';
+
   const navItems = [
     { path: '/', label: t('nav_dashboard'), icon: <Home size={20} /> },
     { path: '/generate', label: t('nav_generate'), icon: <Sparkles size={20} /> },
     { path: '/translate', label: t('nav_translate'), icon: <Languages size={20} /> },
     { path: '/words', label: t('nav_words'), icon: <BookOpen size={20} /> },
     { path: '/learn', label: t('nav_learn'), icon: <GraduationCap size={20} /> },
+    { path: '/community', label: communityLabel, icon: <MessageCircleHeart size={20} /> },
     { path: '/incorrect', label: t('nav_incorrect'), icon: <AlertCircle size={20} /> },
     { path: '/guide', label: t('nav_guide'), icon: <Info size={20} /> },
     { path: '/settings', label: t('nav_settings'), icon: <SettingsIcon size={20} /> },
@@ -94,12 +98,12 @@ const Layout = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', textDecoration: 'none' }}>
             <img
-              src="/pwa-192x192.png"
-              alt="Inko"
-              style={{ width: '28px', height: '28px', borderRadius: '8px', objectFit: 'cover' }}
+              src="/images/malo/mascot-duo.jpg"
+              alt="Malo"
+              style={{ width: '30px', height: '30px', borderRadius: '9px', objectFit: 'cover', border: '1px solid var(--border-color)' }}
             />
             <span style={{ fontWeight: '800', letterSpacing: '-0.5px', fontSize: '1.15rem', color: 'var(--text-color)' }}>
-              Inko
+              Malo
             </span>
           </Link>
 

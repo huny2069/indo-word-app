@@ -94,6 +94,31 @@ const Settings = () => {
       .replace(/[^a-zA-Z0-9]/g, '_');
   };
 
+  // 초보자도 쉽게 이해하는 3개국어(ko/id/en) AI 모델 가이드
+  const getBeginnerModelGuide = (modelId, lang) => {
+    const id = (modelId || '').toLowerCase();
+    const isPro = id.includes('pro') || id.includes('carbon');
+    const isNeon = id.includes('neon');
+    const isLite = id.includes('lite') || id.includes('8b');
+
+    if (lang === 'id') {
+      if (isPro) return { badge: 'Penalaran Tertinggi', text: 'Paling pintar untuk analisis tata bahasa mendalam dan penjelasan detail (respon sedikit lebih lambat).' };
+      if (isNeon) return { badge: 'Analisis Cepat', text: 'Kecepatan tinggi dengan kualitas analisis kalimat dan konteks yang sangat tajam.' };
+      if (isLite) return { badge: 'Ringan & Super Cepat', text: 'Respon paling cepat dan ringan, cocok untuk terjemahan singkat dan pembuatan kosakata cepat.' };
+      return { badge: 'Rekomendasi Utama', text: 'Cepat, akurat, dan seimbang. Pilihan terbaik untuk membuat kosakata dan belajar sehari-hari.' };
+    }
+    if (lang === 'en') {
+      if (isPro) return { badge: 'Top-Tier Reasoning', text: 'Smartest option for deep grammar breakdowns and complex explanations (slightly slower).' };
+      if (isNeon) return { badge: 'Fast Deep Analysis', text: 'Combines high speed with sharper multi-step language and nuance analysis.' };
+      if (isLite) return { badge: 'Ultra-Fast & Light', text: 'Instant responses, ideal for quick translations and lightweight vocabulary generation.' };
+      return { badge: 'Best All-Rounder', text: 'Fast, accurate, and well-balanced. Recommended default for everyday study and word generation.' };
+    }
+    if (isPro) return { badge: '최상위 심층 추론', text: '응답은 다소 느리지만 가장 정밀하고 깊이 있는 문법 해설과 어근 분석에 강합니다.' };
+    if (isNeon) return { badge: '고속 정밀 분석', text: '빠른 속도를 유지하면서 문맥·뉘앙스·예문 분석을 더욱 정교하게 처리합니다.' };
+    if (isLite) return { badge: '초고속 경량형', text: '응답 속도가 매우 빨라 가벼운 단어 생성이나 즉각적인 번역에 부담 없이 쓰기 좋습니다.' };
+    return { badge: '기본 추천 균형형', text: '속도와 정확도의 균형이 가장 뛰어나 처음 사용하는 분의 단어 생성·번역·학습에 가장 알맞습니다.' };
+  };
+
   // 모델 정보 필드를 가져오는 헬퍼 (구글 API 공식 메타데이터 우선)
   const getModelField = (model, field) => {
     if (!model) return '';
@@ -642,8 +667,9 @@ const Settings = () => {
 
   return (
     <div className="page"style={{ maxWidth: '800px', margin: '0 auto' }}>
-      <header style={{ textAlign: 'center', marginBottom: '2rem' }}>
-        <h2 style={{ fontSize: '1.8rem', fontWeight: '900', color: 'var(--nana-dark)', marginBottom: '0.6rem' }}>{t('set_title')}</h2>
+      <header style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--text-color)', marginBottom: '0.5rem' }}>{t('set_title')}</h2>
+        {isAdminUser(user) && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.6rem' }}>
           <div style={{ 
             display: 'inline-flex', 
@@ -651,38 +677,30 @@ const Settings = () => {
             flexWrap: 'wrap',
             justifyContent: 'center',
             gap: '8px', 
-            padding: '8px 16px', 
-            borderRadius: '24px', 
-            background: 'linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%)', 
-            border: '1.5px solid #cbd5e1',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 6px rgba(0,0,0,0.04)'
+            padding: '6px 14px', 
+            borderRadius: '999px', 
+            background: '#f1f5f9', 
+            border: '1px solid #cbd5e1'
           }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981', display: 'inline-block', boxShadow: '0 0 6px #10b981' }}></span>
-            <span style={{ fontSize: '0.8rem', color: '#1e293b', fontWeight: '900', letterSpacing: '0.3px' }}>
-              {userLang === 'id' ? 'Info Versi:' : userLang === 'en' ? 'Version:' : '버전 정보:'} <span style={{ color: '#2563eb' }}>{CURRENT_VERSION}</span> <span style={{ color: '#64748b', fontWeight: '700' }}>({CURRENT_VERSION_DATE})</span>
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }}></span>
+            <span style={{ fontSize: '0.78rem', color: '#1e293b', fontWeight: '700' }}>
+              {userLang === 'id' ? 'Versi:' : userLang === 'en' ? 'Version:' : '버전:'} <span style={{ color: '#2563eb' }}>{CURRENT_VERSION}</span> <span style={{ color: '#64748b' }}>({CURRENT_VERSION_DATE})</span>
             </span>
-            {isAdminUser(user) && (
-              <button
-                onClick={() =>setShowPatchNotes(prev => !prev)}
-                style={{
-                  background: showPatchNotes ? '#1e293b' : '#2563eb',
-                  color: '#fff',
-                  border: 'none',
-                  padding: '4px 12px',
-                  borderRadius: '14px',
-                  fontSize: '0.75rem',
-                  fontWeight: '800',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  transition: 'all 0.2s ease',
-                  boxShadow: '0 2px 4px rgba(37, 99, 235, 0.2)'
-                }}
-              >
-                 {userLang === 'id' ? (showPatchNotes ? 'Tutup Catatan ▲' : 'Catatan Patch ▼') : userLang === 'en' ? (showPatchNotes ? 'Hide Patch Notes ▲' : 'Patch Notes ▼') : `패치 내역 ${showPatchNotes ? '닫기 ▲' : '보기 ▼'}`}
-              </button>
-            )}
+            <button
+              onClick={() => setShowPatchNotes(prev => !prev)}
+              style={{
+                background: showPatchNotes ? '#1e293b' : '#2563eb',
+                color: '#fff',
+                border: 'none',
+                padding: '3px 10px',
+                borderRadius: '999px',
+                fontSize: '0.74rem',
+                fontWeight: '700',
+                cursor: 'pointer'
+              }}
+            >
+              {userLang === 'id' ? (showPatchNotes ? 'Tutup Catatan' : 'Catatan Patch') : userLang === 'en' ? (showPatchNotes ? 'Hide Patch Notes' : 'Patch Notes') : `패치 내역 ${showPatchNotes ? '닫기' : '보기'}`}
+            </button>
           </div>
 
           {isAdminUser(user) && showPatchNotes && (
@@ -775,6 +793,7 @@ const Settings = () => {
             </div>
           )}
         </div>
+        )}
       </header>
 
       {/* 1. UI 언어 설정 */}
@@ -997,12 +1016,25 @@ const Settings = () => {
                         )}
                     </div>
                     
-                    <div style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.6', background: '#fff', padding: '0.9rem', borderRadius: '10px', border: '1px solid #f1f5f9' }}>
-                        <strong style={{ color: '#2563eb', marginRight: '6px' }}>
-                            {t('set_model_official_guide')}:
-                        </strong>
-                        {getModelField(selectedModelInfo, 'googleDescription') || 'Google Gemini API'}
-                    </div>
+                    {(() => {
+                      const guide = getBeginnerModelGuide(selectedModelInfo.id, userLang);
+                      return (
+                        <div style={{ display: 'grid', gap: '0.5rem' }}>
+                          <div style={{ fontSize: '0.85rem', color: '#0f172a', lineHeight: '1.55', background: '#fff', padding: '0.8rem 0.9rem', borderRadius: '10px', border: '1px solid #fde68a' }}>
+                            <span style={{ display: 'inline-block', fontSize: '0.72rem', fontWeight: '800', color: '#b45309', background: '#fef3c7', padding: '2px 7px', borderRadius: '6px', marginRight: '6px' }}>
+                              {guide.badge}
+                            </span>
+                            {guide.text}
+                          </div>
+                          {getModelField(selectedModelInfo, 'googleDescription') && (
+                            <div style={{ fontSize: '0.78rem', color: '#64748b', lineHeight: '1.5', background: '#f8fafc', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #f1f5f9' }}>
+                              <strong style={{ color: '#334155', marginRight: '5px' }}>{t('set_model_official_guide')}:</strong>
+                              {getModelField(selectedModelInfo, 'googleDescription')}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
                 </div>
             )}
         </div>

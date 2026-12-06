@@ -127,13 +127,13 @@ const Login = () => {
         </div>
 
         <img
-          src="/images/hero-study.jpg"
-          alt="Inko"
-          style={{ width: '100%', height: '165px', objectFit: 'cover', borderRadius: '14px', marginBottom: '1.25rem' }}
+          src="/images/malo/mascot-duo.jpg"
+          alt="Malo"
+          style={{ width: '132px', height: '132px', objectFit: 'cover', borderRadius: '24px', marginBottom: '1rem', border: '1px solid var(--border-color)' }}
         />
 
-        <h1 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--text-color)', margin: '0 0 0.4rem 0', letterSpacing: '-0.4px' }}>
-          Inko
+        <h1 style={{ fontSize: '1.75rem', fontWeight: '800', color: 'var(--text-color)', margin: '0 0 0.4rem 0', letterSpacing: '-0.5px' }}>
+          Malo
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: '0 0 1.5rem 0', lineHeight: '1.5' }}>
           {t('login_subtitle_1')}

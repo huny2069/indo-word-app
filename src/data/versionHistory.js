@@ -4,17 +4,43 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.37';
+export const CURRENT_VERSION = 'v20.38';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "신규 구글 계정 로그인 시 초기 모국어·학습언어 선택(온보딩) 누락, 언어 강제 초기화 및 JWT Base64URL 디코딩 오류 수정";
+export const CURRENT_VERSION_SUMMARY = "Malo 리브랜딩(강아지·토끼 마스코트), 트렌디 라운지 게시판(사진·스티커), 학습하기 UI 개편·스피드 짝맞추기 게임·4지선다 오표기 수정 및 3개국어 AI 모델 가이드";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Perbaikan Onboarding Pemilihan Bahasa untuk Akun Google Baru, Reset Bahasa & Dekode JWT Base64URL';
-  if (lang === 'en') return 'Fixed Missing Onboarding for New Google Accounts, Language Overwrite Bug & Base64URL JWT Decoding';
+  if (lang === 'id') return 'Rebranding Malo, Malo Lounge (Foto & Stiker), Pembaruan Belajar & Game Cocok Kata, Perbaikan Kuis 4 Pilihan & Panduan Model AI 3 Bahasa';
+  if (lang === 'en') return 'Malo Rebrand with Puppy & Bunny Mascots, Trendy Malo Lounge Board, Speed Match Game, 4-Choice Quiz Fix & 3-Language AI Model Guide';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.38',
+    date: '2026-12-06',
+    badge: 'MAJOR',
+    title: "Malo 리브랜딩(강아지·토끼 마스코트), 트렌디 라운지 게시판(사진·스티커), 학습하기 UI 개편·스피드 짝맞추기 게임·4지선다 오표기 수정 및 3개국어 AI 모델 가이드",
+    title_id: "Rebranding Malo, Malo Lounge (Foto & Stiker), Pembaruan Belajar & Game Cocok Kata, Perbaikan Kuis 4 Pilihan & Panduan Model AI 3 Bahasa",
+    title_en: "Malo Rebrand with Puppy & Bunny Mascots, Trendy Malo Lounge Board, Speed Match Game, 4-Choice Quiz Fix & 3-Language AI Model Guide",
+    highlights: [
+      "[Malo 리브랜딩 & 강아지·토끼 마스코트] 사이트 이름을 Malo로 리브랜딩하고, 시바 강아지·흰 토끼 마스코트 듀오 및 전용 스티커 5종을 제작해 네비게이션·로그인·학습하기·라운지에 적용했습니다.",
+      "[트렌디 커뮤니티 'Malo 라운지' 신설] 인스타그램·틱톡 감성의 피드형 게시판을 추가해 해시태그, 사진 자동압축 업로드, Malo 강아지·토끼 스티커 첨부(게시글 및 댓글 모두 지원), 좋아요·북마크 기능을 제공합니다.",
+      "[학습하기 UI 개편 · 4지선다 오표기 버그 수정 · 스피드 짝맞추기 게임] 한국어 사용자의 4지선다 보기에 인도네시아어가 섞여 나오던 교차 언어 필터 버그를 원천 차단하고, 타이머·콤보·최고기록이 적용된 '스피드 짝맞추기 게임' 모드를 추가했습니다.",
+      "[3개국어 AI 모델 초보자 가이드 & 비관리자 패치노트 완전 숨김] 설정의 AI 모델 카드에 한국어·인도네시아어·영어 사용자별 쉬운 모델 선택 가이드를 추가하고, 비관리자 계정에서는 버전·패치노트 영역이 절대 노출되지 않도록 권한 판별을 엄격화했습니다."
+    ],
+    highlights_id: [
+      "[Rebranding Malo & Maskot Anak Anjing & Kelinci] Mengubah merek menjadi Malo lengkap dengan paket 5 stiker maskot kustom.",
+      "[Malo Lounge Baru] Papan komunitas bergaya Instagram/TikTok dengan unggah foto, stiker Malo di postingan & komentar, suka, dan simpan.",
+      "[Perbaikan Kuis 4 Pilihan & Game Cocok Kata] Memperbaiki bug bahasa campuran pada opsi kuis serta menambah mode Speed Match Game dengan kombo & timer.",
+      "[Panduan Model AI 3 Bahasa & Catatan Patch Khusus Admin] Menambahkan penjelasan model ramah pemula dalam 3 bahasa dan menyembunyikan catatan patch dari akun non-admin."
+    ],
+    highlights_en: [
+      "[Malo Rebrand & Puppy/Bunny Mascots] Rebranded to Malo with custom Shiba puppy & white bunny duo artwork and 5-sticker pack.",
+      "[New Malo Lounge Community] Added an Instagram/TikTok-inspired social feed supporting compressed photo uploads, Malo stickers in posts & comments, likes, bookmarks, and hashtags.",
+      "[4-Choice Quiz Fix & Speed Match Game] Eliminated cross-language distractor contamination in multiple-choice quizzes and added a timed combo Speed Match Game.",
+      "[3-Language AI Model Guide & Strict Admin-Only Patch Notes] Added beginner-friendly model guidance in KO/ID/EN and ensured patch notes never appear for non-admin accounts."
+    ]
+  },
   {
     version: 'v20.37',
     date: '2026-12-06',

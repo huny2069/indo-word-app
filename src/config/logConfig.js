@@ -34,13 +34,15 @@ export const DEFAULT_GOOGLE_SCRIPT_URL =
  */
 export const isAdminUser = (user = null) => {
   try {
-    let email = (user?.email || '').toLowerCase().trim();
-    if (!email && typeof window !== 'undefined') {
+    let email = '';
+    if (user && typeof user === 'object') {
+      email = (user.email || '').toLowerCase().trim();
+    } else if (typeof window !== 'undefined') {
       try {
         const savedAuth = JSON.parse(localStorage.getItem('auth_user') || 'null');
-        email = (savedAuth?.email || localStorage.getItem('user_email') || '').toLowerCase().trim();
+        email = (savedAuth?.email || '').toLowerCase().trim();
       } catch {
-        email = (localStorage.getItem('user_email') || '').toLowerCase().trim();
+        email = '';
       }
     }
 
