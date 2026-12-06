@@ -94,29 +94,65 @@ const Settings = () => {
       .replace(/[^a-zA-Z0-9]/g, '_');
   };
 
-  // 초보자도 쉽게 이해하는 3개국어(ko/id/en) AI 모델 가이드
+  // 초보자도 쉽게 이해하는 3개국어(ko/id/en) 핵심 5종 AI 모델 가이드
   const getBeginnerModelGuide = (modelId, lang) => {
     const id = (modelId || '').toLowerCase();
-    const isPro = id.includes('pro') || id.includes('carbon');
-    const isNeon = id.includes('neon');
-    const isLite = id.includes('lite') || id.includes('8b');
 
     if (lang === 'id') {
-      if (isPro) return { badge: 'Penalaran Tertinggi', text: 'Paling pintar untuk analisis tata bahasa mendalam dan penjelasan detail (respon sedikit lebih lambat).' };
-      if (isNeon) return { badge: 'Analisis Cepat', text: 'Kecepatan tinggi dengan kualitas analisis kalimat dan konteks yang sangat tajam.' };
-      if (isLite) return { badge: 'Ringan & Super Cepat', text: 'Respon paling cepat dan ringan, cocok untuk terjemahan singkat dan pembuatan kosakata cepat.' };
-      return { badge: 'Rekomendasi Utama', text: 'Cepat, akurat, dan seimbang. Pilihan terbaik untuk membuat kosakata dan belajar sehari-hari.' };
+      if (id.includes('3.1-flash-lite')) {
+        return { badge: 'Default Tercepat', text: 'Paling ringan dan paling cepat. Cocok untuk pembuatan kosakata instan, terjemahan harian, dan penggunaan hemat.' };
+      }
+      if (id.includes('3.5-flash-lite')) {
+        return { badge: 'Ringan & Lebih Akurat', text: 'Tetap sangat cepat seperti versi 3.1, namun lebih rapi dalam memahami kalimat dan arti kata.' };
+      }
+      if (id.includes('3.6-flash')) {
+        return { badge: 'Standar Seimbang', text: 'Keseimbangan ideal antara kecepatan dan ketepatan tata bahasa untuk contoh kalimat dan belajar rutin.' };
+      }
+      if (id.includes('3.8-flash')) {
+        return { badge: 'Performa Tinggi', text: 'Sangat baik untuk analisis akar kata, perbedaan nuansa, dan menyusun kuliah Guru Malo 8 tahap yang detail.' };
+      }
+      if (id.includes('hydrogen')) {
+        return { badge: 'Penalaran Mendalam', text: 'Model generasi Gemini 4 dengan pemahaman konteks paling dalam untuk kuliah intensif dan terjemahan paling natural.' };
+      }
+      return { badge: 'Model AI', text: 'Cepat dan andal untuk pembuatan kosakata, terjemahan, dan pembelajaran bahasa.' };
     }
+
     if (lang === 'en') {
-      if (isPro) return { badge: 'Top-Tier Reasoning', text: 'Smartest option for deep grammar breakdowns and complex explanations (slightly slower).' };
-      if (isNeon) return { badge: 'Fast Deep Analysis', text: 'Combines high speed with sharper multi-step language and nuance analysis.' };
-      if (isLite) return { badge: 'Ultra-Fast & Light', text: 'Instant responses, ideal for quick translations and lightweight vocabulary generation.' };
-      return { badge: 'Best All-Rounder', text: 'Fast, accurate, and well-balanced. Recommended default for everyday study and word generation.' };
+      if (id.includes('3.1-flash-lite')) {
+        return { badge: 'Fastest Default', text: 'Lightest and fastest model. Best default for instant word generation, quick translations, and everyday study.' };
+      }
+      if (id.includes('3.5-flash-lite')) {
+        return { badge: 'Light & Upgraded', text: 'Keeps ultra-fast Lite responsiveness while improving sentence comprehension and definition accuracy.' };
+      }
+      if (id.includes('3.6-flash')) {
+        return { badge: 'Balanced Standard', text: 'Well-balanced speed and accuracy for reliable examples, grammar notes, and smooth translations.' };
+      }
+      if (id.includes('3.8-flash')) {
+        return { badge: 'High-Performance Flash', text: 'Excels at detailed root/affix breakdowns, subtle nuance comparisons, and rich 8-step Malo Tutor lessons.' };
+      }
+      if (id.includes('hydrogen')) {
+        return { badge: 'Flagship Reasoning', text: 'Next-gen Gemini 4 model delivering the deepest reasoning, most natural translations, and top-quality study lectures.' };
+      }
+      return { badge: 'AI Model', text: 'Fast and reliable for vocabulary generation, translation, and language lessons.' };
     }
-    if (isPro) return { badge: '최상위 심층 추론', text: '응답은 다소 느리지만 가장 정밀하고 깊이 있는 문법 해설과 어근 분석에 강합니다.' };
-    if (isNeon) return { badge: '고속 정밀 분석', text: '빠른 속도를 유지하면서 문맥·뉘앙스·예문 분석을 더욱 정교하게 처리합니다.' };
-    if (isLite) return { badge: '초고속 경량형', text: '응답 속도가 매우 빨라 가벼운 단어 생성이나 즉각적인 번역에 부담 없이 쓰기 좋습니다.' };
-    return { badge: '기본 추천 균형형', text: '속도와 정확도의 균형이 가장 뛰어나 처음 사용하는 분의 단어 생성·번역·학습에 가장 알맞습니다.' };
+
+    // 한국어 (기본)
+    if (id.includes('3.1-flash-lite')) {
+      return { badge: '초경량 기본 추천', text: '가장 빠르고 가벼운 기본 모델입니다. 부담 없이 빠른 단어 생성, 즉각적인 번역, 일상 학습에 가장 적합합니다.' };
+    }
+    if (id.includes('3.5-flash-lite')) {
+      return { badge: '향상된 초고속 경량', text: '3.1 Flash Lite의 빠른 속도는 유지하면서 문장 이해도와 뜻·예문 정확도를 한 단계 끌어올린 경량 모델입니다.' };
+    }
+    if (id.includes('3.6-flash')) {
+      return { badge: '균형 잡힌 표준형', text: '속도와 품질의 균형이 뛰어난 표준 Flash 모델입니다. 안정적인 단어 생성과 자연스러운 번역에 알맞습니다.' };
+    }
+    if (id.includes('3.8-flash')) {
+      return { badge: '고성능 강의·분석형', text: '빠른 응답에 정교한 추론력을 더해 어근·접사 분해, 유사어 뉘앙스 비교, 8단계 선생님 특강에 특히 강합니다.' };
+    }
+    if (id.includes('hydrogen')) {
+      return { badge: '차세대 심층 추론', text: 'Gemini 4 세대 플래그십 모델로, 가장 깊이 있는 문맥 이해와 최고 수준의 8단계 강의 노트·정밀 번역을 제공합니다.' };
+    }
+    return { badge: '표준 AI 모델', text: '단어 생성, 번역, 강의 노트에 안정적으로 사용할 수 있는 모델입니다.' };
   };
 
   // 모델 정보 필드를 가져오는 헬퍼 (구글 API 공식 메타데이터 우선)
@@ -234,7 +270,11 @@ const Settings = () => {
           const desc = typeof item === 'object' ? (item.googleDescription || item.description || '') : '';
           const disp = typeof item === 'object' ? (item.displayName || item.name || '') : '';
           return id && !isDeprecatedOrUnsupportedModel(id, desc, disp);
-        }).slice(0, 6);
+        });
+        // 핵심 5종이 모두 포함되지 않은 구형 캐시는 최신 CURATED_MODELS 5종으로 정리
+        if (cleanedModels.length < 5) {
+          cleanedModels = CURATED_MODELS;
+        }
         setModelList(cleanedModels);
         localStorage.setItem('geminiModelList', JSON.stringify(cleanedModels));
       } catch (e) {}
@@ -1057,10 +1097,10 @@ const Settings = () => {
                 >
                     {displayModels.map(m => {
                         const name = getModelField(m, 'name') || m.name;
-                        const shortDesc = getModelField(m, 'short') || m.shortDesc;
+                        const badgeText = getBeginnerModelGuide(m.id, userLang)?.badge || m.shortDesc;
                         return (
                             <option key={m.id} value={m.id}>
-                                {name} {shortDesc ? ` | ${shortDesc}` : ''}
+                                {name} {badgeText ? ` — ${badgeText}` : ''}
                             </option>
                         );
                     })}

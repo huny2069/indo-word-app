@@ -538,45 +538,67 @@ export const regenerateWordData = async (wordObj, apiKey, modelName = 'gemini-3.
  */
 export const CURATED_MODELS = [
   {
+    id: 'gemini-3.1-flash-lite',
+    t_key: '3_1_flash_lite',
+    name: 'Gemini 3.1 Flash Lite',
+    shortDesc: '가장 빠르고 가벼운 초경량 기본 모델',
+    googleDescription: 'Ultra-fast, lightweight model ideal for instant word generation, quick translations, and everyday study.',
+    speed: '초고속', speed_key: 'very_fast',
+    tokens: '매우 낮음', tokens_key: 'very_low'
+  },
+  {
+    id: 'gemini-3.5-flash-lite',
+    t_key: '3_5_flash_lite',
+    name: 'Gemini 3.5 Flash Lite',
+    shortDesc: '빠른 속도에 문장 이해력을 높인 경량 모델',
+    googleDescription: 'Upgraded lightweight Flash Lite model offering instant speed with improved vocabulary and sentence accuracy.',
+    speed: '초고속', speed_key: 'very_fast',
+    tokens: '매우 낮음', tokens_key: 'very_low'
+  },
+  {
+    id: 'gemini-3.6-flash',
+    t_key: '3_6_flash',
+    name: 'Gemini 3.6 Flash',
+    shortDesc: '속도와 정확도의 균형이 뛰어난 표준 모델',
+    googleDescription: 'Balanced standard Flash model delivering reliable grammar explanations, natural examples, and smooth translation.',
+    speed: '빠름', speed_key: 'fast',
+    tokens: '낮음', tokens_key: 'low'
+  },
+  {
     id: 'gemini-3.8-flash',
     t_key: '3_8_flash',
     name: 'Gemini 3.8 Flash',
-    shortDesc: 'Fast, lightweight default model for vocabulary and study',
-    googleDescription: 'A cost-effective, high-speed workhorse model featuring adjustable thinking capabilities to balance latency, reasoning depth, and price.',
-    speed: '매우 빠름', speed_key: 'very_fast',
+    shortDesc: '정교한 어근·뉘앙스·8단계 특강에 강한 고성능 모델',
+    googleDescription: 'High-speed workhorse model with enhanced reasoning for detailed root breakdowns, nuance comparison, and AI tutor lessons.',
+    speed: '빠름', speed_key: 'fast',
     tokens: '낮음', tokens_key: 'low'
   },
   {
     id: 'gemini-4-hydrogen',
     t_key: '4_hydrogen',
     name: 'Gemini 4 Hydrogen',
-    shortDesc: 'Balanced, efficient Gemini 4 model for general tasks',
-    googleDescription: 'A balanced, highly efficient Gemini 4 model suited for general multimodal tasks and fast iteration.',
-    speed: '매우 빠름', speed_key: 'very_fast',
-    tokens: '낮음', tokens_key: 'low'
-  },
-  {
-    id: 'gemini-4-neon',
-    t_key: '4_neon',
-    name: 'Gemini 4 Neon',
-    shortDesc: 'High-speed analytical model for detailed explanations',
-    googleDescription: 'Optimized for high-speed, deep analytical workflows and complex multi-step execution.',
-    speed: '빠름', speed_key: 'fast',
+    shortDesc: '깊이 있는 추론과 최고 품질 강의·번역용 차세대 모델',
+    googleDescription: 'Next-generation Gemini 4 model built for deep language reasoning, nuanced translation, and rich structured lectures.',
+    speed: '표준', speed_key: 'normal',
     tokens: '보통', tokens_key: 'normal'
-  },
-  {
-    id: 'gemini-4-carbon',
-    t_key: '4_carbon',
-    name: 'Gemini 4 Carbon',
-    shortDesc: 'Highest-tier reasoning model for complex analysis',
-    googleDescription: 'Google\'s highest-tier reasoning model built for complex engineering, advanced reasoning, and deep analysis.',
-    speed: '느림', speed_key: 'slow',
-    tokens: '높음', tokens_key: 'high'
   }
 ];
 
+const ALLOWED_MODEL_FAMILIES = [
+  { key: '3.1-flash-lite', match: (id) => id.includes('3.1-flash-lite') },
+  { key: '3.5-flash-lite', match: (id) => id.includes('3.5-flash-lite') },
+  { key: '3.6-flash', match: (id) => id.includes('3.6-flash') && !id.includes('lite') },
+  { key: '3.8-flash', match: (id) => id.includes('3.8-flash') && !id.includes('lite') },
+  { key: '4-hydrogen', match: (id) => id.includes('hydrogen') }
+];
+
+export const isAllowedCuratedModel = (modelId) => {
+  const id = (modelId || '').toLowerCase();
+  return ALLOWED_MODEL_FAMILIES.some(f => f.match(id));
+};
+
 /**
- * 사용 제한/폐기된 모델, 아르곤, 이미지/음성/특수 모델 및 날짜 스냅샷 제외 판별
+ * 사용 제한/폐기된 모델, 아르곤, 이미지/음성/특수 모델 및 허용된 5종 외 모델 제외 판별
  */
 export const isDeprecatedOrUnsupportedModel = (modelId, description = '', displayName = '') => {
   const id = (modelId || '').toLowerCase();
@@ -597,8 +619,13 @@ export const isDeprecatedOrUnsupportedModel = (modelId, description = '', displa
   ];
   if (blacklist.some(term => id.includes(term) || disp.includes(term))) return true;
 
-  // 실험(-exp) 및 날짜/숫자 스냅샷 버전(-001, -09-2025, -2026-01-01 등) 제외하여 대표 모델만 깔끔하게 유지
+  // 실험(-exp) 및 날짜/숫자 스냅샷 버전(-001, -09-2025, -2026-01-01 등) 제외
   if (id.includes('-exp') || /-\d{3}$/.test(id) || /-\d{2}-\d{4}$/.test(id) || /-\d{4}-\d{2}-\d{2}$/.test(id)) {
+    return true;
+  }
+
+  // 지정된 5개 핵심 모델군 외에는 목록에서 제외
+  if (!isAllowedCuratedModel(id)) {
     return true;
   }
 
@@ -612,31 +639,16 @@ export const isDeprecatedOrUnsupportedModel = (modelId, description = '', displa
 };
 
 /**
- * Gemini 3.x 이상 및 최신 별칭(-latest) 텍스트 생성 모델 여부 판별
- */
-const isModernGeminiModel = (modelId) => {
-  const id = (modelId || '').toLowerCase();
-  if (!id.startsWith('gemini-')) return false;
-  if (id === 'gemini-flash-lite-latest' || id === 'gemini-flash-latest' || id === 'gemini-pro-latest') return true;
-  const genMatch = id.match(/^gemini-(\d+)/);
-  return genMatch ? parseInt(genMatch[1], 10) >= 3 : false;
-};
-
-/**
  * 가장 빠르고 가벼운 모델을 최상단(기본값)으로 정렬하는 우선순위 계산
- * 순서: 초경량(Flash-Lite) -> 고속 표준(Flash / Hydrogen) -> 정밀 분석(Neon) -> 최상위 추론(Carbon / Pro)
+ * 순서: 3.1 Flash Lite -> 3.5 Flash Lite -> 3.6 Flash -> 3.8 Flash -> 4 Hydrogen
  */
 const getModelPriority = (modelId) => {
   const id = (modelId || '').toLowerCase();
-
-  if (id.includes('flash-lite')) return 500;
-  if (id === 'gemini-3.8-flash' || id === 'gemini-flash-latest') return 480;
-  if (id.includes('flash') && !id.includes('lite')) return 460;
-  if (id.includes('hydrogen')) return 440;
-  if (id.includes('neon')) return 420;
-  if (id.includes('carbon')) return 400;
-  if (id.includes('pro')) return 380;
-
+  if (id.includes('3.1-flash-lite')) return 500;
+  if (id.includes('3.5-flash-lite')) return 480;
+  if (id.includes('3.6-flash')) return 460;
+  if (id.includes('3.8-flash')) return 440;
+  if (id.includes('hydrogen')) return 420;
   return 300;
 };
 
@@ -644,30 +656,22 @@ const getModelPriority = (modelId) => {
  * 사용 가능한 모델 ID 목록 중 가장 빠르고 가벼운 기본 모델 자동 선정
  */
 export const pickDefaultFastestModel = (modelIds = []) => {
-  if (!Array.isArray(modelIds) || modelIds.length === 0) return 'gemini-3.8-flash';
+  if (!Array.isArray(modelIds) || modelIds.length === 0) return 'gemini-3.1-flash-lite';
   const ids = modelIds.map(m => (typeof m === 'string' ? m : m.id)).filter(Boolean);
   return (
-    ids.find(id => id.toLowerCase().includes('flash-lite')) ||
-    ids.find(id => id.toLowerCase() === 'gemini-3.8-flash') ||
-    ids.find(id => id.toLowerCase().includes('flash')) ||
+    ids.find(id => id.toLowerCase().includes('3.1-flash-lite')) ||
+    ids.find(id => id.toLowerCase().includes('3.5-flash-lite')) ||
+    ids.find(id => id.toLowerCase().includes('3.6-flash')) ||
+    ids.find(id => id.toLowerCase().includes('3.8-flash')) ||
     ids.find(id => id.toLowerCase().includes('hydrogen')) ||
     ids[0] ||
-    'gemini-3.8-flash'
+    'gemini-3.1-flash-lite'
   );
 };
 
 /**
- * Google 설명 문장에서 드롭다운용 한 줄 요약 추출
- */
-const extractShortPromo = (description) => {
-  if (!description) return '';
-  const cleaned = description.replace(/\s+/g, ' ').trim();
-  const firstSentence = cleaned.split(/(?<=[.!?])\s+/)[0] || cleaned;
-  return firstSentence.length > 75 ? `${firstSentence.slice(0, 72)}...` : firstSentence;
-};
-
-/**
- * Google Gemini API에서 단어생성·번역·강의노트에 필요한 대표 텍스트/추론 모델만 깔끔하게 선별
+ * Google Gemini API 키를 검증하고 핵심 5종 모델 라인업을 반환
+ * (구글 API에 실존하는 정식/프리뷰 ID가 있으면 자동 매칭, 없으면 기본 5종 폴백 유지)
  */
 export const fetchGeminiModels = async (apiKey) => {
   if (!apiKey || !apiKey.trim()) return [];
@@ -693,67 +697,36 @@ export const fetchGeminiModels = async (apiKey) => {
       pageCount += 1;
     } while (pageToken && pageCount < 5);
 
-    if (allModels.length === 0) return [];
-
-    // 1. 추론·단어생성·강의노트용 최신 텍스트 모델만 엄격 필터링 (이미지/아르곤/음성/스냅샷 제외)
-    const filtered = allModels.filter(m => {
+    const liveValid = allModels.filter(m => {
       const id = (m.name || '').replace('models/', '').toLowerCase();
       const supportsGen = Array.isArray(m.supportedGenerationMethods) &&
                           m.supportedGenerationMethods.includes('generateContent');
-      if (!supportsGen) return false;
-      if (isDeprecatedOrUnsupportedModel(id, m.description, m.displayName)) return false;
-      return isModernGeminiModel(id);
+      return supportsGen && !isDeprecatedOrUnsupportedModel(id, m.description, m.displayName);
     });
 
-    // 2. 프리뷰 중복 제거 및 계열별 대표 모델만 추리기 (최대 6개)
-    const familyMap = new Map();
-    filtered.forEach(m => {
-      const id = m.name.replace('models/', '');
-      const baseKey = id.toLowerCase().replace(/-preview$/, '').replace(/-latest$/, '');
-      const existing = familyMap.get(baseKey);
-      // 정식 ID가 -preview보다 우선
-      if (!existing || (existing.name.includes('-preview') && !id.includes('-preview'))) {
-        familyMap.set(baseKey, m);
+    // 지정된 5개 모델군 순서대로 매칭 (실제 구글 API 응답 ID 우선, 미반환 시 CURATED_MODELS 유지)
+    const resolved = CURATED_MODELS.map((curated, idx) => {
+      const fam = ALLOWED_MODEL_FAMILIES[idx];
+      const candidates = liveValid.filter(m => fam.match((m.name || '').replace('models/', '').toLowerCase()));
+      // 정식 ID(preview 아님)가 있으면 최우선 선택
+      const matched = candidates.find(m => !m.name.includes('-preview')) || candidates[0];
+
+      if (matched) {
+        const id = matched.name.replace('models/', '');
+        return {
+          ...curated,
+          id,
+          t_key: id.replace(/[^a-zA-Z0-9]/g, '_'),
+          displayName: curated.name,
+          googleDescription: (matched.description || '').trim() || curated.googleDescription,
+          inputTokenLimit: matched.inputTokenLimit,
+          outputTokenLimit: matched.outputTokenLimit
+        };
       }
+      return { ...curated, displayName: curated.name };
     });
 
-    const representative = Array.from(familyMap.values());
-
-    // 3. 가장 빠르고 가벼운 모델이 최상단에 오도록 정렬 후 대표 모델 최대 6개만 유지
-    representative.sort((a, b) => {
-      const idA = a.name.replace('models/', '');
-      const idB = b.name.replace('models/', '');
-      return getModelPriority(idB) - getModelPriority(idA);
-    });
-
-    const topModels = representative.slice(0, 6);
-
-    return topModels.map(m => {
-      const id = m.name.replace('models/', '');
-      const lowerId = id.toLowerCase();
-      const isPro = lowerId.includes('pro') || lowerId.includes('carbon');
-      const isLite = lowerId.includes('lite') || lowerId.includes('8b');
-      const isFast = lowerId.includes('flash') || lowerId.includes('hydrogen') || lowerId.includes('neon');
-
-      const cleanName = m.displayName || id.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
-      const googleDescription = (m.description || '').trim();
-      const shortDesc = extractShortPromo(googleDescription);
-
-      return {
-        id,
-        t_key: id.replace(/[^a-zA-Z0-9]/g, '_'),
-        name: cleanName,
-        displayName: cleanName,
-        shortDesc,
-        googleDescription,
-        speed: isPro ? '느림' : isLite ? '매우 빠름' : isFast ? '빠름' : '표준',
-        speed_key: isPro ? 'slow' : isLite ? 'very_fast' : 'fast',
-        tokens: isPro ? '높음' : isLite ? '매우 낮음' : '낮음',
-        tokens_key: isPro ? 'high' : isLite ? 'very_low' : 'low',
-        inputTokenLimit: m.inputTokenLimit,
-        outputTokenLimit: m.outputTokenLimit
-      };
-    });
+    return resolved;
 
   } catch (error) {
     console.error("fetchGeminiModels Error:", error);

@@ -4,17 +4,37 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.41';
+export const CURRENT_VERSION = 'v20.42';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "Malo 선생님 특강 UI 전면 개편, 8단계 심화 커리큘럼 프롬프트 고도화 및 프리미엄 음성(Google HD) 설정 가이드 추가";
+export const CURRENT_VERSION_SUMMARY = "설정 AI 모델 라인업 5종(3.1·3.5 Flash Lite, 3.6·3.8 Flash, 4 Hydrogen) 확정 및 모델별 3개국어 상세 설명 적용";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Pembaruan UI Kuliah Guru Malo, Kurikulum AI 8 Tahap Lebih Mendalam & Panduan Suara Premium Google HD';
-  if (lang === 'en') return 'Malo Tutor Modal UI Redesign, Deeper 8-Step Curriculum Prompt & Google HD Premium Voice Guide';
+  if (lang === 'id') return 'Daftar 5 Model AI Resmi (3.1/3.5 Flash Lite, 3.6/3.8 Flash, 4 Hydrogen) & Deskripsi Lengkap 3 Bahasa';
+  if (lang === 'en') return 'Finalized 5-Model AI Lineup (3.1/3.5 Flash Lite, 3.6/3.8 Flash, 4 Hydrogen) with 3-Language Guides';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.42',
+    date: '2026-12-06',
+    badge: 'UPDATE',
+    title: "설정 AI 모델 라인업 5종(3.1·3.5 Flash Lite, 3.6·3.8 Flash, 4 Hydrogen) 확정 및 모델별 3개국어 상세 설명 적용",
+    title_id: "Daftar 5 Model AI Resmi (3.1/3.5 Flash Lite, 3.6/3.8 Flash, 4 Hydrogen) & Deskripsi Lengkap 3 Bahasa",
+    title_en: "Finalized 5-Model AI Lineup (3.1/3.5 Flash Lite, 3.6/3.8 Flash, 4 Hydrogen) with 3-Language Guides",
+    highlights: [
+      "[핵심 5종 AI 모델 라인업 고정] 설정의 AI 모델 목록을 Gemini 3.1 Flash Lite(기본값), Gemini 3.5 Flash Lite, Gemini 3.6 Flash, Gemini 3.8 Flash, Gemini 4 Hydrogen 5종으로 깔끔하게 확정했습니다.",
+      "[모델별 3개국어 맞춤 설명 카드] 5개 모델 각각에 대해 속도·용도·특징을 한국어·인도네시아어·영어로 쉽게 이해할 수 있도록 전용 가이드를 추가했습니다."
+    ],
+    highlights_id: [
+      "[5 Model AI Utama] Menetapkan daftar model AI ke Gemini 3.1 Flash Lite (default), 3.5 Flash Lite, 3.6 Flash, 3.8 Flash, dan 4 Hydrogen.",
+      "[Panduan 3 Bahasa per Model] Menambahkan deskripsi khusus untuk masing-masing dari 5 model dalam bahasa Korea, Indonesia, dan Inggris."
+    ],
+    highlights_en: [
+      "[Curated 5-Model Lineup] Locked the AI selector to Gemini 3.1 Flash Lite (default), 3.5 Flash Lite, 3.6 Flash, 3.8 Flash, and 4 Hydrogen.",
+      "[Tailored 3-Language Descriptions] Added dedicated KO/ID/EN explanations highlighting speed and best use cases for each of the 5 models."
+    ]
+  },
   {
     version: 'v20.41',
     date: '2026-12-06',
