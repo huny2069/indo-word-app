@@ -4,17 +4,40 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.40';
+export const CURRENT_VERSION = 'v20.41';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "Malo 라운지 게시판 전 기기 실시간 서버 동기화 및 AI 모델 리스트 핵심 대표 모델 정리·최경량 기본값 적용";
+export const CURRENT_VERSION_SUMMARY = "Malo 선생님 특강 UI 전면 개편, 8단계 심화 커리큘럼 프롬프트 고도화 및 프리미엄 음성(Google HD) 설정 가이드 추가";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Sinkronisasi Server Lintas Perangkat Malo Lounge & Daftar Model AI Ringkas dengan Default Tercepat';
-  if (lang === 'en') return 'Cross-Device Malo Lounge Server Sync & Streamlined AI Model List with Fastest Lightest Default';
+  if (lang === 'id') return 'Pembaruan UI Kuliah Guru Malo, Kurikulum AI 8 Tahap Lebih Mendalam & Panduan Suara Premium Google HD';
+  if (lang === 'en') return 'Malo Tutor Modal UI Redesign, Deeper 8-Step Curriculum Prompt & Google HD Premium Voice Guide';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.41',
+    date: '2026-12-06',
+    badge: 'MAJOR',
+    title: "Malo 선생님 특강 UI 전면 개편, 8단계 심화 커리큘럼 프롬프트 고도화 및 프리미엄 음성(Google HD) 설정 가이드 추가",
+    title_id: "Pembaruan UI Kuliah Guru Malo, Kurikulum AI 8 Tahap Lebih Mendalam & Panduan Suara Premium Google HD",
+    title_en: "Malo Tutor Modal UI Redesign, Deeper 8-Step Curriculum Prompt & Google HD Premium Voice Guide",
+    highlights: [
+      "[Malo 선생님 특강 모달 UI 전면 개편] Malo 열공 토끼 마스코트, 상단 커리큘럼 단계별 빠른 이동 탭, 가독성 높은 좌측 정렬 본문, 핵심 요약 콜아웃 박스, 줄바꿈 없는 반응형 재생 컨트롤 바로 세련되게 개편했습니다.",
+      "[8단계 심화 강의 커리큘럼 프롬프트 고도화] 기존 7단계 기본 설명을 핵심 이미지 → 어근·접사 및 파생어 확장 → 원어민 필수 단짝 표현(Collocation) → 격식/일상 실전 예문 → 현지 구어체 팁 → 유사어 비교 및 흔한 실수 → 실전 돌발 퀴즈 → 정답 해설·핵심 요약의 8단계 실전 커리큘럼으로 대폭 강화했습니다.",
+      "[프리미엄 원어민 음성(Google HD) 가이드 추가] 설정 탭 오디오 영역과 이용 가이드에 Google 계정 연동 → Chirp3-HD 목록 갱신 → 성우 선택·테스트 방법을 한국어·인도네시아어·영어 3개국어로 알기 쉽게 추가했습니다."
+    ],
+    highlights_id: [
+      "[UI Kuliah Guru Malo Baru] Desain bersih bertema Malo dengan maskot kelinci belajar, tab navigasi kurikulum, kotak ringkasan inti, dan kontrol pemutar responsif.",
+      "[Kurikulum AI 8 Tahap Mendalam] Ditingkatkan dengan akar kata & turunan, pasangan kata (kolokasi), contoh formal/santai, gaya lisan, perbandingan nuansa, dan kuis terapan.",
+      "[Panduan Suara Premium Google HD] Menambahkan langkah jelas cara menghubungkan akun Google dan memilih suara Chirp3-HD di Pengaturan & Panduan."
+    ],
+    highlights_en: [
+      "[Redesigned Malo Tutor Modal] Refreshed with the Malo Study Bunny mascot, clickable curriculum step tabs, readable card typography, key takeaway callouts, and responsive playback controls.",
+      "[Deeper 8-Step Curriculum Prompt] Upgraded lessons to cover core image, root/affix & derived words, native collocations, formal vs casual examples, spoken tips, nuance & common mistakes, applied quiz, and recap.",
+      "[Google HD Premium Voice Guide] Added clear step-by-step instructions in Settings and Guide (KO/ID/EN) explaining how to connect Google and activate Chirp3-HD voices."
+    ]
+  },
   {
     version: 'v20.40',
     date: '2026-12-06',

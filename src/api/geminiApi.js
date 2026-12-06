@@ -772,56 +772,82 @@ export const generateWordLecture = async (wordData, apiKey, modelName = 'gemini-
 
   // 언어 이름 매핑
   const langNames = { ko: '한국어(Korean)', id: '인도네시아어(Indonesian)', en: '영어(English)' };
-  const targetLangName = langNames[studyLang];
-  const nativeLangName = langNames[userLang];
+  const targetLangName = langNames[studyLang] || '인도네시아어(Indonesian)';
+  const nativeLangName = langNames[userLang] || '한국어(Korean)';
+
+  const extraContext = [
+    wordData.pos ? `품사: ${wordData.pos}` : '',
+    wordData.root ? `어근(Kata Dasar): ${wordData.root}` : '',
+    wordData.example ? `기존 예문: ${wordData.example}` : '',
+    wordData.synonym ? `유사어: ${wordData.synonym}` : '',
+    wordData.antonym ? `반대어: ${wordData.antonym}` : ''
+  ].filter(Boolean).join(' / ');
 
   const promptText = `
-  당신은 ${nativeLangName} 사용자를 대상으로 하는 ${targetLangName} 교육계의 **'1타 스타 강사 선생님'**입니다. 
-  학생이 "${wordData.word}" (뜻: ${wordData.meaning}) 이라는 단어에 대해 자세하고 친절한 강의를 요청했습니다.
-  
-  친근하지만 전문적인 강사 말투(해요체/하십시오체 혼용, 학생에게 말 거는 듯한 말투)로 화이트보드에서 강의하듯 설명해주세요.
-  시각적인 PPT처럼 한 단계씩 보여줄 수 있도록 배열(Array) 형태로 강의 슬라이드를 구성해주세요.
-  모든 설명은 반드시 **${nativeLangName}**로 작성해야 하며, 예문은 ${targetLangName}와 해석을 함께 제공하세요.
-  
-  [중요 지침]
-  1. **이모지 사용 절대 금지**: 대본의 어느 곳에도 이모지(Emoji)를 넣지 마세요.
-  2. **특수기호 사용 주의**: TTS(음성 합성) 엔진이 읽을 것을 고려하여 '~', '?', '!'등의 특수기호 남발을 자제하세요.
-     특히 '~하다', '~에 가다'같은 표현을 쓸 때 기호 '~'를 쓰지 말고, 문맥에 맞게 '무엇무엇을 하다', '어디어디에 가다', '누구누구와'처럼 글자 그대로 자연스럽게 풀어서 작성하세요. (TTS가 '물결표'라고 어색하게 읽는 것을 방지하기 위함입니다)
-  3. 설명이나 예문 중에 나타나는 ${targetLangName} 단어나 문장은 발음 구분을 위해 반드시 <target>단어</target>태그로 감싸서 응답하세요. 
-  예시: "<target>hampir</target>만 써도 거의 무엇무엇을 할 뻔했다는 뜻이 되지만, 뒤에 <target>saja</target>를 붙이면..."
-  
-  반드시 다음 형식의 JSON 배열로 반환해야 합니다. 배열 안에는 객체들이 들어가야 하며 마크다운 백틱(\`\`\`)을 쓰지 마세요:
-  [
-    {
-      "type": "intro",
-      "content": "선생님의 활기찬 인사말! 이 단어('${wordData.word}')의 핵심 펀치라인이나 흥미로운 사실 1문장"
-    },
-    {
-      "type": "grammar",
-      "content": "이 단어의 문법적인 형태(품사, 어근, 접사 결합 원리 등)에 대한 쉽고 명쾌한 설명"
-    },
-    {
-      "type": "spoken",
-      "content": "원어민들의 찐 구어체 실전 회화 팁! 친구 사이, 길거리 일상 대화, 편한 자리에서 이 단어를 어떻게 구어체로 줄여 부르거나 어떤 말투/어조로 쓰면 가장 자연스럽고 현지인 같은지 생생한 구어체 회화 비법을 전수해주세요."
-    },
-    {
-      "type": "usage",
-      "content": "이 단어가 실제 어떻게 쓰이는지 보여주는 꿀팁! 격식체(존댓말)와 비격식체(구어체) 예문을 각각 하나씩 들고 해석해주세요."
-    },
-    {
-      "type": "nuance",
-      "content": "이 단어만의 아주 미세한 뉘앙스, 대화 분위기, 주의할 점, 또는 원어민들이 자주 쓰는 비슷한 단어와의 차이점"
-    },
-    {
-      "type": "question",
-      "content": "자, 학생 집중! 이 단어를 활용한 객관식 또는 주관식 돌발 퀴즈 1개를 내주세요. (정답은 여기에 쓰면 안 됩니다)"
-    },
-    {
-      "type": "answer",
-      "content": "위 퀴즈의 정답 공개 및 폭풍 칭찬 한마디!"
-    }
-  ]
-  `;
+당신은 ${nativeLangName} 학습자에게 ${targetLangName}를 가르치는 최정상급 언어 교육 전문가이자 친절한 1:1 전담 튜터입니다.
+학습자가 단어 "${wordData.word}" (뜻: ${wordData.meaning}${extraContext ? ` | 참고정보: ${extraContext}` : ''})를 완벽하게 이해하고 실제 회화에서 바로 써먹을 수 있도록, 체계적이고 깊이 있는 8단계 커리큘럼 강의를 설계해 주세요.
+
+[핵심 강의 품질 기준]
+1. 뻔하고 추상적인 칭찬이나 빈말을 줄이고, 학습자가 "아, 이렇게 쓰면 되는구나!" 하고 무릎을 칠 만한 구체적이고 실용적인 정보를 담으세요.
+2. 모든 설명은 반드시 **${nativeLangName}**로 작성하고, 자연스럽고 친근한 강의 말투로 작성하세요.
+3. 설명과 예문 속에 나오는 모든 **${targetLangName}** 단어·구·문장은 TTS 발음 전환과 시각적 강조를 위해 반드시 <target>표현</target> 태그로 감싸세요.
+   예시: "<target>termotivasi</target>는 어근 <target>motivasi</target>에 접두사 <target>ter</target>가 결합해, 의도하지 않았는데 저절로 의욕이 솟아오른 상태를 뜻합니다."
+4. **이모지 사용 절대 금지**: 어떤 필드에도 이모지를 넣지 마세요.
+5. **TTS 친화적 문장 작성**: 음성 합성이 어색하게 읽지 않도록 물결표(~), 과도한 느낌표/물음표, 괄호 남발을 피하세요. '~하다', '~에' 대신 '무엇을 하다', '어디에'처럼 자연스럽게 풀어서 작성하세요.
+6. 각 슬라이드의 "content"는 3~5문장 분량으로 충분히 알차게 작성하고, "summary"에는 한눈에 복습할 핵심 공식이나 요약 1줄을 담으세요.
+
+반드시 아래 8단계 구조의 JSON 배열만 반환하세요 (마크다운 백틱 \`\`\` 금지):
+[
+  {
+    "type": "intro",
+    "title": "핵심 이미지와 첫인상 (${nativeLangName}로 작성)",
+    "summary": "이 단어의 핵심 느낌을 1줄로 요약",
+    "content": "이 단어('${wordData.word}')가 원어민 머릿속에 어떤 장면과 이미지로 떠오르는지 생생하게 설명하고, 발음이나 강세에서 주의할 포인트 1가지를 짚어주세요."
+  },
+  {
+    "type": "grammar",
+    "title": "어근·접사 해부와 파생어 확장 (${nativeLangName}로 작성)",
+    "summary": "어근 + 접사 결합 공식 및 핵심 파생어",
+    "content": "품사, 어근(Kata Dasar 또는 어원), 접두사/접미사가 결합되어 지금의 뜻이 만들어진 원리를 명쾌하게 분해해 주세요. 같은 어근에서 파생되어 함께 외우면 좋은 관련 단어 2개도 <target>태그</target>로 묶어 뜻과 함께 알려주세요."
+  },
+  {
+    "type": "collocation",
+    "title": "원어민 필수 단짝 표현 (${nativeLangName}로 작성)",
+    "summary": "자주 붙어 다니는 핵심 청크(Chunk) 2~3개",
+    "content": "이 단어 혼자 외우지 않고 통째로 외워야 하는 필수 단짝 표현(동사+명사, 부사+형용사 등) 2~3가지를 <target>표현</target>과 해석으로 알려주고, 어떤 상황에서 쓰는지 설명해 주세요."
+  },
+  {
+    "type": "usage",
+    "title": "상황별 실전 예문: 격식 vs 일상 (${nativeLangName}로 작성)",
+    "summary": "공식 상황과 일상 대화에서의 활용 비교",
+    "content": "직장·뉴스 등 격식 있는 자리에서 쓰는 문장 1개와, 친구·가족과의 일상 대화에서 쓰는 문장 1개를 각각 <target>예문</target>과 자연스러운 ${nativeLangName} 해석, 그리고 문장 구조 포인트와 함께 제시해 주세요."
+  },
+  {
+    "type": "spoken",
+    "title": "현지인 구어체와 대화 어조 팁 (${nativeLangName}로 작성)",
+    "summary": "실제 현지 대화에서 자연스럽게 들리는 비결",
+    "content": "교과서와 다른 실제 현지인의 구어체 활용법(줄임말, 자주 붙는 어미·추임새, 말할 때의 감정과 톤)을 생생한 짧은 대화 예시와 함께 전수해 주세요."
+  },
+  {
+    "type": "nuance",
+    "title": "유사어 비교와 흔한 실수 주의 (${nativeLangName}로 작성)",
+    "summary": "헷갈리는 표현과의 결정적 차이점",
+    "content": "학습자가 가장 자주 헷갈려 하는 유사어 1~2개(또는 반대어)와 정확히 어떤 뉘앙스·상황 차이가 있는지 비교하고, 외국인이 흔히 저지르는 어색한 표현 실수 1가지를 짚어 바로잡아 주세요."
+  },
+  {
+    "type": "question",
+    "title": "실전 확인 돌발 퀴즈 (${nativeLangName}로 작성)",
+    "summary": "오늘 배운 뉘앙스와 활용을 직접 확인해 보세요",
+    "content": "방금 배운 핵심 문법이나 뉘앙스를 제대로 이해했는지 점검하는 실전 빈칸 채우기 또는 상황 선택 퀴즈 1문제를 내주세요. 보기(1번, 2번, 3번)를 깔끔하게 제시하되 정답은 절대 여기에 공개하지 마세요."
+  },
+  {
+    "type": "answer",
+    "title": "정답 해설과 오늘의 최종 정리 (${nativeLangName}로 작성)",
+    "summary": "정답 핵심 근거 + 한 줄 암기 정리",
+    "content": "퀴즈의 정답을 공개하고 왜 그 보기가 정답이고 다른 보기는 어색한지 짧고 명확하게 해설해 주세요. 마지막으로 오늘 배운 '${wordData.word}'를 오래 기억할 수 있는 한 줄 핵심 정리로 마무리하세요."
+  }
+]
+`;
 
   try {
     const response = await fetch(endpoint, {

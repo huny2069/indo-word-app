@@ -2,7 +2,7 @@ import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import {
   Sparkles, FolderOpen, GraduationCap, Languages, Cloud,
-  Key, ExternalLink, Smartphone, AlertCircle
+  Key, ExternalLink, Smartphone, Volume2
 } from 'lucide-react';
 
 const Guide = () => {
@@ -10,18 +10,18 @@ const Guide = () => {
 
   const content = {
     ko: {
-      subtitle: 'Inko 핵심 기능을 빠르고 간단하게 익혀보세요.',
+      subtitle: 'Malo 핵심 기능과 프리미엄 음성 설정 방법을 한눈에 확인해 보세요.',
       quickTitle: '핵심 학습 흐름',
       steps: [
         {
           icon: <Key size={20} color="#d97706" />,
-          title: '1. API 키 및 최신 AI 모델 연결',
-          desc: '설정 탭에서 Gemini API 키를 입력하고 [연결 확인 및 모델 갱신]을 누르면 최신 Gemini 모델을 바로 사용할 수 있습니다.'
+          title: '1. API 키 및 경량 AI 모델 자동 연결',
+          desc: '설정 탭에서 Gemini API 키를 입력하고 [연결 확인 및 모델 갱신]을 누르면 가장 빠르고 가벼운 대표 모델이 자동 설정됩니다.'
         },
         {
           icon: <Sparkles size={20} color="#4f46e5" />,
-          title: '2. AI 맞춤 단어 생성 & 중복 방지',
-          desc: '단어 생성 탭에서 원하는 주제와 개수(최대 30개)를 입력하면 내 단어장에 없는 새 단어만 골라 어근·예문·문법·암기 팁까지 자동 생성합니다.'
+          title: '2. AI 맞춤 단어 생성 & 8단계 선생님 특강',
+          desc: '원하는 주제와 개수(최대 30개)를 입력해 새 단어를 만들고, 단어장에서 [선생님 특강]을 눌러 어근·단짝 표현·실전 예문·구어체·퀴즈까지 8단계 강의를 들을 수 있습니다.'
         },
         {
           icon: <Languages size={20} color="#0d9488" />,
@@ -35,21 +35,28 @@ const Guide = () => {
         },
         {
           icon: <GraduationCap size={20} color="#059669" />,
-          title: '5. 망각 곡선(SRS) 3모드 학습 & 오답노트',
-          desc: '단어 카드, 객관식 퀴즈, 주관식 스펠링 모드로 학습합니다. 틀린 단어는 오답노트에 자동 기록되어 복습 우선순위가 높아집니다.'
+          title: '5. 망각 곡선(SRS) 4모드 학습 & 오답노트',
+          desc: '단어 카드, 객관식 퀴즈, 주관식 스펠링, 스피드 짝맞추기 게임으로 학습합니다. 틀린 단어는 마이페이지 오답노트에 자동 기록됩니다.'
         },
         {
           icon: <Cloud size={20} color="#0284c7" />,
-          title: '6. 구글 드라이브 백업 & 모바일 앱(PWA)',
-          desc: '설정에서 구글 드라이브 백업/복원으로 기기를 바꿔도 데이터를 안전하게 유지하며, 모바일 브라우저의 [홈 화면에 추가]로 앱처럼 실행할 수 있습니다.'
+          title: '6. Malo 라운지 & 구글 드라이브 백업',
+          desc: '라운지에서 사진과 Malo 스티커로 학습 기록을 공유하고, 설정의 구글 드라이브 백업으로 기기를 바꿔도 데이터를 안전하게 유지하세요.'
         }
       ],
-      setupTitle: '초기 설정 안내',
+      setupTitle: '초기 설정 및 프리미엄 음성 안내',
+      ttsTitle: '프리미엄 원어민 음성(Google HD) 듣는 방법',
+      ttsSteps: [
+        '[마이 → 설정]의 오디오 및 음성 섹션에서 [Google HD 프리미엄] 버튼을 선택합니다.',
+        'Google 로그인 창이 열리면 계정으로 로그인하고 음성(Cloud TTS) 권한을 허용합니다.',
+        '연동 후 [목록 갱신]을 눌러 최신 Chirp3-HD 원어민 성우 목록을 불러온 뒤, 언어별 성우를 고르고 스피커 버튼으로 테스트합니다.',
+        'Google 연동을 하지 않아도 [기기 기본 음성]으로 모든 단어·예문·특강을 무료로 바로 들을 수 있습니다.'
+      ],
       apiTitle: 'Gemini API 키 발급 (무료 시작)',
       apiSteps: [
         'Google AI Studio (aistudio.google.com/app/apikey)에 구글 계정으로 로그인합니다.',
         '[Create API key] 버튼을 눌러 새 키를 생성하고 복사합니다.',
-        '앱의 [설정] 탭에 키를 붙여넣고 [연결 확인 및 모델 갱신] 후 저장합니다.'
+        '앱의 [마이 → 설정]에 키를 붙여넣고 [연결 확인 및 모델 갱신] 후 저장합니다.'
       ],
       pwaTitle: '모바일·태블릿 앱처럼 사용하기',
       pwaSteps: [
@@ -60,18 +67,18 @@ const Guide = () => {
       apiLinkLabel: 'Google AI Studio 열기'
     },
     id: {
-      subtitle: 'Pelajari fitur utama Inko secara singkat dan praktis.',
+      subtitle: 'Pelajari fitur utama Malo dan cara mengaktifkan suara premium Google HD.',
       quickTitle: 'Alur Belajar Utama',
       steps: [
         {
           icon: <Key size={20} color="#d97706" />,
-          title: '1. Hubungkan API Key & Model Terbaru',
-          desc: 'Masukkan Gemini API key di tab Pengaturan lalu tekan [Verifikasi & Perbarui Model] untuk menggunakan model Gemini terbaru.'
+          title: '1. Hubungkan API Key & Model Cepat Otomatis',
+          desc: 'Masukkan Gemini API key di Pengaturan lalu tekan perbarui model. Model tercepat dan teringan dipilih otomatis.'
         },
         {
           icon: <Sparkles size={20} color="#4f46e5" />,
-          title: '2. Buat Kosakata AI Tanpa Duplikat',
-          desc: 'Masukkan topik dan jumlah kata (maks. 30). AI membuat kata baru beserta akar kata, contoh kalimat, tata bahasa, dan tips hafalan.'
+          title: '2. Buat Kosakata AI & Kuliah Guru 8 Tahap',
+          desc: 'Buat hingga 30 kata baru tanpa duplikat, lalu buka Kuliah Guru Malo untuk belajar akar kata, kolokasi, contoh nyata, bahasa lisan, dan kuis.'
         },
         {
           icon: <Languages size={20} color="#0d9488" />,
@@ -85,21 +92,28 @@ const Guide = () => {
         },
         {
           icon: <GraduationCap size={20} color="#059669" />,
-          title: '5. Belajar 3 Mode (SRS) & Catatan Salah',
-          desc: 'Berlatih dengan Kartu Kata, Kuis Pilihan Ganda, dan Ejaan. Kata yang salah otomatis masuk Catatan Salah untuk diprioritaskan.'
+          title: '5. Belajar 4 Mode (SRS) & Catatan Salah',
+          desc: 'Berlatih dengan Kartu Kata, Kuis Pilihan Ganda, Ejaan, dan Speed Match. Kata yang salah otomatis masuk Catatan Salah di Halaman Saya.'
         },
         {
           icon: <Cloud size={20} color="#0284c7" />,
-          title: '6. Cadangan Google Drive & Mode Aplikasi (PWA)',
-          desc: 'Cadangkan data ke Google Drive di Pengaturan agar aman saat ganti perangkat, dan tambahkan ke Layar Utama ponsel.'
+          title: '6. Malo Lounge & Cadangan Google Drive',
+          desc: 'Bagikan catatan belajar dengan foto dan stiker Malo di Lounge, serta cadangkan kosakata Anda ke Google Drive.'
         }
       ],
-      setupTitle: 'Panduan Pengaturan Awal',
+      setupTitle: 'Panduan Pengaturan & Suara Premium',
+      ttsTitle: 'Cara Menggunakan Suara Premium (Google HD)',
+      ttsSteps: [
+        'Buka [Saya → Pengaturan] bagian Audio & Suara, lalu pilih tombol [Google HD Premium].',
+        'Masuk dengan akun Google Anda dan izinkan akses suara (Google Cloud TTS).',
+        'Tekan [Perbarui] untuk memuat daftar suara Chirp3-HD terbaru, lalu pilih suara ID/KO/EN dan uji dengan tombol speaker.',
+        'Tanpa login Google pun, Anda tetap bisa mendengarkan pelafalan gratis secara instan dengan [Suara Dasar].'
+      ],
       apiTitle: 'Cara Mendapatkan Gemini API Key',
       apiSteps: [
         'Masuk ke Google AI Studio (aistudio.google.com/app/apikey) dengan akun Google Anda.',
         'Klik [Create API key] lalu salin kunci yang dibuat.',
-        'Tempel di tab [Pengaturan], tekan perbarui model, lalu simpan.'
+        'Tempel di [Saya → Pengaturan], tekan perbarui model, lalu simpan.'
       ],
       pwaTitle: 'Pasang di Ponsel & Tablet',
       pwaSteps: [
@@ -110,18 +124,18 @@ const Guide = () => {
       apiLinkLabel: 'Buka Google AI Studio'
     },
     en: {
-      subtitle: 'A quick, practical guide to getting the most out of Inko.',
+      subtitle: 'A quick guide to Malo core features and enabling Google HD Premium voice.',
       quickTitle: 'Core Study Workflow',
       steps: [
         {
           icon: <Key size={20} color="#d97706" />,
-          title: '1. Connect API Key & Latest Models',
-          desc: 'Enter your Gemini API key in Settings and click [Verify & Refresh Models] to load the latest available Gemini models.'
+          title: '1. Connect API Key & Fast Default Model',
+          desc: 'Enter your Gemini API key in Settings and refresh models. The fastest, lightest model is selected automatically.'
         },
         {
           icon: <Sparkles size={20} color="#4f46e5" />,
-          title: '2. AI Word Generation (No Duplicates)',
-          desc: 'Enter any topic and count (up to 30). New words not in your wordbook are generated with roots, examples, grammar, and memory tips.'
+          title: '2. AI Word Generation & 8-Step Tutor Lessons',
+          desc: 'Generate up to 30 unique words per topic and launch Malo Tutor for an 8-step deep dive into roots, collocations, real usage, spoken tips, and a quiz.'
         },
         {
           icon: <Languages size={20} color="#0d9488" />,
@@ -135,21 +149,28 @@ const Guide = () => {
         },
         {
           icon: <GraduationCap size={20} color="#059669" />,
-          title: '5. 3-Mode SRS Study & Mistake Notes',
-          desc: 'Practice with Flashcards, Multiple Choice, and Spelling. Missed words are automatically tracked in Incorrect Notes for priority review.'
+          title: '5. 4-Mode SRS Study & Mistake Notes',
+          desc: 'Practice with Flashcards, Multiple Choice, Spelling, and Speed Match. Missed words are automatically saved in My Page > Incorrect Notes.'
         },
         {
           icon: <Cloud size={20} color="#0284c7" />,
-          title: '6. Google Drive Backup & Mobile App (PWA)',
-          desc: 'Back up and restore your vocabulary via Google Drive in Settings, and install the app to your phone or tablet home screen.'
+          title: '6. Malo Lounge & Google Drive Backup',
+          desc: 'Share posts with photos and Malo stickers in the Lounge, and back up your vocabulary safely via Google Drive in Settings.'
         }
       ],
-      setupTitle: 'Quick Setup',
+      setupTitle: 'Setup & Premium Voice Guide',
+      ttsTitle: 'How to Listen with Google HD Premium Voice',
+      ttsSteps: [
+        'Go to [My → Settings] under Audio & Voice and select [Google HD Premium].',
+        'Sign in with your Google account in the popup and grant Cloud TTS permission.',
+        'Click [Update] to fetch the latest Chirp3-HD native voices, select your preferred ID/KO/EN voices, and preview with the speaker button.',
+        'Even without signing in to Google, you can always use [Basic Voice] for free instant pronunciation across the app.'
+      ],
       apiTitle: 'Get a Gemini API Key',
       apiSteps: [
         'Sign in to Google AI Studio (aistudio.google.com/app/apikey) with your Google account.',
         'Click [Create API key] and copy the generated key.',
-        'Paste it in [Settings], refresh models, and save.'
+        'Paste it in [My → Settings], refresh models, and save.'
       ],
       pwaTitle: 'Use Like an App on Mobile & Tablet',
       pwaSteps: [
@@ -202,6 +223,16 @@ const Guide = () => {
       <h3 style={{ fontSize: '0.95rem', fontWeight: '800', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
         {c.setupTitle}
       </h3>
+
+      {/* 프리미엄 음성(Google HD) 전용 가이드 카드 */}
+      <section className="ui-card" style={{ marginBottom: '0.85rem', border: '1px solid #c7d2fe', background: '#fafaff' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontWeight: '800', fontSize: '0.96rem', color: '#312e81', marginBottom: '0.8rem' }}>
+          <Volume2 size={18} color="#4f46e5" /> {c.ttsTitle}
+        </div>
+        <ol style={{ margin: 0, paddingLeft: '1.15rem', display: 'grid', gap: '0.45rem', fontSize: '0.85rem', color: '#334155', lineHeight: '1.6' }}>
+          {c.ttsSteps.map((s, i) => <li key={i}>{s}</li>)}
+        </ol>
+      </section>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '0.85rem' }}>
         <section className="ui-card">

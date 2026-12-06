@@ -862,30 +862,119 @@ const Settings = () => {
             </select>
         </div>
         
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.8rem', marginBottom: '1.2rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.7rem', marginBottom: '1rem' }}>
             {[
-                {id: 'google', label: 'Premium'},
-                {id: 'gemini', label: 'AI Voice'},
-                {id: 'browser', label: 'Basic'}
+                {
+                  id: 'google',
+                  label: userLang === 'id' ? 'Google HD Premium' : userLang === 'en' ? 'Google HD Premium' : 'Google HD 프리미엄',
+                  sub: userLang === 'id' ? 'Chirp3-HD · Perlu Google' : userLang === 'en' ? 'Chirp3-HD · Google login' : 'Chirp3-HD · 구글 연동'
+                },
+                {
+                  id: 'gemini',
+                  label: userLang === 'id' ? 'Suara AI' : userLang === 'en' ? 'AI Voice' : 'AI 음성',
+                  sub: userLang === 'id' ? 'Berbasis Gemini API' : userLang === 'en' ? 'Uses Gemini API key' : 'Gemini API 키 활용'
+                },
+                {
+                  id: 'browser',
+                  label: userLang === 'id' ? 'Suara Dasar' : userLang === 'en' ? 'Basic Voice' : '기기 기본 음성',
+                  sub: userLang === 'id' ? 'Gratis · Langsung putar' : userLang === 'en' ? 'Free · Instant playback' : '무료 · 즉시 재생'
+                }
             ].map(engine => (
                 <button key={engine.id} onClick={() => { if(engine.id === 'google' && !gcpAccessToken) handleGoogleLogin(); setTtsEngine(engine.id); localStorage.setItem('tts_engine', engine.id); }}
                     style={{ 
-                        padding: '0.8rem 0.4rem', borderRadius: '12px', fontSize: '0.85rem', fontWeight: '800',
-                        border: ttsEngine === engine.id ? '2px solid #feca57' : '1px solid #eee', 
-                        background: ttsEngine === engine.id ? '#fff9e7' : '#fff', color: ttsEngine === engine.id ? '#856404' : '#666',
-                        cursor: 'pointer'
+                        padding: '0.75rem 0.5rem', borderRadius: '12px', textAlign: 'center',
+                        border: ttsEngine === engine.id ? '2px solid #4f46e5' : '1px solid #e2e8f0', 
+                        background: ttsEngine === engine.id ? '#eef2ff' : '#ffffff',
+                        color: ttsEngine === engine.id ? '#312e81' : '#475569',
+                        cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px'
                     }}>
-                    {engine.label}
+                    <span style={{ fontSize: '0.84rem', fontWeight: '800' }}>{engine.label}</span>
+                    <span style={{ fontSize: '0.7rem', fontWeight: '600', opacity: 0.78 }}>{engine.sub}</span>
                 </button>
             ))}
         </div>
 
+        {/* 프리미엄 음성(Google HD) 듣는 방법 안내 가이드 */}
+        <div style={{
+            background: '#f8fafc',
+            border: '1px solid #e2e8f0',
+            borderRadius: '14px',
+            padding: '0.9rem 1rem',
+            marginBottom: '1rem'
+        }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.55rem' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', fontWeight: '800', color: '#1e293b' }}>
+                    <Info size={15} color="#4f46e5" />
+                    {userLang === 'id'
+                      ? 'Cara Mendengarkan Suara Premium (Google HD)'
+                      : userLang === 'en'
+                        ? 'How to Enable Google HD Premium Voice'
+                        : '프리미엄 원어민 음성(Google HD) 듣는 방법'}
+                </span>
+                <span style={{
+                    fontSize: '0.72rem', fontWeight: '800', padding: '2px 9px', borderRadius: '999px',
+                    background: gcpAccessToken ? '#ecfdf5' : '#fef3c7',
+                    color: gcpAccessToken ? '#047857' : '#b45309',
+                    border: gcpAccessToken ? '1px solid #a7f3d0' : '1px solid #fde68a'
+                }}>
+                    {gcpAccessToken
+                      ? (userLang === 'id' ? 'Google Terhubung' : userLang === 'en' ? 'Google Connected' : 'Google 연동됨')
+                      : (userLang === 'id' ? 'Perlu Login Google' : userLang === 'en' ? 'Google Login Needed' : 'Google 연동 필요')}
+                </span>
+            </div>
+            <ol style={{ margin: 0, paddingLeft: '1.15rem', display: 'grid', gap: '0.35rem', fontSize: '0.79rem', color: '#475569', lineHeight: '1.55' }}>
+                <li>
+                    {userLang === 'id'
+                      ? 'Tekan tombol [Google HD Premium] di atas atau tombol hubungkan di bawah untuk masuk dengan akun Google dan menyetujui izin suara.'
+                      : userLang === 'en'
+                        ? 'Click [Google HD Premium] above (or the connect button below) to sign in with Google and grant Cloud TTS permission.'
+                        : '위 [Google HD 프리미엄] 버튼 또는 아래 연동 버튼을 눌러 Google 계정에 로그인하고 음성 사용 권한을 허용하세요.'}
+                </li>
+                <li>
+                    {userLang === 'id'
+                      ? 'Setelah terhubung, tekan [Perbarui] untuk memuat daftar suara Chirp3-HD terbaru.'
+                      : userLang === 'en'
+                        ? 'Once connected, click [Update] below to load the latest Chirp3-HD native voice list.'
+                        : '연동이 완료되면 아래 [목록 갱신] 버튼을 눌러 최신 Chirp3-HD 원어민 성우 목록을 불러옵니다.'}
+                </li>
+                <li>
+                    {userLang === 'id'
+                      ? 'Pilih suara favorit untuk ID / KO / EN lalu tekan ikon speaker untuk mencoba. Jika belum terhubung, suara dasar perangkat otomatis digunakan.'
+                      : userLang === 'en'
+                        ? 'Pick your preferred voice for ID / KO / EN and tap the speaker icon to preview. Without login, the app automatically falls back to your device voice.'
+                        : '인도네시아어(ID)·한국어(KO)·영어(EN) 성우를 선택하고 스피커 아이콘으로 미리 들어보세요. 미연동 시에는 자동으로 기기 기본 음성으로 재생됩니다.'}
+                </li>
+            </ol>
+            {!gcpAccessToken && (
+                <button
+                    onClick={() => handleGoogleLogin(false)}
+                    style={{
+                        marginTop: '0.7rem',
+                        padding: '0.5rem 0.9rem',
+                        borderRadius: '10px',
+                        border: 'none',
+                        background: '#4f46e5',
+                        color: '#ffffff',
+                        fontSize: '0.79rem',
+                        fontWeight: '800',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px'
+                    }}
+                >
+                    <LogIn size={14} />
+                    {userLang === 'id' ? 'Hubungkan Google untuk Suara HD' : userLang === 'en' ? 'Connect Google for HD Voice' : 'Google 계정 연동하고 프리미엄 음성 켜기'}
+                </button>
+            )}
+        </div>
+
         {ttsEngine === 'google' && (
-            <div style={{ background: '#f8f9fa', padding: '1rem', borderRadius: '18px', border: '1px solid #eee' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                    <span style={{ fontSize: '0.85rem', fontWeight: '900' }}>{t('set_lang_model')}</span>
-                    <button onClick={handleFetchGoogleVoicesList} disabled={loadingVoices} style={{ background: '#feca57', color: '#fff', border: 'none', padding: '0.4rem 0.8rem', borderRadius: '10px', fontSize: '0.75rem', fontWeight: '900', cursor: 'pointer' }}>
-                        {loadingVoices ? <RefreshCw size={14} className="spin" /> : t('set_google_update') || 'Update'}
+            <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
+                    <span style={{ fontSize: '0.85rem', fontWeight: '800', color: '#1e293b' }}>{t('set_lang_model')}</span>
+                    <button onClick={handleFetchGoogleVoicesList} disabled={loadingVoices} style={{ background: '#4f46e5', color: '#fff', border: 'none', padding: '0.4rem 0.85rem', borderRadius: '10px', fontSize: '0.75rem', fontWeight: '800', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        {loadingVoices ? <RefreshCw size={14} className="spin" /> : (t('set_google_update') || '목록 갱신')}
                     </button>
                 </div>
                 <div style={{ display: 'grid', gap: '0.6rem' }}>
@@ -894,17 +983,17 @@ const Settings = () => {
                        {id: 'en', label: 'EN', val: googleTtsModelEn, set: setGoogleTtsModelEn, list: enVoices, key: 'google_tts_model_en'}
                     ].map(m => (
                         <div key={m.id} style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                            <span style={{ fontSize: '0.75rem', fontWeight: '800', minWidth: '32px' }}>{m.label}</span>
+                            <span style={{ fontSize: '0.75rem', fontWeight: '800', minWidth: '32px', color: '#334155' }}>{m.label}</span>
                             <select value={m.val} onChange={e => { m.set(e.target.value); localStorage.setItem(m.key, e.target.value); }}
-                                style={{ flex: 1, padding: '0.5rem', borderRadius: '8px', border: '1px solid #ddd', fontSize: '0.8rem', fontWeight: '600' }}>
+                                style={{ flex: 1, padding: '0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.8rem', fontWeight: '600', background: '#fff' }}>
                                 {m.list.length > 0 ? m.list.map(v => (
                                     <option key={v.name} value={v.name}>
                                         {v.name.split('-').slice(2).join('-')} ({v.ssmlGender === 'FEMALE' ? (userLang === 'en' ? 'F' : userLang === 'id' ? 'W' : '여') : (userLang === 'en' ? 'M' : userLang === 'id' ? 'P' : '남')})
                                     </option>
-                                )) : <option value="">{t('set_google_update_needed') || 'Update Needed'}</option>}
+                                )) : <option value="">{t('set_google_update_needed') || '목록 갱신 필요'}</option>}
                             </select>
-                            <button onClick={() =>handleTestVoice(m.id, m.val)} style={{ padding: '0.5rem', borderRadius: '8px', border: '1px solid #ddd', background: '#fff', cursor: 'pointer' }}>
-                                <Volume2 size={16} color="#feca57" />
+                            <button onClick={() =>handleTestVoice(m.id, m.val)} style={{ padding: '0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+                                <Volume2 size={16} color="#4f46e5" />
                             </button>
                         </div>
                     ))}
