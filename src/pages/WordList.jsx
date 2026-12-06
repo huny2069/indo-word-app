@@ -519,228 +519,245 @@ const WordList = () => {
   };
 
   return (
-    <div className="page"style={{ position: 'relative', paddingBottom: '3rem' }}>
-      <header style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
-        <img src="/assets/img/nana.png"className="nana-character"style={{ width: '80px', marginBottom: '0.5rem' }} alt="Nana" />
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-              <h2 style={{ fontSize: '2.2rem', color: 'var(--nana-dark)', margin: 0, fontWeight: '900' }}>{t('list_title')}</h2>
-           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-             {[
-                {id: 'folder', icon: <Folder size={18}/>, label: t('list_sort_date')},
-                {id: 'topic', icon: <Folder size={18}/>, label: t('list_sort_topic')},
-                {id: 'pos', icon: <Folder size={18}/>, label: t('list_sort_pos')},
-                {id: 'list', icon: <List size={18}/>, label: t('list_all_view')}
-             ].map(mode => (
-                <button key={mode.id}
-                    onClick={() => { setViewMode(mode.id); setSelectedDate(null); setSelectedTopic(null); setSelectedPos(null); setExpandedId(null); }}
-                    style={{ 
-                        display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.6rem 1rem', 
-                        background: viewMode === mode.id ? 'var(--primary-color)' : '#eee', 
-                        color: viewMode === mode.id ? '#fff' : '#555', 
-                        border: 'none', borderRadius: '15px', cursor: 'pointer', fontWeight: '800', transition: '0.3s'
-                    }}>
-                   {mode.icon} {mode.label}
-                </button>
-             ))}
-           </div>
-        </div>
+    <div className="page" style={{ position: 'relative' }}>
+      <header style={{ marginBottom: '1.25rem' }}>
+        {/* 1행: 제목 + 보기 모드 스위처 */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <h2 style={{ fontSize: '1.45rem', color: 'var(--text-color)', margin: 0, fontWeight: '800', letterSpacing: '-0.3px' }}>{t('list_title')}</h2>
+            <span style={{ fontSize: '0.8rem', fontWeight: '700', color: 'var(--text-muted)', background: 'var(--surface-subtle)', padding: '2px 8px', borderRadius: '999px' }}>
+              {words.length}
+            </span>
+          </div>
 
-        {/* 단어 가리기 / 뜻 가리기 토글 (기능 복원) */}
-        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', justifyContent: 'center' }}>
-            <button 
-                onClick={() =>setHideWords(!hideWords)}
-                style={{ 
-                    padding: '0.6rem 1.2rem', border: hideWords ? 'none' : '1px solid #ddd', borderRadius: '15px', cursor: 'pointer', fontWeight: '800', transition: '0.3s',
-                    background: hideWords ? 'var(--accent-color)' : '#fff',
-                    color: hideWords ? '#fff' : '#666',
-                    boxShadow: hideWords ? '0 4px 10px rgba(235, 47, 6, 0.2)' : 'none'
-                }}>
-                {t('list_hide_word') || '단어 가리기'}
-            </button>
-            <button 
-                onClick={() =>setHideMeanings(!hideMeanings)}
-                style={{ 
-                    padding: '0.6rem 1.2rem', border: hideMeanings ? 'none' : '1px solid #ddd', borderRadius: '15px', cursor: 'pointer', fontWeight: '800', transition: '0.3s',
-                    background: hideMeanings ? 'var(--accent-color)' : '#fff',
-                    color: hideMeanings ? '#fff' : '#666',
-                    boxShadow: hideMeanings ? '0 4px 10px rgba(235, 47, 6, 0.2)' : 'none'
-                }}>
-                {t('list_hide_meaning') || '뜻 가리기'}
-            </button>
-        </div>
-
-        {/* 언어별 필터 탭 (v18.0 추가) */}
-        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', justifyContent: 'center', background: '#f8f9fa', padding: '0.4rem', borderRadius: '20px', width: 'fit-content', margin: '0 auto 1.5rem auto' }}>
+          <div style={{ display: 'inline-flex', background: 'var(--surface-subtle)', padding: '3px', borderRadius: '10px', gap: '2px', flexWrap: 'wrap' }}>
             {[
+              { id: 'folder', icon: <Folder size={14} />, label: t('list_sort_date') },
+              { id: 'topic', icon: <Folder size={14} />, label: t('list_sort_topic') },
+              { id: 'pos', icon: <Folder size={14} />, label: t('list_sort_pos') },
+              { id: 'list', icon: <List size={14} />, label: t('list_all_view') }
+            ].map(mode => (
+              <button
+                key={mode.id}
+                onClick={() => { setViewMode(mode.id); setSelectedDate(null); setSelectedTopic(null); setSelectedPos(null); setExpandedId(null); }}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '0.42rem 0.75rem',
+                  background: viewMode === mode.id ? '#fff' : 'transparent',
+                  color: viewMode === mode.id ? 'var(--text-color)' : 'var(--text-muted)',
+                  boxShadow: viewMode === mode.id ? 'var(--shadow-sm)' : 'none',
+                  border: 'none', borderRadius: '7px', cursor: 'pointer', fontWeight: '700', fontSize: '0.8rem'
+                }}
+              >
+                {mode.icon} {mode.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 2행: 검색창 + 언어 필터 + 가리기 토글 통합 툴바 */}
+        <div className="ui-card" style={{ padding: '0.85rem 1rem', marginBottom: '0.9rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ position: 'relative' }}>
+            <div style={{
+              display: 'flex', alignItems: 'center', background: 'var(--surface-subtle)', padding: '0.55rem 0.85rem',
+              borderRadius: suggestions.length > 0 ? '10px 10px 0 0' : '10px',
+              border: '1px solid var(--border-color)'
+            }}>
+              <Search size={17} color="#94a3b8" style={{ marginRight: '0.6rem', flexShrink: 0 }} />
+              <input
+                type="text"
+                placeholder={t('search_placeholder')}
+                value={searchTerm}
+                onChange={handleSearchChange}
+                style={{ flex: 1, border: 'none', outline: 'none', fontSize: '0.92rem', fontWeight: '600', background: 'transparent', color: 'var(--text-color)' }}
+              />
+              {searchTerm && (
+                <X size={16} color="#94a3b8" style={{ cursor: 'pointer' }} onClick={() => { setSearchTerm(''); setSuggestions([]); }} />
+              )}
+            </div>
+
+            {suggestions.length > 0 && (
+              <ul style={{
+                position: 'absolute', top: '100%', left: 0, right: 0, background: '#fff', margin: 0, padding: '0.35rem 0',
+                listStyle: 'none', borderRadius: '0 0 10px 10px', boxShadow: '0 10px 24px rgba(15, 23, 42, 0.1)',
+                border: '1px solid var(--border-color)', borderTop: 'none', zIndex: 1000
+              }}>
+                {suggestions.map((s) => (
+                  <li key={s.id} onClick={() => handleSelectSuggestion(s)} style={{ padding: '0.55rem 0.9rem', display: 'flex', justifyContent: 'space-between', cursor: 'pointer', borderBottom: '1px solid var(--surface-subtle)' }}>
+                    <div>
+                      <span style={{ fontWeight: '700', color: 'var(--primary-color)', fontSize: '0.9rem' }}>{s.word}</span>
+                      <span style={{ marginLeft: '0.75rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{s.meaning}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <div style={{ display: 'inline-flex', gap: '4px', flexWrap: 'wrap' }}>
+              {[
                 { id: 'all', label: t('lang_all') },
                 { id: 'id', label: t('lang_id') },
                 { id: 'en', label: t('lang_en') },
                 { id: 'ko', label: t('lang_ko') }
-            ].map(lang => (
-                <button 
-                    key={lang.id}
-                    onClick={() =>setFilterLang(lang.id)}
-                    style={{ 
-                        padding: '0.6rem 1.2rem', border: 'none', borderRadius: '15px', cursor: 'pointer', fontWeight: '800', transition: '0.3s',
-                        background: filterLang === lang.id ? 'var(--nana-dark)' : 'transparent',
-                        color: filterLang === lang.id ? '#fff' : '#888'
-                    }}>
-                    {lang.label}
+              ].map(lang => (
+                <button
+                  key={lang.id}
+                  onClick={() => setFilterLang(lang.id)}
+                  style={{
+                    padding: '0.32rem 0.7rem', borderRadius: '7px', cursor: 'pointer', fontWeight: '700', fontSize: '0.78rem',
+                    border: filterLang === lang.id ? '1px solid var(--text-color)' : '1px solid var(--border-color)',
+                    background: filterLang === lang.id ? 'var(--text-color)' : '#fff',
+                    color: filterLang === lang.id ? '#fff' : 'var(--text-muted)'
+                  }}
+                >
+                  {lang.label}
                 </button>
-            ))}
+              ))}
+            </div>
+
+            <div style={{ display: 'inline-flex', gap: '4px' }}>
+              <button
+                onClick={() => setHideWords(!hideWords)}
+                style={{
+                  padding: '0.32rem 0.7rem', borderRadius: '7px', cursor: 'pointer', fontWeight: '700', fontSize: '0.78rem',
+                  border: hideWords ? '1px solid #dc2626' : '1px solid var(--border-color)',
+                  background: hideWords ? '#fef2f2' : '#fff',
+                  color: hideWords ? '#dc2626' : 'var(--text-muted)'
+                }}
+              >
+                {t('list_hide_word')}
+              </button>
+              <button
+                onClick={() => setHideMeanings(!hideMeanings)}
+                style={{
+                  padding: '0.32rem 0.7rem', borderRadius: '7px', cursor: 'pointer', fontWeight: '700', fontSize: '0.78rem',
+                  border: hideMeanings ? '1px solid #dc2626' : '1px solid var(--border-color)',
+                  background: hideMeanings ? '#fef2f2' : '#fff',
+                  color: hideMeanings ? '#dc2626' : 'var(--text-muted)'
+                }}
+              >
+                {t('list_hide_meaning')}
+              </button>
+            </div>
+          </div>
         </div>
 
-        {cartIds.size >0 && (
-            <div style={{ background: '#fff9db', padding: '1.2rem', borderRadius: '25px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '3px solid #feca57', boxShadow: '0 4px 0 #feca57', marginBottom: '1.5rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <p style={{ margin: 0, color: '#856404', fontWeight: '900' }}>{t('list_cart_summary', { count: cartIds.size })}</p>
-                    <button 
-                        onClick={handleClearCart}
-                        style={{ background: '#fff', border: '1px solid #feca57', padding: '0.4rem 0.8rem', borderRadius: '15px', fontSize: '0.8rem', cursor: 'pointer', color: '#856404', fontWeight: '900' }}>
-                        {t('learn_cart_clear_btn')}
-                    </button>
-                </div>
-                <button 
-                    onClick={() =>navigate('/learn')}
-                    style={{ background: 'linear-gradient(135deg, #feca57, #ff9f43)', color: '#fff', border: 'none', padding: '0.8rem 1.6rem', borderRadius: '35px', fontWeight: '900', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', boxShadow: '0 4px 0 #e67e22' }}>
-                    {t('dash_review_btn')} <ArrowRight size={18} />
-                </button>
+        {/* 학습 장바구니 바 (담긴 단어가 있을 때만 표시) */}
+        {cartIds.size > 0 && (
+          <div style={{
+            background: '#fffbeb', padding: '0.75rem 1rem', borderRadius: '12px',
+            display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem',
+            border: '1px solid #fde68a', marginBottom: '0.9rem'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <span style={{ color: '#92400e', fontWeight: '700', fontSize: '0.88rem' }}>{t('list_cart_summary', { count: cartIds.size })}</span>
+              <button
+                onClick={handleClearCart}
+                style={{ background: '#fff', border: '1px solid #fcd34d', padding: '0.28rem 0.65rem', borderRadius: '7px', fontSize: '0.76rem', cursor: 'pointer', color: '#92400e', fontWeight: '700' }}>
+                {t('learn_cart_clear_btn')}
+              </button>
             </div>
+            <button
+              onClick={() => navigate('/learn')}
+              style={{ background: 'var(--primary-color)', color: '#fff', border: 'none', padding: '0.48rem 1rem', borderRadius: '9px', fontWeight: '700', fontSize: '0.84rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              {t('dash_review_btn')} <ArrowRight size={15} />
+            </button>
+          </div>
         )}
 
-        <div style={{ position: 'relative', maxWidth: '600px', margin: '0 auto 2.5rem' }}>
-            <div style={{ 
-                display: 'flex', alignItems: 'center', background: '#fff', padding: '0.9rem 1.4rem', borderRadius: suggestions.length >0 ? '25px 25px 0 0' : '30px', 
-                boxShadow: suggestions.length >0 ? '0 8px 16px rgba(0,0,0,0.08)' : '0 4px 12px rgba(0,0,0,0.05)',
-                border: '2px solid #eee', transition: '0.3s'
-            }}>
-                <Search size={22} color="#9aa0a6"style={{ marginRight: '1rem' }} />
-                <input 
-                    type="text" 
-                    placeholder={t('search_placeholder')} 
-                    value={searchTerm}
-                    onChange={handleSearchChange}
-                    style={{ flex: 1, border: 'none', outline: 'none', fontSize: '1.1rem', fontWeight: '600' }}
-                />
-                {searchTerm && (
-                    <X size={20} color="#9aa0a6"style={{ cursor: 'pointer' }} onClick={() => {setSearchTerm(''); setSuggestions([]);}} />
-                )}
-            </div>
-
-            {suggestions.length >0 && (
-                <ul style={{ 
-                    position: 'absolute', top: '100%', left: 0, right: 0, background: '#fff', margin: 0, padding: '0.5rem 0', 
-                    listStyle: 'none', borderRadius: '0 0 25px 25px', boxShadow: '0 12px 24px rgba(0,0,0,0.1)', 
-                    border: '2px solid #eee', borderTop: 'none', zIndex: 1000
-                }}>
-                    {suggestions.map((s) => (
-                        <li key={s.id} onClick={() =>handleSelectSuggestion(s)} style={{ padding: '0.8rem 1.5rem', display: 'flex', justifyContent: 'space-between', cursor: 'pointer', borderBottom: '1px solid #f5f5f5' }}>
-                            <div>
-                                <span style={{ fontWeight: '900', color: 'var(--primary-color)', fontSize: '1rem' }}>{s.word}</span>
-                                <span style={{ marginLeft: '1rem', color: '#666', fontSize: '0.95rem', fontWeight: '600' }}>{s.meaning}</span>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
-            )}
-        </div>
-
-        <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '1.5rem' }}>
-           <button 
-              disabled={selectedIds.size === 0 || isRegenerating}
+        {/* 선택 일괄 작업 바 (체크된 단어가 있을 때만 깔끔하게 노출) */}
+        {selectedIds.size > 0 && (
+          <div style={{
+            display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center',
+            padding: '0.65rem 0.85rem', borderRadius: '12px', background: '#fff',
+            border: '1px solid var(--border-color)', marginBottom: '0.9rem'
+          }}>
+            <button
+              disabled={isRegenerating}
               onClick={handleRegenerateSelected}
-              style={{ 
-                background: selectedIds.size >0 ? 'linear-gradient(135deg, #6c5ce7, #a29bfe)' : '#f5f5f5', 
-                color: selectedIds.size >0 ? '#fff' : '#ccc', 
-                border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', 
-                cursor: selectedIds.size >0 ? 'pointer' : 'default', 
-                display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s',
-                boxShadow: selectedIds.size >0 ? '0 4px 12px rgba(108, 92, 231, 0.3)' : 'none'
-              }}>
-              <Sparkles size={18} /> {t('btn_regenerate_selected')} ({selectedIds.size})
-           </button>
-           <button 
-              disabled={selectedIds.size === 0 || isRegenerating}
+              style={{ background: '#4f46e5', color: '#fff', border: 'none', padding: '0.45rem 0.8rem', borderRadius: '8px', fontWeight: '700', fontSize: '0.78rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <Sparkles size={14} /> {t('btn_regenerate_selected')} ({selectedIds.size})
+            </button>
+            <button
+              disabled={isRegenerating}
               onClick={handlePlaySelectedLectures}
-              style={{ 
-                background: selectedIds.size >0 ? 'linear-gradient(135deg, #10b981, #059669)' : '#f5f5f5', 
-                color: selectedIds.size >0 ? '#fff' : '#ccc', 
-                border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', 
-                cursor: selectedIds.size >0 ? 'pointer' : 'default', 
-                display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s',
-                boxShadow: selectedIds.size >0 ? '0 4px 12px rgba(16, 185, 129, 0.3)' : 'none'
-              }}
-              title="선택한 단어들의 스타강사 특강을 차례대로 연속 청취합니다"
-           >
-              <GraduationCap size={18} /> {t('btn_play_selected_lectures') || '특강 연속 듣기'} ({selectedIds.size})
-           </button>
-           <button 
-              disabled={selectedIds.size === 0 || isRegenerating}
-              onClick={handleDeleteSelected}
-              style={{ background: selectedIds.size >0 ? '#ff4d4f' : '#f5f5f5', color: selectedIds.size >0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size >0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
-              <Trash2 size={18} /> {t('btn_delete_selected')} ({selectedIds.size})
-           </button>
-           <button 
-              disabled={selectedIds.size === 0 || isRegenerating}
-              onClick={() =>setIsMoveModalOpen(true)}
-              style={{ background: selectedIds.size >0 ? '#1890ff' : '#f5f5f5', color: selectedIds.size >0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size >0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
-              <Move size={18} /> {t('btn_move_folder')}
-           </button>
-           <button 
-              disabled={selectedIds.size === 0 || isRegenerating}
-              onClick={handleExportPDF}
-              style={{ background: selectedIds.size >0 ? '#722ed1' : '#f5f5f5', color: selectedIds.size >0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size >0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
-              <FileText size={18} /> {t('btn_export_pdf')}
-           </button>
-           <button 
-              disabled={selectedIds.size === 0 || isRegenerating}
+              style={{ background: '#059669', color: '#fff', border: 'none', padding: '0.45rem 0.8rem', borderRadius: '8px', fontWeight: '700', fontSize: '0.78rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <GraduationCap size={14} /> {t('btn_play_selected_lectures')} ({selectedIds.size})
+            </button>
+            <button
+              disabled={isRegenerating}
               onClick={handleAddToCart}
-              style={{ background: selectedIds.size >0 ? '#52c41a' : '#f5f5f5', color: selectedIds.size >0 ? '#fff' : '#ccc', border: 'none', padding: '0.8rem 1.4rem', borderRadius: '30px', fontWeight: '900', cursor: selectedIds.size >0 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '0.4rem', transition: '0.3s' }}>
-              <ShoppingCart size={18} /> {t('btn_add_to_cart')}
-           </button>
-        </div>
+              style={{ background: 'var(--primary-color)', color: '#fff', border: 'none', padding: '0.45rem 0.8rem', borderRadius: '8px', fontWeight: '700', fontSize: '0.78rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <ShoppingCart size={14} /> {t('btn_add_to_cart')}
+            </button>
+            <button
+              disabled={isRegenerating}
+              onClick={() => setIsMoveModalOpen(true)}
+              style={{ background: 'var(--surface-subtle)', color: 'var(--text-color)', border: '1px solid var(--border-color)', padding: '0.45rem 0.8rem', borderRadius: '8px', fontWeight: '700', fontSize: '0.78rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <Move size={14} /> {t('btn_move_folder')}
+            </button>
+            <button
+              disabled={isRegenerating}
+              onClick={handleExportPDF}
+              style={{ background: 'var(--surface-subtle)', color: 'var(--text-color)', border: '1px solid var(--border-color)', padding: '0.45rem 0.8rem', borderRadius: '8px', fontWeight: '700', fontSize: '0.78rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <FileText size={14} /> {t('btn_export_pdf')}
+            </button>
+            <button
+              disabled={isRegenerating}
+              onClick={handleDeleteSelected}
+              style={{ background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', padding: '0.45rem 0.8rem', borderRadius: '8px', fontWeight: '700', fontSize: '0.78rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <Trash2 size={14} /> {t('btn_delete_selected')} ({selectedIds.size})
+            </button>
+          </div>
+        )}
       </header>
-      
+
       {words.length === 0 ? (
-        <div style={{ background: '#fff', padding: '4rem 2rem', textAlign: 'center', borderRadius: '35px', color: '#999', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', fontWeight: '700' }}>
-          {t('list_no_words_msg')}<br/>
-          {t('list_no_words_desc')}
+        <div className="ui-empty-state">
+          <img src="/images/empty-vocab.jpg" alt="" className="ui-empty-img" />
+          <div style={{ fontWeight: '800', fontSize: '1rem', color: 'var(--text-color)' }}>{t('list_no_words_msg')}</div>
+          <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>{t('list_no_words_desc')}</div>
         </div>
       ) : (
         <>
           {viewMode === 'folder' && !selectedDate && (
             <div className="folder-grid">
               {Object.keys(groupedByDate).map(dateStr => (
-                 <div key={dateStr} onClick={() =>setSelectedDate(dateStr)} className="folder-card">
-                    <Folder size={32} color="#feca57"style={{ marginBottom: '0.4rem' }} />
-                    <h3 className="folder-name">{dateStr}</h3>
-                    <p className="folder-count">{t('list_word_count', { count: groupedByDate[dateStr].length })}</p>
+                 <div key={dateStr} onClick={() => setSelectedDate(dateStr)} className="folder-card">
+                    <div className="folder-icon-wrap"><Folder size={20} /></div>
+                    <div className="folder-meta">
+                      <h3 className="folder-name">{dateStr}</h3>
+                      <p className="folder-count">{t('list_word_count', { count: groupedByDate[dateStr].length })}</p>
+                    </div>
                  </div>
               ))}
             </div>
           )}
 
-          {/* ... (Topic/Pos folders omitted for brevity, assuming same pattern) ... */}
           {(viewMode === 'topic' && !selectedTopic) && (
-              <div className="folder-grid">
+            <div className="folder-grid">
               {Object.keys(groupedByTopic).map(topicStr => (
-                 <div key={topicStr} onClick={() =>setSelectedTopic(topicStr)} className="folder-card topic">
-                    <Folder size={32} color="#00b894"style={{ marginBottom: '0.4rem' }} />
-                    <h3 className="folder-name">{topicStr}</h3>
-                    <p className="folder-count topic">{t('list_word_count', { count: groupedByTopic[topicStr].length })}</p>
+                 <div key={topicStr} onClick={() => setSelectedTopic(topicStr)} className="folder-card topic">
+                    <div className="folder-icon-wrap topic"><Folder size={20} /></div>
+                    <div className="folder-meta">
+                      <h3 className="folder-name">{topicStr}</h3>
+                      <p className="folder-count topic">{t('list_word_count', { count: groupedByTopic[topicStr].length })}</p>
+                    </div>
                  </div>
               ))}
             </div>
           )}
 
-          {/* 문법별 (품사별) 폴더 그리드 */}
           {(viewMode === 'pos' && !selectedPos) && (
             <div className="folder-grid">
               {Object.keys(groupedByPos).map(posStr => (
-                 <div key={posStr} onClick={() =>setSelectedPos(posStr)} className="folder-card pos">
-                    <Folder size={32} color="#6c5ce7"style={{ marginBottom: '0.4rem' }} />
-                    <h3 className="folder-name">{posStr}</h3>
-                    <p className="folder-count pos">{t('list_word_count', { count: groupedByPos[posStr].length })}</p>
+                 <div key={posStr} onClick={() => setSelectedPos(posStr)} className="folder-card pos">
+                    <div className="folder-icon-wrap pos"><Folder size={20} /></div>
+                    <div className="folder-meta">
+                      <h3 className="folder-name">{posStr}</h3>
+                      <p className="folder-count pos">{t('list_word_count', { count: groupedByPos[posStr].length })}</p>
+                    </div>
                  </div>
               ))}
             </div>

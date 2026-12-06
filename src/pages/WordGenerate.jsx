@@ -447,97 +447,40 @@ const WordGenerate = () => {
 
   return (
     <div className="page"style={{ paddingBottom: '3rem' }}>
-      {/* 상단 모드 스위처 */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
+      {/* 심플 상단 헤더 및 모드 스위처 */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div>
-          <h2 style={{ margin: 0, color: 'var(--nana-dark)', fontWeight: '900', fontSize: '1.8rem' }}>{t('gen_title')}</h2>
-          <p style={{ margin: '0.3rem 0 0', color: '#666', fontSize: '0.9rem' }}>
+          <h2 style={{ margin: 0, color: 'var(--text-color)', fontWeight: '800', fontSize: '1.45rem', letterSpacing: '-0.3px' }}>{t('gen_title')}</h2>
+          <p style={{ margin: '0.25rem 0 0', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
             {genMode === 'ai' ? t('gen_subtitle_ai') : t('gen_subtitle_manual')}
           </p>
         </div>
 
-        <div style={{ display: 'flex', background: '#f1f3f5', padding: '0.35rem', borderRadius: '35px', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.04)', gap: '4px', flexWrap: 'wrap' }}>
-          {isAdmin && (
-            <button 
-              onClick={() =>navigate('/dictionary')}
-              style={{ 
-                display: 'flex', alignItems: 'center', gap: '6px',
-                padding: '0.6rem 1.1rem', border: 'none', borderRadius: '30px', cursor: 'pointer', transition: 'all 0.25s ease', fontWeight: '800', fontSize: '0.9rem',
-                background: '#fff', color: 'var(--primary-color)',
-                boxShadow: '0 2px 6px rgba(0,0,0,0.06)'
-              }}>
-              <Database size={16} /> {t('gen_goto_dict')} <ArrowRight size={14} />
-            </button>
-          )}
-          <button 
-            onClick={() =>setGenMode('ai')}
-            style={{ 
-              display: 'flex', alignItems: 'center', gap: '6px',
-              padding: '0.6rem 1.1rem', border: 'none', borderRadius: '30px', cursor: 'pointer', transition: 'all 0.25s ease', fontWeight: '800', fontSize: '0.9rem',
-              background: genMode === 'ai' ? 'var(--primary-color)' : 'transparent', color: genMode === 'ai' ? '#fff' : '#666',
-              boxShadow: genMode === 'ai' ? '0 4px 10px rgba(246, 185, 59, 0.4)' : 'none'
+        <div style={{ display: 'inline-flex', background: 'var(--surface-subtle)', padding: '3px', borderRadius: '10px', gap: '3px' }}>
+          <button
+            onClick={() => setGenMode('ai')}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '6px',
+              padding: '0.5rem 0.95rem', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', fontSize: '0.85rem',
+              background: genMode === 'ai' ? '#fff' : 'transparent',
+              color: genMode === 'ai' ? 'var(--text-color)' : 'var(--text-muted)',
+              boxShadow: genMode === 'ai' ? 'var(--shadow-sm)' : 'none'
             }}>
-            <Sparkles size={16} /> {t('gen_ai_mode')}
+            <Sparkles size={15} /> {t('gen_ai_mode')}
           </button>
-          <button 
-            onClick={() =>setGenMode('manual')}
-            style={{ 
-              display: 'flex', alignItems: 'center', gap: '6px',
-              padding: '0.6rem 1.1rem', border: 'none', borderRadius: '30px', cursor: 'pointer', transition: 'all 0.25s ease', fontWeight: '800', fontSize: '0.9rem',
-              background: genMode === 'manual' ? 'var(--primary-color)' : 'transparent', color: genMode === 'manual' ? '#fff' : '#666',
-              boxShadow: genMode === 'manual' ? '0 4px 10px rgba(246, 185, 59, 0.4)' : 'none'
+          <button
+            onClick={() => setGenMode('manual')}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '6px',
+              padding: '0.5rem 0.95rem', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', fontSize: '0.85rem',
+              background: genMode === 'manual' ? '#fff' : 'transparent',
+              color: genMode === 'manual' ? 'var(--text-color)' : 'var(--text-muted)',
+              boxShadow: genMode === 'manual' ? 'var(--shadow-sm)' : 'none'
             }}>
-            <Plus size={16} /> {t('gen_manual_mode')}
+            <Plus size={15} /> {t('gen_manual_mode')}
           </button>
         </div>
       </div>
-
-      {/* 1만단어 사전 독립 메뉴 안내 배너 (운영자 전용) */}
-      {isAdmin && (
-        <div 
-          onClick={() =>navigate('/dictionary')}
-          style={{
-            background: 'linear-gradient(135deg, #fffdf5 0%, #fff9e6 100%)',
-            border: '2px solid #feca57',
-            padding: '1.2rem 1.6rem',
-            borderRadius: '25px',
-            marginBottom: '1.8rem',
-            cursor: 'pointer',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '1rem',
-            boxShadow: '0 4px 15px rgba(254, 202, 87, 0.15)',
-            transition: 'transform 0.2s ease'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#feca57', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', flexShrink: 0 }}>
-              <Database size={24} />
-            </div>
-            <div>
-              <div style={{ fontWeight: '900', color: 'var(--nana-dark)', fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                {t('gen_banner_title')}
-                <span style={{ fontSize: '0.75rem', background: '#6c5ce7', color: '#fff', padding: '2px 8px', borderRadius: '10px', fontWeight: '800' }}>{t('gen_banner_badge')}</span>
-              </div>
-              <div style={{ color: '#666', fontSize: '0.85rem', marginTop: '3px' }}>
-                {t('gen_banner_desc')}
-              </div>
-            </div>
-          </div>
-
-          <button 
-            style={{
-              background: 'var(--primary-color)', color: '#fff', border: 'none',
-              padding: '0.6rem 1.2rem', borderRadius: '20px', fontWeight: '900', fontSize: '0.85rem',
-              cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0,
-              boxShadow: '0 3px 0 #e67e22'
-            }}
-          >
-            {t('gen_banner_btn')} <ArrowRight size={14} />
-          </button>
-        </div>
-      )}
 
       {/* ===================================== */}
       {/* 1. 오프라인 1만 단어 사전 모드 뷰 */}
@@ -913,45 +856,68 @@ const WordGenerate = () => {
       {/* 2. 온라인 AI 맞춤 생성 모드 (Gemini 100% 보존) */}
       {/* ===================================== */}
       {genMode === 'ai' && (
-        <div style={{ background: '#fff', padding: '2rem', borderRadius: '30px', boxShadow: '0 8px 16px rgba(0,0,0,0.05)', border: '2px solid #feca57' }}>
-            <p style={{ color: '#666', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: '600' }}>
-                <Sparkles color="#feca57" /> {t('gen_ai_desc')}
-            </p>
-            
-            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>{t('gen_topic_label')}</label>
-            <input 
-            type="text" 
-            placeholder={t('gen_topic_placeholder')}
-            value={topic}
-            onChange={(e) =>setTopic(e.target.value)}
-            style={{ width: '100%', padding: '1rem', border: '2px solid #f0f0f0', borderRadius: '15px', marginBottom: '1rem', outline: 'none', fontSize: '1rem' }}
-            />
-
-            <label style={{ display: 'block', margin: '1rem 0 0.5rem', fontWeight: 'bold' }}>{t('gen_count_label')}</label>
-            <input 
-            type="number" 
-            min="1"max="30"
-            value={count}
-            onChange={(e) =>setCount(Number(e.target.value))}
-            style={{ width: '100%', padding: '1rem', border: '2px solid #f0f0f0', borderRadius: '15px', outline: 'none', fontSize: '1rem' }}
-            />
-
-            {/* 사전 예상 토큰 및 실시간 환산 비용 카드 */}
-            <div style={{ marginTop: '1.2rem' }}>
-              <TokenCostCard 
-                mode="estimate" 
-                modelId={localStorage.getItem('selectedGeminiModel') || 'gemini-3.8-flash'} 
-                actionType="generate" 
-                count={count} 
+        <div className="ui-card" style={{ padding: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '1rem' }}>
+            <div>
+              <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '700', fontSize: '0.86rem', color: 'var(--text-color)' }}>
+                {t('gen_topic_label')}
+              </label>
+              <input
+                type="text"
+                placeholder={t('gen_topic_placeholder')}
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter' && !loading) handleGenerate(); }}
+                style={{ width: '100%', padding: '0.75rem 0.9rem', border: '1px solid var(--border-color)', borderRadius: '10px', outline: 'none', fontSize: '0.94rem', background: '#fff' }}
               />
             </div>
 
-            <button 
-            onClick={handleGenerate} 
+            <div>
+              <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '700', fontSize: '0.86rem', color: 'var(--text-color)' }}>
+                {t('gen_count_label')}
+              </label>
+              <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
+                <input
+                  type="number"
+                  min="1"
+                  max="30"
+                  value={count}
+                  onChange={(e) => setCount(Math.min(30, Math.max(1, Number(e.target.value) || 1)))}
+                  style={{ width: '80px', padding: '0.72rem 0.7rem', border: '1px solid var(--border-color)', borderRadius: '10px', outline: 'none', fontSize: '0.94rem', fontWeight: '700', textAlign: 'center' }}
+                />
+                <div style={{ display: 'flex', gap: '4px', flex: 1 }}>
+                  {[5, 10, 20, 30].map(n => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setCount(n)}
+                      style={{
+                        flex: 1, padding: '0.68rem 0', borderRadius: '8px', fontSize: '0.8rem', fontWeight: '700', cursor: 'pointer',
+                        border: count === n ? '1px solid var(--primary-color)' : '1px solid var(--border-color)',
+                        background: count === n ? 'var(--primary-soft)' : '#fff',
+                        color: count === n ? 'var(--primary-hover)' : 'var(--text-muted)'
+                      }}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onClick={handleGenerate}
             disabled={loading}
-            style={{ width: '100%', padding: '1.2rem', marginTop: '1.5rem', background: 'var(--primary-color)', color: '#fff', border: 'none', borderRadius: '35px', fontSize: '1.2rem', cursor: loading ? 'not-allowed' : 'pointer', fontWeight: '900', boxShadow: '0 6px 0 #e67e22' }}>
-            {loading ? t('gen_btn_loading') : t('gen_btn_start')}
-            </button>
+            style={{
+              width: '100%', padding: '0.85rem', background: loading ? '#94a3b8' : 'var(--primary-color)',
+              color: '#fff', border: 'none', borderRadius: '12px', fontSize: '0.96rem',
+              cursor: loading ? 'not-allowed' : 'pointer', fontWeight: '700',
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
+            }}
+          >
+            <Sparkles size={16} /> {loading ? t('gen_btn_loading') : t('gen_btn_start')}
+          </button>
         </div>
       )}
 

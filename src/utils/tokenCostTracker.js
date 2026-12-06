@@ -292,6 +292,8 @@ export const resetTokenUsageStats = () => {
 };
 
 export const confirmActionWithTokenEstimate = (actionType, modelId, options = {}) => {
+  // 토큰 계산 팝업 비활성화 (심플 UX)
+  return true;
   if (!isTokenCostVisible()) return true;
 
   const lang = getCurrentUserLang();
@@ -370,6 +372,8 @@ Do you want to proceed?`
 };
 
 export const alertActualTokenCost = (actionType, usageMetadata, modelId) => {
+  // 실제 토큰 비용 결과 팝업 비활성화 (심플 UX)
+  return;
   if (!isTokenCostVisible() || !usageMetadata) return;
 
   const lang = getCurrentUserLang();

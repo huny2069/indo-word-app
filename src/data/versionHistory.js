@@ -4,17 +4,44 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.35';
+export const CURRENT_VERSION = 'v20.36';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "전면 심플 UI 개편, 커스텀 이미지 UI 적용, AI 이모지 제거, 3개국어 100% 통일 및 메모리 누수 수정";
+export const CURRENT_VERSION_SUMMARY = "1만 단어 바로가기 숨김, 토큰 팝업/UI 전면 비활성화, 대시보드 학습 상태 도구 개편, 가이드 최신화 및 단어장·단어생성 UI 고도화";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Pembaruan UI Simpel & Gambar Kustom, Penghapusan Emoji AI, Penyelarasan 100% 3 Bahasa & Perbaikan Kebocoran Memori';
-  if (lang === 'en') return 'Minimalist Image UI Overhaul, AI Emoji Removal, 100% 3-Language Unification & Memory Leak Fixes';
+  if (lang === 'id') return 'Penyembunyian Pintasan 10K, Penonaktifan Popup Token, Dasbor Alat Belajar Baru, Pembaruan Panduan & Penyempurnaan UI Kosakata';
+  if (lang === 'en') return 'Hidden 10K Shortcut, Disabled Token Popups/UI, New Dashboard Study Tools, Updated Guide & Refined Wordbook/Generator UI';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.36',
+    date: '2026-12-06',
+    badge: 'MAJOR',
+    title: "1만 단어 바로가기 숨김, 토큰 팝업/UI 전면 비활성화, 대시보드 학습 상태 도구 개편, 가이드 최신화 및 단어장·단어생성 UI 고도화",
+    title_id: "Penyembunyian Pintasan 10K, Penonaktifan Popup Token, Dasbor Alat Belajar Baru, Pembaruan Panduan & Penyempurnaan UI Kosakata",
+    title_en: "Hidden 10K Shortcut, Disabled Token Popups/UI, New Dashboard Study Tools, Updated Guide & Refined Wordbook/Generator UI",
+    highlights: [
+      "[1만 단어 바로가기 비노출] 준비 중인 1만 단어 사전 메뉴 및 단어생성 내 바로가기 배너·버튼을 모두 숨겨 화면을 간결하게 정리했습니다.",
+      "[토큰 계산기·팝업 전면 비활성화] 설정 탭의 토큰/비용 계산 섹션과 단어 생성·재생성·특강 시 뜨던 예상/실제 토큰 팝업 및 비용 카드를 모두 비활성화했습니다.",
+      "[대시보드 학습 상태 도구 개편] 오늘의 학습 목표(10/20/30) 진행바, 최근 7일 학습 추이 막대 차트, 전체 숙지도 통합 세그먼트 바, 우선 복습 취약 단어 Top 5 바로 학습 기능을 대시보드에 탑재했습니다.",
+      "[가이드 최신화 및 관리자 전용 패치 내역] 3개국어(KO/ID/EN) 이용 가이드를 현재 기능 기준으로 심플하게 최신화했으며, 패치 내역은 관리자 계정에서만 열람되도록 유지했습니다.",
+      "[단어장·단어생성 UI 전면 폴리싱] 불필요한 장식과 빈 버튼을 제거하고, 통합 검색·필터 툴바, 세련된 가로형 폴더 카드, 빠른 개수 선택(5/10/20/30) 입력 폼으로 개편했습니다."
+    ],
+    highlights_id: [
+      "[Sembunyikan Pintasan Kamus 10K] Menyembunyikan menu dan banner pintasan Kamus 10K yang sedang disiapkan.",
+      "[Nonaktifkan UI & Popup Token] Menghilangkan kalkulator token di Pengaturan serta seluruh popup estimasi biaya saat membuat kata.",
+      "[Dasbor Alat Status Belajar Baru] Menambahkan Target Harian, Grafik Aktivitas 7 Hari, Bilah Penguasaan Kata, dan Latihan Cepat Kata Prioritas.",
+      "[Panduan Terbaru & UI Kosakata Baru] Memperbarui panduan 3 bahasa secara ringkas serta merapikan tata letak folder, tombol, dan formulir pembuat kata."
+    ],
+    highlights_en: [
+      "[Hidden 10K Dictionary Shortcuts] Removed 10K dictionary nav link and generator banners while in preparation.",
+      "[Disabled Token Popups & Calculator] Removed token/cost UI from Settings and disabled all estimate/result token popups across generation flows.",
+      "[Upgraded Dashboard Study Tools] Added Daily Goal tracker, 7-Day Activity chart, segmented Mastery bar, and 1-click Priority Weak Words review.",
+      "[Updated Guide & Refined Wordbook/Generator UI] Modernized the 3-language Guide and polished WordList folders, toolbars, and WordGenerate forms."
+    ]
+  },
   {
     version: 'v20.35',
     date: '2026-12-06',

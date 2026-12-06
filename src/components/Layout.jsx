@@ -69,7 +69,6 @@ const Layout = () => {
 
   const navItems = [
     { path: '/', label: t('nav_dashboard'), icon: <Home size={20} /> },
-    ...(isAdmin ? [{ path: '/dictionary', label: t('nav_dictionary'), icon: <BookMarked size={20} /> }] : []),
     { path: '/generate', label: t('nav_generate'), icon: <Sparkles size={20} /> },
     { path: '/translate', label: t('nav_translate'), icon: <Languages size={20} /> },
     { path: '/words', label: t('nav_words'), icon: <BookOpen size={20} /> },
