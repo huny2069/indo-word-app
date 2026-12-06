@@ -467,7 +467,7 @@ const AiTeacherModal = ({
           {/* Left: Malo Bunny Mascot + Word */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 220px' }}>
             <img
-              src="/images/malo/sticker_bunny_study.jpg"
+              src="/images/malo/sticker-study.jpg"
               alt="Malo Tutor"
               style={{
                 width: '44px',
@@ -710,7 +710,7 @@ const AiTeacherModal = ({
           {isLoading ? (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.9rem', textAlign: 'center', padding: '2rem 1rem' }}>
               <img
-                src="/images/malo/sticker_bunny_study.jpg"
+                src="/images/malo/sticker-study.jpg"
                 alt="Malo Loading"
                 style={{ width: '88px', height: '88px', borderRadius: '22px', objectFit: 'cover', border: '1px solid #e2e8f0' }}
               />

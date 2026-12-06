@@ -528,6 +528,24 @@ export async function flushPendingLogs() {
     const endpoints = await discoverRemoteLogEndpoints();
     const batch = pending.slice(0, 150);
 
+    // 0. Vercel 24시간 클라우드 로그 API (/api/logs)로 최우선 전송 (PC 서버 꺼짐/터널 변경과 무관하게 전 세계 모든 사용자 수집)
+    try {
+      const cloudRes = await fetchWithTimeout(
+        '/api/logs',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ logs: batch })
+        },
+        6000
+      );
+      if (cloudRes.ok) {
+        deliveredRemotely = true;
+      }
+    } catch {
+      // 로컬 개발환경이거나 GITHUB_TOKEN 미설정 시 조용히 다음 백엔드로 폴백
+    }
+
     // 1. 내 컴퓨터(PC) 실시간 로그 서버로 전송
     const pcTargets = new Set();
     if (endpoints.pcServerUrl) pcTargets.add(endpoints.pcServerUrl);
@@ -774,6 +792,7 @@ export async function fetchUnifiedLogs(forceEndpointRefresh = false) {
   const adminKey = cfg.adminKey;
 
   const sourcesStatus = {
+    cloudServer: { connected: false, total: 0, error: '' },
     pcServer: { connected: false, url: '', total: 0, diskPath: '', tunnelUrl: '', error: '' },
     googleSheets: { connected: false, url: discovered.googleScriptUrl, total: 0, error: '' },
     supabase: { connected: Boolean(supabase), total: 0 },
@@ -797,6 +816,30 @@ export async function fetchUnifiedLogs(forceEndpointRefresh = false) {
       });
     }
   };
+
+  // 0. Vercel 24시간 클라우드 로그 서버 (/api/logs) 조회 — 다른 기기·전 세계 모든 사용자 접속 기록 통합
+  try {
+    const cloudRes = await fetchWithTimeout(
+      '/api/logs?limit=2500',
+      {
+        headers: { 'X-Admin-Key': adminKey }
+      },
+      5500
+    );
+    if (cloudRes.ok) {
+      const cloudData = await cloudRes.json();
+      if (cloudData && cloudData.ok && Array.isArray(cloudData.logs)) {
+        cloudData.logs.forEach((l) => addLog(l, 'vercel-cloud'));
+        sourcesStatus.cloudServer = {
+          connected: true,
+          total: cloudData.total || cloudData.logs.length,
+          error: ''
+        };
+      }
+    }
+  } catch (err) {
+    sourcesStatus.cloudServer.error = err.message || '미연결';
+  }
 
   // 1. 내 컴퓨터(PC) 로그 서버 조회 (설정된 주소 + 내 PC에서 보고 있을 경우 http://localhost:4000 자동 병행 탐색!)
   const candidatePcUrls = [];

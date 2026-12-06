@@ -4,17 +4,37 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.42';
+export const CURRENT_VERSION = 'v20.43';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "설정 AI 모델 라인업 5종(3.1·3.5 Flash Lite, 3.6·3.8 Flash, 4 Hydrogen) 확정 및 모델별 3개국어 상세 설명 적용";
+export const CURRENT_VERSION_SUMMARY = "Malo 선생님 특강 마스코트 이미지 누락 수정 및 중앙 통계 24시간 전 세계 사용자 클라우드 로그 수집(/api/logs) 구축";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Daftar 5 Model AI Resmi (3.1/3.5 Flash Lite, 3.6/3.8 Flash, 4 Hydrogen) & Deskripsi Lengkap 3 Bahasa';
-  if (lang === 'en') return 'Finalized 5-Model AI Lineup (3.1/3.5 Flash Lite, 3.6/3.8 Flash, 4 Hydrogen) with 3-Language Guides';
+  if (lang === 'id') return 'Perbaikan Gambar Maskot Kuliah Guru Malo & Koleksi Log Pengunjung Cloud 24/7 (/api/logs)';
+  if (lang === 'en') return 'Fixed Malo Tutor Mascot Image & Added 24/7 Cross-Device Cloud Analytics Endpoint (/api/logs)';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.43',
+    date: '2026-12-06',
+    badge: 'BUGFIX',
+    title: "Malo 선생님 특강 마스코트 이미지 누락 수정 및 중앙 통계 24시간 전 세계 사용자 클라우드 로그 수집(/api/logs) 구축",
+    title_id: "Perbaikan Gambar Maskot Kuliah Guru Malo & Koleksi Log Pengunjung Cloud 24/7 (/api/logs)",
+    title_en: "Fixed Malo Tutor Mascot Image & Added 24/7 Cross-Device Cloud Analytics Endpoint (/api/logs)",
+    highlights: [
+      "[Malo 선생님 특강 이미지 누락 수정] 특강 상단 좌측과 로딩 화면에서 파일명 불일치로 깨지던 토끼 마스코트 이미지를 정상 경로(/images/malo/sticker-study.jpg)로 수정했습니다.",
+      "[중앙 통계 24시간 전 세계 사용자 수집(/api/logs)] PC 터널 주소 미동기화나 PC 종료 시 다른 사용자 접속 기록이 누락되던 문제를 해결하고, Vercel 서버리스 API(/api/logs)를 통해 모든 기기의 방문·로그인·학습 활동이 중앙 통계에 자동 통합되도록 개선했습니다."
+    ],
+    highlights_id: [
+      "[Perbaikan Gambar Kuliah Guru Malo] Memperbaiki jalur gambar maskot kelinci yang rusak di header dan layar pemuatan (/images/malo/sticker-study.jpg).",
+      "[Log Pengunjung Cloud 24/7 (/api/logs)] Menambahkan endpoint serverless Vercel agar semua kunjungan dan aktivitas pengguna dari perangkat lain selalu tercatat di Statistik Pusat."
+    ],
+    highlights_en: [
+      "[Fixed Malo Tutor Images] Corrected the broken bunny mascot image path in the modal header and loading screen to /images/malo/sticker-study.jpg.",
+      "[24/7 Cross-Device Cloud Analytics (/api/logs)] Added a Vercel serverless logging endpoint backed by GitHub (dict-data branch) so all visitors across devices appear reliably in Central Statistics even without a PC tunnel."
+    ]
+  },
   {
     version: 'v20.42',
     date: '2026-12-06',
