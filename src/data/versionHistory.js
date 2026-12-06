@@ -4,17 +4,40 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.36';
+export const CURRENT_VERSION = 'v20.37';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "1만 단어 바로가기 숨김, 토큰 팝업/UI 전면 비활성화, 대시보드 학습 상태 도구 개편, 가이드 최신화 및 단어장·단어생성 UI 고도화";
+export const CURRENT_VERSION_SUMMARY = "신규 구글 계정 로그인 시 초기 모국어·학습언어 선택(온보딩) 누락, 언어 강제 초기화 및 JWT Base64URL 디코딩 오류 수정";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Penyembunyian Pintasan 10K, Penonaktifan Popup Token, Dasbor Alat Belajar Baru, Pembaruan Panduan & Penyempurnaan UI Kosakata';
-  if (lang === 'en') return 'Hidden 10K Shortcut, Disabled Token Popups/UI, New Dashboard Study Tools, Updated Guide & Refined Wordbook/Generator UI';
+  if (lang === 'id') return 'Perbaikan Onboarding Pemilihan Bahasa untuk Akun Google Baru, Reset Bahasa & Dekode JWT Base64URL';
+  if (lang === 'en') return 'Fixed Missing Onboarding for New Google Accounts, Language Overwrite Bug & Base64URL JWT Decoding';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.37',
+    date: '2026-12-06',
+    badge: 'BUGFIX',
+    title: "신규 구글 계정 로그인 시 초기 모국어·학습언어 선택(온보딩) 누락, 언어 강제 초기화 및 JWT Base64URL 디코딩 오류 수정",
+    title_id: "Perbaikan Onboarding Pemilihan Bahasa untuk Akun Google Baru, Reset Bahasa & Dekode JWT Base64URL",
+    title_en: "Fixed Missing Onboarding for New Google Accounts, Language Overwrite Bug & Base64URL JWT Decoding",
+    highlights: [
+      "[계정별 온보딩 상태 분리] 기존 전역 onboarding_done 키를 이메일별(onboarding_done_<email>)로 분리해, 다른 구글 아이디나 최초 방문 계정이 로그인하면 반드시 모국어·학습언어 선택 화면이 표시되도록 수정했습니다.",
+      "[온보딩 완료 시 UI 언어 강제 한국어 초기화 버그 수정] 영어·인도네시아어를 모국어로 선택한 신규 사용자가 온보딩을 마칠 때 한국어로 강제 덮어씌워지던 AuthContext 버그를 제거했습니다.",
+      "[구글 로그인 Base64URL / UTF-8 JWT 디코딩 보강] atob() 직접 호출로 인해 토큰에 '-', '_' 또는 한글 이름이 포함될 때 로그인이 실패하거나 이름이 깨지던 치명적 오류를 해결했습니다."
+    ],
+    highlights_id: [
+      "[Onboarding Per Akun] Memisahkan status onboarding per email Google agar setiap akun baru selalu melihat layar pemilihan bahasa.",
+      "[Perbaikan Reset Bahasa UI] Menghapus bug yang sebelumnya memaksa bahasa UI kembali ke Korea setelah onboarding selesai.",
+      "[Perbaikan Dekode JWT Google] Menggunakan dekode Base64URL + UTF-8 yang aman agar login tidak gagal pada karakter khusus atau nama non-ASCII."
+    ],
+    highlights_en: [
+      "[Per-Account Onboarding Check] Scoped onboarding completion per Google email so every new account reliably sees the native/study language selector.",
+      "[Fixed UI Language Overwrite] Removed the bug in AuthContext that forced UI language back to Korean upon completing onboarding.",
+      "[Safe Base64URL + UTF-8 JWT Decoding] Replaced raw atob() with Base64URL + TextDecoder decoding so Google login never fails on '-'/'_' or Unicode names."
+    ]
+  },
   {
     version: 'v20.36',
     date: '2026-12-06',

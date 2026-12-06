@@ -47,14 +47,28 @@ const Login = () => {
     return () => clearInterval(interval);
   }, [userLang]);
 
+  const decodeGoogleJwt = (token) => {
+    const base64Url = token.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+    const binary = atob(padded);
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  };
+
   const handleCallbackResponse = (response) => {
-    const userObject = JSON.parse(atob(response.credential.split('.')[1]));
-    login({
-      name: userObject.name,
-      email: userObject.email,
-      picture: userObject.picture,
-      token: response.credential
-    });
+    try {
+      const userObject = decodeGoogleJwt(response.credential);
+      login({
+        name: userObject.name,
+        email: userObject.email,
+        picture: userObject.picture,
+        token: response.credential
+      });
+    } catch (err) {
+      console.error('Google Login Decode Error:', err);
+      alert('Google login failed. Please try again.');
+    }
   };
 
   return (

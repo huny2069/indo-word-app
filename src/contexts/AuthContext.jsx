@@ -4,8 +4,19 @@ import { trackActivity } from '../utils/activityLogger';
 
 const AuthContext = createContext();
 
+const getOnboardingKey = (email) => {
+  const clean = (email || '').toLowerCase().trim();
+  return clean ? `onboarding_done_${clean}` : 'onboarding_done';
+};
+
+const checkAccountOnboarded = (userObj) => {
+  if (!userObj || !userObj.email) return false;
+  const key = getOnboardingKey(userObj.email);
+  return localStorage.getItem(key) === 'true';
+};
+
 export const AuthProvider = ({ children }) => {
-  const { setLanguage } = useLanguage();
+  const { userLang, studyLang } = useLanguage();
   const [user, setUser] = useState(() => {
     try {
       const saved = localStorage.getItem('auth_user');
@@ -17,7 +28,14 @@ export const AuthProvider = ({ children }) => {
   });
 
   const [isOnboarded, setIsOnboarded] = useState(() => {
-    return localStorage.getItem('onboarding_done') === 'true';
+    try {
+      const saved = localStorage.getItem('auth_user');
+      if (!saved) return false;
+      const parsed = JSON.parse(saved);
+      return checkAccountOnboarded(parsed);
+    } catch {
+      return false;
+    }
   });
 
   const [loading, setLoading] = useState(true);
@@ -27,10 +45,16 @@ export const AuthProvider = ({ children }) => {
       const savedUser = localStorage.getItem('auth_user');
       if (savedUser) {
         try {
-          setUser(JSON.parse(savedUser));
+          const parsed = JSON.parse(savedUser);
+          setUser(parsed);
+          setIsOnboarded(checkAccountOnboarded(parsed));
         } catch (e) {
           localStorage.removeItem('auth_user');
+          setUser(null);
+          setIsOnboarded(false);
         }
+      } else {
+        setIsOnboarded(false);
       }
       setLoading(false);
     };
@@ -40,6 +64,13 @@ export const AuthProvider = ({ children }) => {
   const login = (userData) => {
     setUser(userData);
     localStorage.setItem('auth_user', JSON.stringify(userData));
+    if (userData?.email) {
+      localStorage.setItem('user_email', userData.email.toLowerCase().trim());
+    }
+    // 계정별 온보딩 완료 여부 확인: 새 구글 계정이면 무조건 모국어/학습언어 선택(Onboarding) 화면 표시
+    const onboarded = checkAccountOnboarded(userData);
+    setIsOnboarded(onboarded);
+
     trackActivity('LOGIN', {
       email: userData?.email,
       userName: userData?.name,
@@ -49,31 +80,29 @@ export const AuthProvider = ({ children }) => {
 
   const logout = () => {
     const prevEmail = user?.email;
-    const prevName = user?.name;
     trackActivity('LOGOUT', {
       email: prevEmail,
-      userName: prevName,
+      userName: user?.name,
       detail: `로그아웃 (${prevEmail || '익명'})`
     });
     setUser(null);
     setIsOnboarded(false);
     localStorage.removeItem('auth_user');
-    localStorage.removeItem('onboarding_done');
+    localStorage.removeItem('user_email');
     localStorage.removeItem('gcp_access_token');
     localStorage.removeItem('gcp_token_expiry');
   };
 
-  const completeOnboarding = (nationality) => {
-    setIsOnboarded(true);
+  const completeOnboarding = (selectedStudyLang) => {
+    const finalStudy = selectedStudyLang || studyLang || 'id';
+    const key = getOnboardingKey(user?.email);
+    localStorage.setItem(key, 'true');
     localStorage.setItem('onboarding_done', 'true');
-    // 국적에 따라 언어 설정
-    if (nationality === 'ID') {
-      setLanguage('id');
-    } else {
-      setLanguage('ko');
-    }
+    setIsOnboarded(true);
+
     trackActivity('ONBOARDING', {
-      detail: `초기 사용 국가/언어 설정 완료 (${nationality === 'ID' ? '인도네시아어' : '한국어'})`
+      email: user?.email,
+      detail: `초기 언어 설정 완료 (UI: ${userLang}, 학습: ${finalStudy})`
     });
   };
 
