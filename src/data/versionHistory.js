@@ -4,17 +4,34 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.50';
+export const CURRENT_VERSION = 'v20.51';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "iOS·안드로이드 홈 화면 바로가기(PWA) 앱 아이콘 및 앱 이름 Malo 마스코트로 전면 교체";
+export const CURRENT_VERSION_SUMMARY = "구글 드라이브 백업·복원 401 인증 만료 오류 자동 토큰 갱신 및 즉시 재시도 수정";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Pembaruan Ikon & Nama Aplikasi Layar Utama iOS/Android (PWA) dengan Maskot Malo';
-  if (lang === 'en') return 'Updated iOS & Android Home Screen (PWA) App Icons and Name to Malo Mascot';
+  if (lang === 'id') return 'Perbaikan Error 401 Cadangan Google Drive dengan Pembaruan Token Otomatis';
+  if (lang === 'en') return 'Fixed Google Drive Backup/Restore 401 Auth Expiry with Automatic Token Refresh & Retry';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.51',
+    date: '2026-12-06',
+    badge: 'BUGFIX',
+    title: "구글 드라이브 백업·복원 401 인증 만료 오류 자동 토큰 갱신 및 즉시 재시도 수정",
+    title_id: "Perbaikan Error 401 Cadangan Google Drive dengan Pembaruan Token Otomatis",
+    title_en: "Fixed Google Drive Backup/Restore 401 Auth Expiry with Automatic Token Refresh & Retry",
+    highlights: [
+      "[구글 드라이브 백업/복원 401 만료 오류 해결] 1시간이 지나 Google OAuth 액세스 토큰이 만료된 상태에서 백업이나 복원을 누르면 401 오류가 나던 문제를 수정했습니다. 이제 토큰 만료 또는 401 감지 시 자동으로 Google 인증을 갱신하고 백업·복원을 즉시 완료합니다."
+    ],
+    highlights_id: [
+      "[Perbaikan 401 Google Drive] Memperbarui token Google OAuth secara otomatis dan mengulangi proses cadangan/pemulihan saat token kedaluwarsa."
+    ],
+    highlights_en: [
+      "[Fixed Google Drive 401 Error] Automatically refreshes expired Google OAuth tokens and retries Drive backup/restore seamlessly."
+    ]
+  },
   {
     version: 'v20.50',
     date: '2026-12-06',

@@ -221,6 +221,60 @@ const Settings = () => {
   const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
   const SCOPES = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/cloud-platform';
 
+  const requestFreshGoogleToken = (forcePrompt = false) => {
+    return new Promise((resolve, reject) => {
+      if (!window.google?.accounts?.oauth2) {
+        reject(new Error(t('msg_google_script_error') || 'Google 인증 스크립트가 준비되지 않았습니다. 새로고침 후 다시 시도해 주세요.'));
+        return;
+      }
+      const client = window.google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope: SCOPES,
+        callback: (tokenResponse) => {
+          if (tokenResponse && tokenResponse.access_token) {
+            const expiresInSec = Number(tokenResponse.expires_in || 3500);
+            const expiryTs = Date.now() + Math.max(60, expiresInSec - 60) * 1000;
+            localStorage.setItem('gcp_access_token', tokenResponse.access_token);
+            localStorage.setItem('gcp_token_expiry', String(expiryTs));
+            setGcpAccessToken(tokenResponse.access_token);
+            resolve(tokenResponse.access_token);
+          } else {
+            reject(new Error('Google 인증이 취소되었거나 토큰을 받지 못했습니다.'));
+          }
+        },
+        error_callback: (err) => {
+          reject(new Error(err?.message || 'Google 로그인 팝업이 차단되었거나 취소되었습니다.'));
+        }
+      });
+      client.requestAccessToken(forcePrompt ? { prompt: 'consent' } : {});
+    });
+  };
+
+  // 만료되었거나 401이 발생하면 자동으로 Google OAuth 토큰을 갱신하고 즉시 재시도하는 래퍼
+  const runWithValidDriveToken = async (operation) => {
+    const expiry = Number(localStorage.getItem('gcp_token_expiry') || 0);
+    let token = gcpAccessToken || localStorage.getItem('gcp_access_token') || '';
+    const isExpired = !token || (expiry > 0 && Date.now() >= expiry);
+
+    if (isExpired) {
+      token = await requestFreshGoogleToken(false);
+    }
+
+    try {
+      return await operation(token);
+    } catch (err) {
+      const msg = String(err?.message || '');
+      if (msg.includes('401') || msg.includes('invalid authentication') || msg.includes('UNAUTHENTICATED')) {
+        localStorage.removeItem('gcp_access_token');
+        localStorage.removeItem('gcp_token_expiry');
+        setGcpAccessToken('');
+        const refreshedToken = await requestFreshGoogleToken(false);
+        return await operation(refreshedToken);
+      }
+      throw err;
+    }
+  };
+
   const handleGoogleLogin = (isSilent = false) => {
     if (!window.google) {
       if (!isSilent) alert(t('msg_google_script_error') || "Google script not ready.");
@@ -231,7 +285,9 @@ const Settings = () => {
       scope: SCOPES,
       callback: async (tokenResponse) => {
         if (tokenResponse && tokenResponse.access_token) {
+          const expiresInSec = Number(tokenResponse.expires_in || 3500);
           localStorage.setItem('gcp_access_token', tokenResponse.access_token);
+          localStorage.setItem('gcp_token_expiry', String(Date.now() + Math.max(60, expiresInSec - 60) * 1000));
           setGcpAccessToken(tokenResponse.access_token);
           try {
             const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
@@ -465,13 +521,14 @@ const Settings = () => {
   };
 
   const handleBackupToDrive = async () => {
-    if (!gcpAccessToken) { handleGoogleLogin(); return; }
     if (!window.confirm(t('msg_backup_confirm'))) return;
     setIsDriveOperating(true);
     try {
       const words = await getWords();
       const folders = await getFolders();
-      await uploadBackupToDrive(gcpAccessToken, { words, folders, timestamp: new Date().toISOString() });
+      await runWithValidDriveToken((token) =>
+        uploadBackupToDrive(token, { words, folders, timestamp: new Date().toISOString() })
+      );
       trackActivity('DATA_BACKUP_RESTORE', { detail: `구글 드라이브 개인 단어장 클라우드 백업 (${words.length}개 단어)` });
       alert(t('msg_backup_done'));
     } catch (err) { alert(t('msg_backup_fail') + ": " + err.message); }
@@ -479,13 +536,12 @@ const Settings = () => {
   };
 
   const handleRestoreFromDrive = async () => {
-    if (!gcpAccessToken) { handleGoogleLogin(); return; }
     setIsDriveOperating(true);
     try {
-      const backupFile = await searchBackupFile(gcpAccessToken);
+      const backupFile = await runWithValidDriveToken((token) => searchBackupFile(token));
       if (!backupFile) { alert(t('msg_restore_no_file')); return; }
       if (!window.confirm(t('msg_restore_confirm'))) return;
-      const backupData = await downloadBackupFromDrive(gcpAccessToken, backupFile.id);
+      const backupData = await runWithValidDriveToken((token) => downloadBackupFromDrive(token, backupFile.id));
       let addCount = 0;
       if (backupData.words) {
         for (const w of backupData.words) {
@@ -498,14 +554,12 @@ const Settings = () => {
       }
       trackActivity('DATA_BACKUP_RESTORE', { detail: `구글 드라이브 개인 단어장 클라우드 복원 (${addCount}개 단어)` });
       alert(t('msg_restore_done', { count: addCount }));
-    } catch (e) { alert(t('msg_restore_fail')); }
+    } catch (e) { alert((t('msg_restore_fail') || '복원 실패') + (e?.message ? `: ${e.message}` : '')); }
     finally { setIsDriveOperating(false); }
   };
 
   // 1만단어 사전 선택 카테고리 Google Drive 백업
   const handleBackupDictToDrive = async () => {
-    if (!gcpAccessToken) { handleGoogleLogin(); return; }
-
     const targetWords = getDictWordsByCategory(selectedDictCat);
     const catName = getCategoryName(selectedDictCat);
     const targetFileName = selectedDictCat === 'all' 
@@ -529,7 +583,7 @@ const Settings = () => {
         words: targetWords,
         overrides: overrides
       };
-      await uploadBackupToDrive(gcpAccessToken, backupPayload, targetFileName);
+      await runWithValidDriveToken((token) => uploadBackupToDrive(token, backupPayload, targetFileName));
       alert(`[${catName}] 데이터가 구글 드라이브에 성공적으로 백업되었습니다!\n(파일명: ${targetFileName}, 총 ${targetWords.length}개 단어)`);
     } catch (err) {
       alert(`1만 단어 사전 구글 백업 실패: ${err.message}`);
@@ -540,18 +594,17 @@ const Settings = () => {
 
   // 1만단어 사전 선택 카테고리 Google Drive 불러오기 (중복 단어 자동 건너뛰기)
   const handleRestoreDictFromDrive = async () => {
-    if (!gcpAccessToken) { handleGoogleLogin(); return; }
     setIsDriveOperating(true);
     try {
       const targetFileName = selectedDictCat === 'all' 
         ? DICT_BACKUP_FILE 
         : `indo-10k-dict-${selectedDictCat}-backup.json`;
 
-      let backupFile = await searchBackupFile(gcpAccessToken, targetFileName);
+      let backupFile = await runWithValidDriveToken((token) => searchBackupFile(token, targetFileName));
 
       // 카테고리 전용 백업이 없을 경우 전체 백업 파일 검색
       if (!backupFile && selectedDictCat !== 'all') {
-        const allBackup = await searchBackupFile(gcpAccessToken, DICT_BACKUP_FILE);
+        const allBackup = await runWithValidDriveToken((token) => searchBackupFile(token, DICT_BACKUP_FILE));
         if (allBackup) {
           if (window.confirm(`카테고리 전용 백업 파일(${targetFileName})은 없지만, [전체 1만단어 사전 백업] 파일이 있습니다.\n\n전체 백업 파일에서 [${getCategoryName(selectedDictCat)}] 단어들을 복원하시겠습니까?`)) {
             backupFile = allBackup;
@@ -569,7 +622,7 @@ const Settings = () => {
         return;
       }
 
-      const backupData = await downloadBackupFromDrive(gcpAccessToken, backupFile.id);
+      const backupData = await runWithValidDriveToken((token) => downloadBackupFromDrive(token, backupFile.id));
       if (!backupData || (!backupData.overrides && !backupData.words)) {
         alert('구글 드라이브 백업 파일에 유효한 1만단어 사전 데이터가 없습니다.');
         return;
