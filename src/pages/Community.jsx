@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Heart, MessageCircle, Bookmark, ImagePlus, Smile, Send,
-  Trash2, Plus, X, Hash
+  Trash2, Plus, X, Hash, RefreshCw, Cloud
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { isAdminUser } from '../config/logConfig';
+import { getSavedGitHubToken } from '../api/githubDictDb';
 
 const STORAGE_KEY = 'malo_community_posts_v1';
 
@@ -179,13 +180,77 @@ const Community = () => {
   const [draftSticker, setDraftSticker] = useState('');
   const [showPostStickers, setShowPostStickers] = useState(false);
 
-  const [openCommentsId, setOpenCommentsId] = useState('seed_welcome_1');
+  const [openCommentsId, setOpenCommentsId] = useState(null);
   const [commentTextMap, setCommentTextMap] = useState({});
   const [commentStickerMap, setCommentStickerMap] = useState({});
   const [commentPhotoMap, setCommentPhotoMap] = useState({});
   const [commentStickerPickerId, setCommentStickerPickerId] = useState(null);
+  const [syncLoading, setSyncLoading] = useState(false);
+  const [serverReady, setServerReady] = useState(true);
+  const [syncError, setSyncError] = useState('');
 
   const postFileInputRef = useRef(null);
+
+  const getApiHeaders = () => {
+    const headers = { 'Content-Type': 'application/json' };
+    const savedTok = getSavedGitHubToken();
+    if (savedTok) headers['X-GitHub-Token'] = savedTok;
+    return headers;
+  };
+
+  // 공용 서버(/api/community)에서 최신 게시글 불러오기
+  const fetchRemotePosts = async () => {
+    setSyncLoading(true);
+    setSyncError('');
+    try {
+      const res = await fetch(`/api/community?t=${Date.now()}`, { headers: getApiHeaders(), cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.posts)) {
+          setServerReady(Boolean(data.hasWriteToken));
+          if (data.posts.length > 0) {
+            setPosts(data.posts);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data.posts)); } catch {}
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('Community fetch fallback to local:', e);
+    } finally {
+      setSyncLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchRemotePosts();
+  }, []);
+
+  const syncActionToServer = async (payload) => {
+    try {
+      const res = await fetch('/api/community', {
+        method: 'POST',
+        headers: getApiHeaders(),
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok && Array.isArray(data.posts)) {
+        setPosts(data.posts);
+        setServerReady(true);
+        setSyncError('');
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data.posts)); } catch {}
+        return true;
+      }
+      if (data.code === 'NO_SERVER_TOKEN') {
+        setServerReady(false);
+        setSyncError(isAdmin ? 'Vercel 환경변수에 GITHUB_TOKEN을 추가하면 모든 기기·사용자의 글이 실시간 저장됩니다.' : '');
+      } else if (data.error) {
+        setSyncError(data.error);
+      }
+    } catch (err) {
+      console.warn('Community POST error:', err);
+    }
+    return false;
+  };
 
   useEffect(() => {
     try {
@@ -228,7 +293,7 @@ const Community = () => {
     e.target.value = '';
   };
 
-  const handlePublishPost = () => {
+  const handlePublishPost = async () => {
     if (!draftText.trim() && !draftPhoto && !draftSticker) return;
     const newPost = {
       id: `post_${Date.now()}`,
@@ -251,6 +316,7 @@ const Community = () => {
     setShowPostStickers(false);
     setComposerOpen(false);
     setActiveTag('all');
+    await syncActionToServer({ action: 'create_post', post: newPost });
   };
 
   const toggleLike = (postId) => {
@@ -265,6 +331,7 @@ const Community = () => {
         };
       })
     );
+    syncActionToServer({ action: 'toggle_like', postId, userKey: myKey });
   };
 
   const toggleBookmark = (postId) => {
@@ -279,11 +346,13 @@ const Community = () => {
         };
       })
     );
+    syncActionToServer({ action: 'toggle_bookmark', postId, userKey: myKey });
   };
 
   const handleDeletePost = (postId) => {
     if (!window.confirm(ui.deleteConfirm)) return;
     setPosts((prev) => prev.filter((p) => p.id !== postId));
+    syncActionToServer({ action: 'delete_post', postId });
   };
 
   const handleCommentPhotoChange = async (postId, e) => {
@@ -322,6 +391,7 @@ const Community = () => {
     setCommentStickerMap((prev) => ({ ...prev, [postId]: '' }));
     setCommentPhotoMap((prev) => ({ ...prev, [postId]: '' }));
     setCommentStickerPickerId(null);
+    syncActionToServer({ action: 'add_comment', postId, comment: newComment });
   };
 
   const visiblePosts = useMemo(() => {
@@ -349,19 +419,44 @@ const Community = () => {
           </div>
         </div>
 
-        <button
-          onClick={() => setComposerOpen((v) => !v)}
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: '5px',
-            padding: '0.55rem 1rem', borderRadius: '999px', border: 'none',
-            background: '#0f172a', color: '#fff', fontWeight: '700', fontSize: '0.84rem',
-            cursor: 'pointer', flexShrink: 0
-          }}
-        >
-          {composerOpen ? <X size={15} /> : <Plus size={15} />}
-          <span>{ui.newPost}</span>
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
+          <button
+            onClick={fetchRemotePosts}
+            disabled={syncLoading}
+            style={{
+              width: '36px', height: '36px', borderRadius: '50%',
+              border: '1px solid var(--border-color)', background: '#fff', color: 'var(--text-muted)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer'
+            }}
+            title="Refresh"
+          >
+            <RefreshCw size={15} className={syncLoading ? 'spin' : ''} />
+          </button>
+          <button
+            onClick={() => setComposerOpen((v) => !v)}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '5px',
+              padding: '0.55rem 1rem', borderRadius: '999px', border: 'none',
+              background: '#0f172a', color: '#fff', fontWeight: '700', fontSize: '0.84rem',
+              cursor: 'pointer'
+            }}
+          >
+            {composerOpen ? <X size={15} /> : <Plus size={15} />}
+            <span>{ui.newPost}</span>
+          </button>
+        </div>
       </div>
+
+      {isAdmin && (!serverReady || syncError) && (
+        <div style={{
+          marginBottom: '0.85rem', padding: '0.7rem 0.9rem', borderRadius: '12px',
+          background: '#fffbeb', border: '1px solid #fde68a', fontSize: '0.78rem', color: '#92400e',
+          display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '700'
+        }}>
+          <Cloud size={15} style={{ flexShrink: 0 }} />
+          <span>{syncError || 'Vercel 프로젝트 Settings → Environment Variables에 GITHUB_TOKEN(ghp_...)을 추가하면 모든 기기에서 게시글이 실시간 공유됩니다.'}</span>
+        </div>
+      )}
 
       {/* 인스타그램 스타일 카테고리 필터 칩 */}
       <div style={{ display: 'flex', gap: '0.45rem', overflowX: 'auto', paddingBottom: '0.4rem', marginBottom: '0.9rem' }}>

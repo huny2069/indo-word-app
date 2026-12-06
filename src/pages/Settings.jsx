@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getWords, getFolders, addWord, addFolder } from '../db/database';
-import { fetchGeminiModels, CURATED_MODELS, isDeprecatedOrUnsupportedModel } from '../api/geminiApi';
+import { fetchGeminiModels, CURATED_MODELS, isDeprecatedOrUnsupportedModel, pickDefaultFastestModel } from '../api/geminiApi';
 import { convertToCSV, parseCSV } from '../api/csvApi';
 import { ALL_OFFLINE_WORDS } from '../data/offlineDatabase';
 import { OFFLINE_CATEGORIES, getCategoryDisplayName } from '../data/categories';
@@ -223,27 +223,34 @@ const Settings = () => {
     setIsAudioEnabled(localStorage.getItem('is_audio_enabled') !== 'false');
     setTtsEngine(localStorage.getItem('tts_engine') || 'gemini');
 
-    let savedModel = localStorage.getItem('selectedGeminiModel');
-    // 사용 불가능한 1.x 및 2.x 전 기종 자동 마이그레이션
-    if (!savedModel || isDeprecatedOrUnsupportedModel(savedModel)) {
-      savedModel = 'gemini-4-hydrogen';
-      localStorage.setItem('selectedGeminiModel', savedModel);
-    }
-    setSelectedGeminiModel(savedModel);
-
+    let cleanedModels = [];
     const savedList = localStorage.getItem('geminiModelList');
     if (savedList) {
       try {
         const parsed = JSON.parse(savedList);
-        // 캐시된 목록 중 사용 불가능한 구형/비텍스트 모델 완전 삭제
-        const cleaned = parsed.filter(item => {
+        // 캐시된 목록 중 사용 불가능한 구형/이미지/아르곤/스냅샷 모델 완전 삭제 및 대표 모델만 유지
+        cleanedModels = parsed.filter(item => {
           const id = typeof item === 'string' ? item : item.id;
           const desc = typeof item === 'object' ? (item.googleDescription || item.description || '') : '';
-          return id && !isDeprecatedOrUnsupportedModel(id, desc);
-        });
-        setModelList(cleaned);
+          const disp = typeof item === 'object' ? (item.displayName || item.name || '') : '';
+          return id && !isDeprecatedOrUnsupportedModel(id, desc, disp);
+        }).slice(0, 6);
+        setModelList(cleanedModels);
+        localStorage.setItem('geminiModelList', JSON.stringify(cleanedModels));
       } catch (e) {}
     }
+
+    let savedModel = localStorage.getItem('selectedGeminiModel');
+    // 초기 접속이거나 사용 불가능한 모델(아르곤·이미지·구형)이면 가장 빠르고 가벼운 기본 모델로 자동 설정
+    // 사용자가 직접 선택한 유효한 모델은 그대로 유지
+    if (!savedModel || isDeprecatedOrUnsupportedModel(savedModel)) {
+      const candidateIds = cleanedModels.length > 0
+        ? cleanedModels.map(m => typeof m === 'string' ? m : m.id)
+        : CURATED_MODELS.map(m => m.id);
+      savedModel = pickDefaultFastestModel(candidateIds);
+      localStorage.setItem('selectedGeminiModel', savedModel);
+    }
+    setSelectedGeminiModel(savedModel);
 
     if (savedKey) {
       setApiStatus('valid');
@@ -600,13 +607,11 @@ const Settings = () => {
       const validIds = fetched.map(m =>typeof m === 'string' ? m : m.id);
       let targetModel = selectedGeminiModel;
       
-      // 구형/지원 종료 모델이거나 현재 목록에 없는 모델일 경우 최신 대표 모델로 자동 승계
+      // 구형/지원 종료/이미지/아르곤 모델이거나 현재 목록에 없는 경우에만 가장 빠르고 가벼운 모델로 자동 설정
+      // 사용자가 직접 선택한 유효한 모델은 변경하지 않고 그대로 유지
       const isOutdated = !targetModel || !validIds.includes(targetModel) || isDeprecatedOrUnsupportedModel(targetModel);
       if (isOutdated) {
-        const bestModel = validIds.find(id =>id.includes('hydrogen') || (id.includes('flash') && !id.includes('lite'))) ||
-                          validIds[0] ||
-                          'gemini-4-hydrogen';
-        targetModel = bestModel;
+        targetModel = pickDefaultFastestModel(validIds);
         setSelectedGeminiModel(targetModel);
       }
       localStorage.setItem('selectedGeminiModel', targetModel);

@@ -4,17 +4,40 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.39';
+export const CURRENT_VERSION = 'v20.40';
 export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "5개 핵심 탭 네비게이션 다이어트, 마이페이지 신설 및 학습하기(플래시카드·4지선다·스펠링) Malo 컨셉 UI 전면 개편";
+export const CURRENT_VERSION_SUMMARY = "Malo 라운지 게시판 전 기기 실시간 서버 동기화 및 AI 모델 리스트 핵심 대표 모델 정리·최경량 기본값 적용";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Navigasi 5 Tab Simpel, Halaman Saya Baru & Pembaruan UI Belajar (Kartu, Kuis, Ejaan) Bertema Malo';
-  if (lang === 'en') return 'Streamlined 5-Tab Navigation, New My Page & Malo-Themed Flashcard, Quiz, and Spelling UI Overhaul';
+  if (lang === 'id') return 'Sinkronisasi Server Lintas Perangkat Malo Lounge & Daftar Model AI Ringkas dengan Default Tercepat';
+  if (lang === 'en') return 'Cross-Device Malo Lounge Server Sync & Streamlined AI Model List with Fastest Lightest Default';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.40',
+    date: '2026-12-06',
+    badge: 'MAJOR',
+    title: "Malo 라운지 게시판 전 기기 실시간 서버 동기화 및 AI 모델 리스트 핵심 대표 모델 정리·최경량 기본값 적용",
+    title_id: "Sinkronisasi Server Lintas Perangkat Malo Lounge & Daftar Model AI Ringkas dengan Default Tercepat",
+    title_en: "Cross-Device Malo Lounge Server Sync & Streamlined AI Model List with Fastest Lightest Default",
+    highlights: [
+      "[Malo 라운지 전 기기 서버 동기화(/api/community)] 게시글·댓글·좋아요·북마크·사진·스티커가 내 기기 브라우저에만 남던 문제를 해결하고, Vercel 서버리스 API와 GitHub 저장소(dict-data 브랜치)를 연동해 모든 기기에서 동일한 게시판 내용을 실시간으로 공유합니다.",
+      "[AI 모델 목록 대폭 정리 (최대 6개 대표 모델)] 단어 생성·번역·강의 노트에 필요 없는 이미지 생성 모델(image/imagen 등), 사용 불가 모델(argon), 중복 스냅샷·실험 모델을 완전히 필터링하고 핵심 텍스트/추론 대표 모델만 간결하게 표시합니다.",
+      "[가장 빠르고 가벼운 모델 기본 설정 + 사용자 선택 영구 유지] 최초 접속 시 가장 빠르고 가벼운 Flash/Lite 계열 모델이 자동 기본값으로 적용되며, 사용자가 다른 모델로 변경하면 이후에도 변경한 모델이 그대로 유지됩니다."
+    ],
+    highlights_id: [
+      "[Sinkronisasi Lintas Perangkat Malo Lounge (/api/community)] Postingan, komentar, suka, simpan, foto, dan stiker kini tersimpan di server sehingga dapat dilihat dari semua perangkat.",
+      "[Daftar Model AI Ringkas (Maks 6 Model Utama)] Menghapus model gambar, model argon yang tidak aktif, dan duplikat eksperimental sehingga hanya model teks/penalaran utama yang tampil.",
+      "[Default Tercepat & Pilihan Pengguna Tersimpan] Secara otomatis memilih model tercepat dan teringan sebagai default, dan tetap mempertahankan model yang dipilih pengguna."
+    ],
+    highlights_en: [
+      "[Cross-Device Malo Lounge Sync (/api/community)] Connected posts, comments, likes, bookmarks, photos, and stickers to a Vercel serverless API backed by GitHub (dict-data branch) so content persists across all devices.",
+      "[Streamlined AI Model List (Max 6 Canonical Models)] Filtered out image models, unusable argon models, and redundant dated/experimental snapshots to show only core text & reasoning models.",
+      "[Fastest Lightest Default & Persistent Choice] Automatically defaults to the fastest lightweight Flash/Lite model while preserving any valid model the user manually selects."
+    ]
+  },
   {
     version: 'v20.39',
     date: '2026-12-06',
