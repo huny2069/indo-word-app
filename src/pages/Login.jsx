@@ -222,7 +222,7 @@ const Login = () => {
       return;
     }
     setIsSigningIn(true);
-    const redirectUri = `${window.location.origin}/`;
+    const redirectUri = window.location.origin;
     const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     authUrl.searchParams.set('client_id', clientId);
     authUrl.searchParams.set('redirect_uri', redirectUri);

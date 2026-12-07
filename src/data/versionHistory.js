@@ -4,17 +4,34 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.56';
+export const CURRENT_VERSION = 'v20.57';
 export const CURRENT_VERSION_DATE = '2026-12-07';
-export const CURRENT_VERSION_SUMMARY = "설정 페이지 Google 클라우드·드라이브·프리미엄 음성 연동 버튼 팝업 차단 무반응 해결(자동 리다이렉트 연동 지원)";
+export const CURRENT_VERSION_SUMMARY = "Google OAuth 리디렉션 URI 끝 슬래시(/) 제거로 redirect_uri_mismatch 오류 완전 해결";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Perbaikan Tombol Login Google Cloud/Drive/TTS di Pengaturan agar Berfungsi Tanpa Pop-up';
-  if (lang === 'en') return 'Fixed Unresponsive Google Cloud/Drive/TTS Buttons in Settings with Automatic No-Popup Redirect';
+  if (lang === 'id') return 'Perbaikan redirect_uri_mismatch Google OAuth (Menghapus Garis Miring Akhir)';
+  if (lang === 'en') return 'Fixed Google OAuth redirect_uri_mismatch by Removing Trailing Slash';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.57',
+    date: '2026-12-07',
+    badge: 'BUGFIX',
+    title: "Google OAuth 리디렉션 URI 끝 슬래시(/) 제거로 redirect_uri_mismatch 오류 완전 해결",
+    title_id: "Perbaikan redirect_uri_mismatch Google OAuth (Menghapus Garis Miring Akhir)",
+    title_en: "Fixed Google OAuth redirect_uri_mismatch by Removing Trailing Slash",
+    highlights: [
+      "[redirect_uri_mismatch 완전 해결] Google Cloud Console에 등록된 리디렉션 URI(https://indo-word-app.vercel.app)와 정확히 일치하도록 끝 슬래시(/)를 제거했습니다."
+    ],
+    highlights_id: [
+      "[Perbaikan redirect_uri_mismatch] Menyamakan redirect_uri tepat dengan pengaturan Google Cloud Console tanpa garis miring akhir."
+    ],
+    highlights_en: [
+      "[Fixed redirect_uri_mismatch] Removed trailing slash from redirect_uri to match the exact registered origin in Google Cloud Console."
+    ]
+  },
   {
     version: 'v20.56',
     date: '2026-12-07',

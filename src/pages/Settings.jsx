@@ -227,7 +227,7 @@ const Settings = () => {
       alert('Google Client ID가 설정되어 있지 않습니다.');
       return;
     }
-    const redirectUri = `${window.location.origin}/`;
+    const redirectUri = window.location.origin;
     const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     authUrl.searchParams.set('client_id', CLIENT_ID);
     authUrl.searchParams.set('redirect_uri', redirectUri);
