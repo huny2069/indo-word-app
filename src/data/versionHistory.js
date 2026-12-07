@@ -4,17 +4,34 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.53';
+export const CURRENT_VERSION = 'v20.54';
 export const CURRENT_VERSION_DATE = '2026-12-07';
-export const CURRENT_VERSION_SUMMARY = "Vercel COOP 팝업 허용 헤더 추가 및 공식 Google 로그인(FedCM) + 사전 초기화 OAuth2 이중 로그인 안정화";
+export const CURRENT_VERSION_SUMMARY = "로그인 화면 Google 버튼 DOM 충돌(NotFoundError: removeChild) 긴급 수정";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Header COOP Vercel & Login Google Ganda (Tombol Resmi FedCM + OAuth2 Stabil)';
-  if (lang === 'en') return 'Added Vercel COOP Header & Dual Google Sign-In (Official FedCM Button + Pre-Initialized OAuth2)';
+  if (lang === 'id') return 'Perbaikan Cepat Error removeChild pada Layar Login Google';
+  if (lang === 'en') return 'Hotfix for React removeChild DOM Error on Google Login Screen';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.54',
+    date: '2026-12-07',
+    badge: 'BUGFIX',
+    title: "로그인 화면 Google 버튼 DOM 충돌(NotFoundError: removeChild) 긴급 수정",
+    title_id: "Perbaikan Cepat Error removeChild pada Layar Login Google",
+    title_en: "Hotfix for React removeChild DOM Error on Google Login Screen",
+    highlights: [
+      "[로그인 화면 removeChild 크래시 긴급 수정] Google 로그인 버튼이 주입되는 빈 컨테이너와 React 로딩 텍스트 노드를 완전히 분리해 로드 중 발생하던 NotFoundError를 해결했습니다."
+    ],
+    highlights_id: [
+      "[Perbaikan removeChild] Memisahkan wadah tombol Google dari elemen teks React agar tidak terjadi NotFoundError saat halaman dimuat."
+    ],
+    highlights_en: [
+      "[Fixed removeChild Crash] Separated the Google Sign-In mount container from React-managed loading text to prevent DOM reconciliation errors."
+    ]
+  },
   {
     version: 'v20.53',
     date: '2026-12-07',

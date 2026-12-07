@@ -285,22 +285,22 @@ const Login = () => {
           {t('login_subtitle_1')}
         </p>
 
-        {/* 4. 공식 Google 로그인 버튼 (FedCM / 팝업차단 환경 지원, 숫자 width 300px 적용) */}
-        <div
-          ref={signInDivRef}
-          style={{
-            width: '100%',
-            minHeight: '44px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-        >
+        {/* 4. 공식 Google 로그인 버튼 (React 자식과 완전 분리해 removeChild 충돌 방지) */}
+        <div style={{ width: '100%', minHeight: '44px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
           {!sdkReady && (
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: '600' }}>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: '600', marginBottom: '4px' }}>
               {ui.loadingSdk}
             </span>
           )}
+          <div
+            ref={signInDivRef}
+            style={{
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          />
         </div>
 
         {/* 5. 보조: 팝업으로 다른 Google 계정 선택 (사전 초기화된 OAuth2 클라이언트 사용) */}
