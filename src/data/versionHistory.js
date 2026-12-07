@@ -4,17 +4,35 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.52';
+export const CURRENT_VERSION = 'v20.53';
 export const CURRENT_VERSION_DATE = '2026-12-07';
-export const CURRENT_VERSION_SUMMARY = "첫 로그인 화면 세로 중앙 정렬 개편 및 Google 로그인 버튼 무반응(GSI) 문제 해결";
+export const CURRENT_VERSION_SUMMARY = "Vercel COOP 팝업 허용 헤더 추가 및 공식 Google 로그인(FedCM) + 사전 초기화 OAuth2 이중 로그인 안정화";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Perapian Tata Letak Halaman Login & Perbaikan Tombol Login Google Tidak Merespons';
-  if (lang === 'en') return 'Centered Login Card Layout Alignment & Fixed Unresponsive Google Sign-In Button';
+  if (lang === 'id') return 'Header COOP Vercel & Login Google Ganda (Tombol Resmi FedCM + OAuth2 Stabil)';
+  if (lang === 'en') return 'Added Vercel COOP Header & Dual Google Sign-In (Official FedCM Button + Pre-Initialized OAuth2)';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.53',
+    date: '2026-12-07',
+    badge: 'BUGFIX',
+    title: "Vercel COOP 팝업 허용 헤더 추가 및 공식 Google 로그인(FedCM) + 사전 초기화 OAuth2 이중 로그인 안정화",
+    title_id: "Header COOP Vercel & Login Google Ganda (Tombol Resmi FedCM + OAuth2 Stabil)",
+    title_en: "Added Vercel COOP Header & Dual Google Sign-In (Official FedCM Button + Pre-Initialized OAuth2)",
+    highlights: [
+      "[Vercel COOP 헤더 추가] vercel.json에 Cross-Origin-Opener-Policy: same-origin-allow-popups 헤더를 적용해 Google 로그인 팝업 통신 차단 문제를 해결했습니다.",
+      "[이중 Google 로그인 안정화] 숫자 width(300px)와 FedCM을 적용한 공식 Google 로그인 버튼을 기본 제공하고, 사전 초기화된 OAuth2 계정 선택 버튼도 함께 지원합니다."
+    ],
+    highlights_id: [
+      "[Header COOP & Login Google Ganda] Menambahkan header COOP di Vercel serta mendukung tombol resmi Google (FedCM) dan OAuth2 pop-up."
+    ],
+    highlights_en: [
+      "[Vercel COOP Header & Dual Sign-In] Added same-origin-allow-popups header and paired the official FedCM Google button (numeric width) with a pre-initialized OAuth2 fallback."
+    ]
+  },
   {
     version: 'v20.52',
     date: '2026-12-07',

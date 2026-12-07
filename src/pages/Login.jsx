@@ -1,29 +1,38 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const UI_TEXT = {
   ko: {
-    googleBtn: 'Google 계정으로 계속하기',
+    altBtn: '다른 Google 계정으로 로그인 (팝업)',
     signingIn: 'Google 로그인 중...',
-    loadingSdk: 'Google 로그인 준비 중...',
-    errorPopup: 'Google 로그인 창이 닫혔거나 팝업이 차단되었습니다. 팝업 허용 후 다시 시도해 주세요.',
+    loadingSdk: 'Google 로그인 버튼 불러오는 중...',
+    errorPopup: 'Google 로그인 팝업이 닫혔거나 차단되었습니다. 위 공식 Google 버튼을 눌러 로그인해 보세요.',
     errorConfig: 'Google 로그인 클라이언트 설정(VITE_GOOGLE_CLIENT_ID)이 비어 있습니다.'
   },
   id: {
-    googleBtn: 'Lanjutkan dengan Google',
+    altBtn: 'Masuk dengan akun Google lain (Pop-up)',
     signingIn: 'Masuk dengan Google...',
-    loadingSdk: 'Menyiapkan login Google...',
-    errorPopup: 'Jendela login Google ditutup atau diblokir. Izinkan pop-up lalu coba lagi.',
+    loadingSdk: 'Memuat tombol login Google...',
+    errorPopup: 'Pop-up login Google ditutup atau diblokir. Silakan gunakan tombol Google resmi di atas.',
     errorConfig: 'Konfigurasi Google Client ID belum diatur.'
   },
   en: {
-    googleBtn: 'Continue with Google',
+    altBtn: 'Use another Google account (Pop-up)',
     signingIn: 'Signing in with Google...',
-    loadingSdk: 'Preparing Google Sign-In...',
-    errorPopup: 'Google sign-in popup was closed or blocked. Please allow popups and try again.',
+    loadingSdk: 'Loading Google Sign-In...',
+    errorPopup: 'Google login popup was closed or blocked. Please use the official Google button above.',
     errorConfig: 'Google Client ID is not configured.'
   }
+};
+
+const decodeGoogleJwt = (token) => {
+  const base64Url = token.split('.')[1];
+  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+  const binary = atob(padded);
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
 };
 
 const Login = () => {
@@ -31,92 +40,143 @@ const Login = () => {
   const { t, userLang, changeUserLang } = useLanguage();
   const ui = UI_TEXT[userLang] || UI_TEXT.ko;
 
-  const [sdkReady, setSdkReady] = useState(() => Boolean(window.google?.accounts?.oauth2));
+  const loginRef = useRef(login);
+  const tokenClientRef = useRef(null);
+  const signInDivRef = useRef(null);
+
+  const [sdkReady, setSdkReady] = useState(false);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
-    if (window.google?.accounts?.oauth2) {
-      setSdkReady(true);
-      return;
-    }
+    loginRef.current = login;
+  }, [login]);
 
-    let attempts = 0;
-    const interval = setInterval(() => {
-      attempts++;
-      if (window.google?.accounts?.oauth2) {
-        setSdkReady(true);
-        clearInterval(interval);
-      } else if (attempts > 30) {
-        clearInterval(interval);
-      }
-    }, 300);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleGoogleLogin = () => {
-    setErrorMsg('');
+  useEffect(() => {
     const clientId = (import.meta.env.VITE_GOOGLE_CLIENT_ID || '').trim();
     if (!clientId) {
       setErrorMsg(ui.errorConfig);
       return;
     }
 
-    if (!window.google?.accounts?.oauth2) {
+    const setupGoogleAuth = () => {
+      if (!window.google?.accounts) return false;
+
+      // 1. 공식 Google Identity Services 버튼 (팝업 차단 환경/FedCM에서도 안정 동작)
+      if (window.google.accounts.id && signInDivRef.current) {
+        try {
+          window.google.accounts.id.initialize({
+            client_id: clientId,
+            callback: (response) => {
+              try {
+                if (!response?.credential) {
+                  setErrorMsg(ui.errorPopup);
+                  return;
+                }
+                const userObject = decodeGoogleJwt(response.credential);
+                loginRef.current({
+                  name: userObject.name || userObject.email?.split('@')[0] || 'User',
+                  email: userObject.email,
+                  picture: userObject.picture || '',
+                  token: response.credential
+                });
+              } catch (err) {
+                console.error('Google JWT Decode Error:', err);
+                setErrorMsg(`${ui.errorPopup} (${err.message || 'decode'})`);
+              }
+            },
+            auto_select: false,
+            cancel_on_tap_outside: true,
+            use_fedcm_for_prompt: true
+          });
+
+          signInDivRef.current.innerHTML = '';
+          window.google.accounts.id.renderButton(signInDivRef.current, {
+            theme: 'outline',
+            size: 'large',
+            width: 300,
+            shape: 'pill',
+            text: 'continue_with',
+            locale: userLang || 'ko'
+          });
+        } catch (err) {
+          console.error('GSI Render Error:', err);
+        }
+      }
+
+      // 2. OAuth2 팝업 클라이언트를 미리 초기화 (클릭 시 동기 호출로 Safari/Chrome 팝업 차단 회피)
+      if (window.google.accounts.oauth2) {
+        try {
+          tokenClientRef.current = window.google.accounts.oauth2.initTokenClient({
+            client_id: clientId,
+            scope: 'openid email profile',
+            callback: async (tokenResponse) => {
+              try {
+                if (!tokenResponse?.access_token) {
+                  setIsSigningIn(false);
+                  setErrorMsg(ui.errorPopup);
+                  return;
+                }
+                const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                  headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const profile = await res.json();
+                if (!profile?.email) throw new Error('No email');
+                loginRef.current({
+                  name: profile.name || profile.email.split('@')[0],
+                  email: profile.email,
+                  picture: profile.picture || '',
+                  token: tokenResponse.access_token
+                });
+              } catch (err) {
+                console.error('OAuth UserInfo Error:', err);
+                setErrorMsg(`${ui.errorPopup} (${err.message || 'userinfo'})`);
+              } finally {
+                setIsSigningIn(false);
+              }
+            },
+            error_callback: (err) => {
+              console.error('OAuth Popup Error:', err);
+              setIsSigningIn(false);
+              const code = err?.type || err?.message || 'popup';
+              setErrorMsg(`${ui.errorPopup} [${code}]`);
+            }
+          });
+        } catch (err) {
+          console.error('OAuth2 Init Error:', err);
+        }
+      }
+
+      setSdkReady(true);
+      return true;
+    };
+
+    if (setupGoogleAuth()) return;
+
+    let attempts = 0;
+    const interval = setInterval(() => {
+      attempts++;
+      if (setupGoogleAuth() || attempts > 35) {
+        clearInterval(interval);
+      }
+    }, 300);
+
+    return () => clearInterval(interval);
+  }, [userLang]);
+
+  const handlePopupFallback = () => {
+    setErrorMsg('');
+    if (!tokenClientRef.current) {
       setErrorMsg(ui.loadingSdk);
       return;
     }
-
+    setIsSigningIn(true);
     try {
-      setIsSigningIn(true);
-      const tokenClient = window.google.accounts.oauth2.initTokenClient({
-        client_id: clientId,
-        scope: 'openid email profile',
-        callback: async (tokenResponse) => {
-          try {
-            if (!tokenResponse || !tokenResponse.access_token) {
-              setIsSigningIn(false);
-              setErrorMsg(ui.errorPopup);
-              return;
-            }
-
-            const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-              headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
-            });
-            if (!res.ok) {
-              throw new Error(`UserInfo HTTP ${res.status}`);
-            }
-            const profile = await res.json();
-            if (!profile || !profile.email) {
-              throw new Error('Missing user email from Google profile');
-            }
-
-            login({
-              name: profile.name || profile.email.split('@')[0],
-              email: profile.email,
-              picture: profile.picture || '',
-              token: tokenResponse.access_token
-            });
-          } catch (err) {
-            console.error('Google OAuth Profile Error:', err);
-            setErrorMsg(ui.errorPopup);
-          } finally {
-            setIsSigningIn(false);
-          }
-        },
-        error_callback: (err) => {
-          console.error('Google OAuth Popup Error:', err);
-          setIsSigningIn(false);
-          setErrorMsg(ui.errorPopup);
-        }
-      });
-
-      tokenClient.requestAccessToken({ prompt: 'select_account' });
+      tokenClientRef.current.requestAccessToken({ prompt: 'select_account' });
     } catch (err) {
-      console.error('Google Login Init Error:', err);
       setIsSigningIn(false);
-      setErrorMsg(ui.errorPopup);
+      setErrorMsg(`${ui.errorPopup} (${err.message || 'init'})`);
     }
   };
 
@@ -137,7 +197,7 @@ const Login = () => {
           width: '100%',
           background: '#ffffff',
           borderRadius: '24px',
-          padding: '2rem 1.75rem 2.2rem',
+          padding: '2rem 1.75rem 2.1rem',
           border: '1px solid var(--border-color)',
           boxShadow: 'var(--shadow-md)',
           display: 'flex',
@@ -218,51 +278,59 @@ const Login = () => {
           style={{
             color: 'var(--text-muted)',
             fontSize: '0.9rem',
-            margin: '0 0 1.65rem 0',
+            margin: '0 0 1.5rem 0',
             lineHeight: '1.5'
           }}
         >
           {t('login_subtitle_1')}
         </p>
 
-        {/* 4. 즉시 반응하는 Google OAuth 로그인 버튼 */}
-        <button
-          type="button"
-          onClick={handleGoogleLogin}
-          disabled={isSigningIn || !sdkReady}
+        {/* 4. 공식 Google 로그인 버튼 (FedCM / 팝업차단 환경 지원, 숫자 width 300px 적용) */}
+        <div
+          ref={signInDivRef}
           style={{
             width: '100%',
-            height: '48px',
-            borderRadius: '999px',
-            border: '1.5px solid #cbd5e1',
-            background: '#ffffff',
-            color: '#0f172a',
-            fontSize: '0.93rem',
-            fontWeight: '800',
-            cursor: isSigningIn || !sdkReady ? 'wait' : 'pointer',
-            display: 'inline-flex',
+            minHeight: '44px',
+            display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            gap: '10px',
-            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.06)',
-            transition: 'all 0.15s ease',
-            opacity: isSigningIn || !sdkReady ? 0.72 : 1
+            justifyContent: 'center'
           }}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z" />
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z" />
-            <path fill="#FBBC05" d="M5.28 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.28a12 12 0 0 0 0 10.8l4-3.1z" />
-            <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.6l4 3.1c.95-2.84 3.6-4.95 6.72-4.95z" />
-          </svg>
-          <span>{isSigningIn ? ui.signingIn : (!sdkReady ? ui.loadingSdk : ui.googleBtn)}</span>
-        </button>
+          {!sdkReady && (
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: '600' }}>
+              {ui.loadingSdk}
+            </span>
+          )}
+        </div>
+
+        {/* 5. 보조: 팝업으로 다른 Google 계정 선택 (사전 초기화된 OAuth2 클라이언트 사용) */}
+        {sdkReady && (
+          <button
+            type="button"
+            onClick={handlePopupFallback}
+            disabled={isSigningIn}
+            style={{
+              marginTop: '0.85rem',
+              background: 'none',
+              border: 'none',
+              color: '#64748b',
+              fontSize: '0.79rem',
+              fontWeight: '700',
+              cursor: isSigningIn ? 'wait' : 'pointer',
+              textDecoration: 'underline',
+              textUnderlineOffset: '3px',
+              padding: '4px 8px'
+            }}
+          >
+            {isSigningIn ? ui.signingIn : ui.altBtn}
+          </button>
+        )}
 
         {errorMsg && (
           <p
             style={{
-              margin: '0.85rem 0 0',
-              fontSize: '0.8rem',
+              margin: '0.75rem 0 0',
+              fontSize: '0.78rem',
               color: '#dc2626',
               fontWeight: '700',
               lineHeight: '1.45'
