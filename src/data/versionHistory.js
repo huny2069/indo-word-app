@@ -4,17 +4,37 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.51';
-export const CURRENT_VERSION_DATE = '2026-12-06';
-export const CURRENT_VERSION_SUMMARY = "구글 드라이브 백업·복원 401 인증 만료 오류 자동 토큰 갱신 및 즉시 재시도 수정";
+export const CURRENT_VERSION = 'v20.52';
+export const CURRENT_VERSION_DATE = '2026-12-07';
+export const CURRENT_VERSION_SUMMARY = "첫 로그인 화면 세로 중앙 정렬 개편 및 Google 로그인 버튼 무반응(GSI) 문제 해결";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Perbaikan Error 401 Cadangan Google Drive dengan Pembaruan Token Otomatis';
-  if (lang === 'en') return 'Fixed Google Drive Backup/Restore 401 Auth Expiry with Automatic Token Refresh & Retry';
+  if (lang === 'id') return 'Perapian Tata Letak Halaman Login & Perbaikan Tombol Login Google Tidak Merespons';
+  if (lang === 'en') return 'Centered Login Card Layout Alignment & Fixed Unresponsive Google Sign-In Button';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.52',
+    date: '2026-12-07',
+    badge: 'BUGFIX',
+    title: "첫 로그인 화면 세로 중앙 정렬 개편 및 Google 로그인 버튼 무반응(GSI) 문제 해결",
+    title_id: "Perapian Tata Letak Halaman Login & Perbaikan Tombol Login Google Tidak Merespons",
+    title_en: "Centered Login Card Layout Alignment & Fixed Unresponsive Google Sign-In Button",
+    highlights: [
+      "[첫 화면 중앙 정렬 수정] 언어 선택 바와 Malo 마스코트 이미지가 가로로 어긋나 배치되던 문제를 세로 중앙 플렉스 정렬로 깔끔하게 정리했습니다.",
+      "[Google 로그인 무반응 오류 해결] 기존 GSI iframe 버튼이 일부 브라우저/PWA에서 클릭 무반응이 되던 문제를 Google OAuth 2.0 직접 팝업 로그인(계정 선택 지원)으로 교체해 모든 기기에서 즉시 반응하도록 개선했습니다."
+    ],
+    highlights_id: [
+      "[Tata Letak Login Rapi] Menyelaraskan pemilih bahasa, maskot Malo, judul, dan tombol login di tengah secara vertikal.",
+      "[Perbaikan Login Google] Mengganti tombol iframe GSI dengan Google OAuth langsung agar langsung merespons di semua browser dan ponsel."
+    ],
+    highlights_en: [
+      "[Centered Login Layout] Aligned the language switcher, Malo mascot, title, and sign-in button into a clean vertical centered column.",
+      "[Fixed Unresponsive Google Sign-In] Replaced the flaky GSI iframe button with direct Google OAuth 2.0 account-picker sign-in for reliable response on all devices."
+    ]
+  },
   {
     version: 'v20.51',
     date: '2026-12-06',
