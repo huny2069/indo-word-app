@@ -626,11 +626,32 @@ const WordList = () => {
       <header style={{ marginBottom: '1.25rem' }}>
         {/* 1행: 제목 + 보기 모드 스위처 */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
             <h2 style={{ fontSize: '1.45rem', color: 'var(--text-color)', margin: 0, fontWeight: '800', letterSpacing: '-0.3px' }}>{t('list_title')}</h2>
             <span style={{ fontSize: '0.8rem', fontWeight: '700', color: 'var(--text-muted)', background: 'var(--surface-subtle)', padding: '2px 8px', borderRadius: '999px' }}>
               {words.length}
             </span>
+            <button
+              onClick={() => navigate('/generate')}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '0.44rem 0.85rem',
+                borderRadius: '999px',
+                border: 'none',
+                background: '#4f46e5',
+                color: '#ffffff',
+                fontSize: '0.8rem',
+                fontWeight: '800',
+                cursor: 'pointer',
+                boxShadow: '0 2px 8px rgba(79, 70, 229, 0.22)',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              <Sparkles size={14} />
+              <span>{userLang === 'id' ? 'Buat Kata AI' : userLang === 'en' ? 'AI Word Gen' : 'AI 단어 생성'}</span>
+            </button>
           </div>
 
           <div style={{ display: 'inline-flex', background: 'var(--surface-subtle)', padding: '3px', borderRadius: '10px', gap: '2px', flexWrap: 'wrap' }}>
@@ -817,10 +838,78 @@ const WordList = () => {
       </header>
 
       {words.length === 0 ? (
-        <div className="ui-empty-state">
-          <img src="/images/empty-vocab.jpg" alt="" className="ui-empty-img" />
-          <div style={{ fontWeight: '800', fontSize: '1rem', color: 'var(--text-color)' }}>{t('list_no_words_msg')}</div>
-          <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>{t('list_no_words_desc')}</div>
+        <div
+          className="ui-empty-state"
+          style={{
+            background: '#ffffff',
+            border: '1px solid var(--border-color)',
+            borderRadius: '20px',
+            padding: '2.4rem 1.5rem',
+            maxWidth: '520px',
+            margin: '1.2rem auto',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            textAlign: 'center',
+            gap: '0.65rem'
+          }}
+        >
+          <img
+            src="/images/malo/mascot-duo.jpg"
+            alt="Malo"
+            style={{ width: '96px', height: '96px', objectFit: 'cover', borderRadius: '22px', border: '1px solid #e2e8f0', marginBottom: '0.25rem' }}
+          />
+          <div style={{ fontWeight: '800', fontSize: '1.08rem', color: 'var(--text-color)' }}>
+            {t('list_no_words_msg')}
+          </div>
+          <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: '1.55', maxWidth: '380px' }}>
+            {userLang === 'id'
+              ? 'Masukkan topik favoritmu dan biarkan AI membuat hingga 30 kosakata baru lengkap dengan contoh kalimat & tips hafalan.'
+              : userLang === 'en'
+                ? 'Enter any topic and let AI generate up to 30 tailored words with examples, roots, and memory tips.'
+                : '원하는 주제를 입력하면 AI가 최대 30개의 맞춤 단어와 예문, 암기 팁을 바로 만들어 드립니다.'}
+          </div>
+          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', justifyContent: 'center', marginTop: '0.65rem' }}>
+            <button
+              onClick={() => navigate('/generate')}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '0.72rem 1.3rem',
+                borderRadius: '12px',
+                border: 'none',
+                background: '#4f46e5',
+                color: '#ffffff',
+                fontSize: '0.9rem',
+                fontWeight: '800',
+                cursor: 'pointer',
+                boxShadow: '0 4px 14px rgba(79, 70, 229, 0.25)'
+              }}
+            >
+              <Sparkles size={16} />
+              <span>{userLang === 'id' ? 'Buat Kosakata Pertama dengan AI' : userLang === 'en' ? 'Create First Words with AI' : 'AI로 첫 단어장 만들기'}</span>
+              <ArrowRight size={15} />
+            </button>
+            <button
+              onClick={() => navigate('/translate')}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '0.72rem 1.05rem',
+                borderRadius: '12px',
+                border: '1px solid #cbd5e1',
+                background: '#f8fafc',
+                color: '#334155',
+                fontSize: '0.86rem',
+                fontWeight: '700',
+                cursor: 'pointer'
+              }}
+            >
+              <span>{userLang === 'id' ? 'Buka Penerjemah' : userLang === 'en' ? 'Open Translator' : '번역기 열기'}</span>
+            </button>
+          </div>
         </div>
       ) : (
         <>

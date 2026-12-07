@@ -4,17 +4,35 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.58';
+export const CURRENT_VERSION = 'v20.59';
 export const CURRENT_VERSION_DATE = '2026-12-07';
-export const CURRENT_VERSION_SUMMARY = "인도네시아어·영어 사용자 전용 100% 모국어 AI 특강 프롬프트 분리 및 언어 불일치 캐시 자동 재생성";
+export const CURRENT_VERSION_SUMMARY = "단어장 상단 'AI 단어 생성' 바로가기 버튼 및 빈 단어장 Malo AI 생성 유도 카드 추가";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Prompt Kuliah Guru AI 100% Bahasa Indonesia/Inggris Sesuai Bahasa Ibu Pengguna & Auto-Perbarui Cache';
-  if (lang === 'en') return 'Dedicated 100% Native-Language (ID/EN/KO) AI Tutor Prompts & Auto-Regeneration of Mismatched Caches';
+  if (lang === 'id') return 'Tombol Pintas "Buat Kata AI" di Header Kosakata & Kartu Ajakan Buat Kosakata Pertama';
+  if (lang === 'en') return 'Added "AI Word Gen" Shortcut Button in Wordbook Header & Empty-State AI Creation CTA Card';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.59',
+    date: '2026-12-07',
+    badge: 'UPDATE',
+    title: "단어장 상단 'AI 단어 생성' 바로가기 버튼 및 빈 단어장 Malo AI 생성 유도 카드 추가",
+    title_id: "Tombol Pintas 'Buat Kata AI' di Header Kosakata & Kartu Ajakan Buat Kosakata Pertama",
+    title_en: "Added 'AI Word Gen' Shortcut Button in Wordbook Header & Empty-State AI Creation CTA Card",
+    highlights: [
+      "[단어장 상단 'AI 단어 생성' 버튼 상시 배치] 단어장 헤더에 바로 AI 단어 생성 페이지로 이동하는 버튼을 배치해 마이페이지를 거치지 않고도 즉시 새 단어를 만들 수 있습니다.",
+      "[빈 단어장 AI 생성 유도 카드 개편] 저장된 단어가 없는 사용자에게 Malo 마스코트와 함께 [AI로 첫 단어장 만들기] · [번역기 열기] 유도 버튼을 3개국어로 제공합니다."
+    ],
+    highlights_id: [
+      "[Tombol Buat Kata AI di Kosakata] Menambahkan tombol pintas di header dan layar kosong kosakata agar pengguna baru langsung mudah membuat kata AI."
+    ],
+    highlights_en: [
+      "[Direct AI Word Gen CTA in Wordbook] Added an always-visible AI Word Gen button in the Wordbook header and a welcoming CTA card when the wordbook is empty."
+    ]
+  },
   {
     version: 'v20.58',
     date: '2026-12-07',
