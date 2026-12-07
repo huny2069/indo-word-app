@@ -4,17 +4,35 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.54';
+export const CURRENT_VERSION = 'v20.55';
 export const CURRENT_VERSION_DATE = '2026-12-07';
-export const CURRENT_VERSION_SUMMARY = "로그인 화면 Google 버튼 DOM 충돌(NotFoundError: removeChild) 긴급 수정";
+export const CURRENT_VERSION_SUMMARY = "팝업 차단 환경(popup_failed_to_open) 완벽 대응: 팝업 없는 현재 창 Google OAuth 로그인 및 Google One Tap 자동 지원";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Perbaikan Cepat Error removeChild pada Layar Login Google';
-  if (lang === 'en') return 'Hotfix for React removeChild DOM Error on Google Login Screen';
+  if (lang === 'id') return 'Login Google Tanpa Pop-up (Redirect Halaman Ini) & Google One Tap Otomatis';
+  if (lang === 'en') return 'Zero-Popup Google Redirect Sign-In & Automatic Google One Tap for Popup-Blocked Browsers';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.55',
+    date: '2026-12-07',
+    badge: 'BUGFIX',
+    title: "팝업 차단 환경(popup_failed_to_open) 완벽 대응: 팝업 없는 현재 창 Google OAuth 로그인 및 Google One Tap 자동 지원",
+    title_id: "Login Google Tanpa Pop-up (Redirect Halaman Ini) & Google One Tap Otomatis",
+    title_en: "Zero-Popup Google Redirect Sign-In & Automatic Google One Tap for Popup-Blocked Browsers",
+    highlights: [
+      "[팝업 없는 현재 창 Google 로그인 추가] 브라우저가 팝업을 차단(popup_failed_to_open)하더라도 현재 탭 이동 방식으로 Google 계정에 바로 로그인하고 자동 복귀할 수 있도록 구현했습니다.",
+      "[Google One Tap(FedCM) 자동 표시] 로그인 화면 진입 시 팝업 없이 브라우저 네이티브 Google 원탭 로그인을 자동 호출해 클릭 한 번으로 즉시 로그인할 수 있습니다."
+    ],
+    highlights_id: [
+      "[Login Google Tanpa Pop-up] Menambahkan login redirect langsung di halaman saat ini serta Google One Tap otomatis bagi browser yang memblokir pop-up."
+    ],
+    highlights_en: [
+      "[No-Popup Google Redirect Login] Added full-page redirect OAuth sign-in and automatic Google One Tap so login works even when browser popups are blocked."
+    ]
+  },
   {
     version: 'v20.54',
     date: '2026-12-07',
