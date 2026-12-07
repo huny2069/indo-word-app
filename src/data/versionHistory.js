@@ -4,17 +4,35 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.57';
+export const CURRENT_VERSION = 'v20.58';
 export const CURRENT_VERSION_DATE = '2026-12-07';
-export const CURRENT_VERSION_SUMMARY = "Google OAuth 리디렉션 URI 끝 슬래시(/) 제거로 redirect_uri_mismatch 오류 완전 해결";
+export const CURRENT_VERSION_SUMMARY = "인도네시아어·영어 사용자 전용 100% 모국어 AI 특강 프롬프트 분리 및 언어 불일치 캐시 자동 재생성";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Perbaikan redirect_uri_mismatch Google OAuth (Menghapus Garis Miring Akhir)';
-  if (lang === 'en') return 'Fixed Google OAuth redirect_uri_mismatch by Removing Trailing Slash';
+  if (lang === 'id') return 'Prompt Kuliah Guru AI 100% Bahasa Indonesia/Inggris Sesuai Bahasa Ibu Pengguna & Auto-Perbarui Cache';
+  if (lang === 'en') return 'Dedicated 100% Native-Language (ID/EN/KO) AI Tutor Prompts & Auto-Regeneration of Mismatched Caches';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.58',
+    date: '2026-12-07',
+    badge: 'BUGFIX',
+    title: "인도네시아어·영어 사용자 전용 100% 모국어 AI 특강 프롬프트 분리 및 언어 불일치 캐시 자동 재생성",
+    title_id: "Prompt Kuliah Guru AI 100% Bahasa Indonesia/Inggris Sesuai Bahasa Ibu Pengguna & Auto-Perbarui Cache",
+    title_en: "Dedicated 100% Native-Language (ID/EN/KO) AI Tutor Prompts & Auto-Regeneration of Mismatched Caches",
+    highlights: [
+      "[인도네시아어·영어 사용자 전용 AI 특강 프롬프트 분리] 기존 한국어 프롬프트 하나로 요청해 인도네시아어·영어 사용자에게도 한국어로 강의가 생성되던 문제를 완전히 해결하고, 인도네시아어 사용자에게는 100% Bahasa Indonesia 프롬프트, 영어 사용자에게는 100% English 프롬프트로 강의를 생성하도록 분리했습니다.",
+      "[언어 불일치 특강 캐시 자동 재생성] 인도네시아어·영어 사용자가 기존에 한국어로 잘못 캐시된 특강을 열면 자동으로 감지해 사용자의 모국어 강의로 즉시 다시 생성합니다."
+    ],
+    highlights_id: [
+      "[Kuliah Guru AI 100% Bahasa Indonesia] Memisahkan prompt khusus Bahasa Indonesia dan Bahasa Inggris agar guru AI selalu mengajar sepenuhnya dalam bahasa ibu pengguna."
+    ],
+    highlights_en: [
+      "[100% Native-Language AI Tutor Prompts] Separated dedicated Indonesian, English, and Korean prompts so AI lessons are always taught in the user's native language."
+    ]
+  },
   {
     version: 'v20.57',
     date: '2026-12-07',

@@ -173,16 +173,21 @@ const resolveLectureTarget = (wordObj, userLang, studyLang) => {
 
 const isWrongLanguageCachedLecture = (lectureSlides, userLang, effectiveStudyLang) => {
   if (!Array.isArray(lectureSlides) || lectureSlides.length === 0) return true;
-  const allTargets = lectureSlides
-    .map(s => (s?.content || ''))
-    .join(' ')
-    .match(/<target>(.*?)<\/target>/gi) || [];
+  const fullText = lectureSlides.map(s => (s?.content || '')).join(' ');
+  const narrationOnly = fullText.replace(/<target>.*?<\/target>/gi, ' ');
 
-  if (allTargets.length === 0) return false;
-  const innerTexts = allTargets.map(t => t.replace(/<\/?target>/gi, '').trim()).filter(Boolean);
+  // 1. 인도네시아어/영어 사용자에게 해설(narration) 자체가 한국어로 쓰여 있으면 잘못된 캐시 → 즉시 재생성
+  if (userLang !== 'ko') {
+    const hangulMatches = narrationOnly.match(/[가-힣]/g) || [];
+    if (hangulMatches.length >= 6) {
+      return true;
+    }
+  }
 
-  // 한국어 사용자가 인도네시아어/영어를 배우는데 <target> 안에 한글이 들어가 있으면 잘못 생성된 구버전 캐시
-  if (userLang === 'ko' && effectiveStudyLang !== 'ko') {
+  // 2. 한국어 사용자가 인도네시아어/영어를 배우는데 <target> 안에 한글이 들어가 있으면 잘못된 캐시 → 즉시 재생성
+  const allTargets = fullText.match(/<target>(.*?)<\/target>/gi) || [];
+  if (allTargets.length > 0 && userLang === 'ko' && effectiveStudyLang !== 'ko') {
+    const innerTexts = allTargets.map(t => t.replace(/<\/?target>/gi, '').trim()).filter(Boolean);
     const hangulTargets = innerTexts.filter(txt => HAS_HANGUL.test(txt));
     if (hangulTargets.length > 0 && hangulTargets.length >= innerTexts.length * 0.5) {
       return true;
@@ -256,6 +261,7 @@ const AiTeacherModal = ({
         targetWord.ai_lecture &&
         Array.isArray(targetWord.ai_lecture) &&
         targetWord.ai_lecture.length > 0 &&
+        (!targetWord._lectureUserLang || targetWord._lectureUserLang === userLang) &&
         (!targetWord._lectureStudyLang || targetWord._lectureStudyLang === resolved.effectiveStudyLang) &&
         !isWrongLanguageCachedLecture(targetWord.ai_lecture, userLang, resolved.effectiveStudyLang);
 
@@ -283,6 +289,7 @@ const AiTeacherModal = ({
           ...targetWord,
           ai_lecture: data,
           _lectureUsage: usageObj,
+          _lectureUserLang: userLang,
           _lectureStudyLang: resolved.effectiveStudyLang
         };
         await updateWord(updatedWord);

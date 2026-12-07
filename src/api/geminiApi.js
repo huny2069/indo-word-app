@@ -764,14 +764,149 @@ export const generateWordLecture = async (wordData, apiKey, modelName = 'gemini-
   }
 
   const extraContext = [
-    wordData.pos ? `품사: ${wordData.pos}` : '',
-    wordData.root ? `어근(Kata Dasar): ${wordData.root}` : '',
-    wordData.example ? `기존 예문: ${wordData.example}` : '',
-    wordData.synonym ? `유사어: ${wordData.synonym}` : '',
-    wordData.antonym ? `반대어: ${wordData.antonym}` : ''
+    wordData.pos ? `POS: ${wordData.pos}` : '',
+    wordData.root ? `Root/Kata Dasar: ${wordData.root}` : '',
+    wordData.example ? `Example: ${wordData.example}` : '',
+    wordData.synonym ? `Synonym: ${wordData.synonym}` : '',
+    wordData.antonym ? `Antonym: ${wordData.antonym}` : ''
   ].filter(Boolean).join(' / ');
 
-  const promptText = `
+  let promptText = '';
+
+  if (userLang === 'id') {
+    const idTargetName = safeStudyLang === 'ko' ? 'Bahasa Korea' : safeStudyLang === 'en' ? 'Bahasa Inggris' : 'Bahasa Indonesia';
+    promptText = `
+Anda adalah guru les privat bahasa terbaik yang mengajar **${idTargetName}** kepada penutur asli **Bahasa Indonesia**.
+Siswa meminta kuliah 8 tahap yang mendalam, praktis, dan ramah untuk kata **${idTargetName}** "${targetWordStr}" (arti dalam Bahasa Indonesia: ${nativeMeaningStr}${extraContext ? ` | Info tambahan: ${extraContext}` : ''}).
+
+[ATURAN BAHASA WAJIB — PATUHI 100%]
+- SELURUH penjelasan, judul ("title"), ringkasan ("summary"), dan narasi guru ("content") WAJIB ditulis 100% dalam **Bahasa Indonesia** yang alami dan mudah dipahami! DILARANG KERAS menulis penjelasan dalam Bahasa Korea atau Bahasa Inggris!
+- Kata yang diajarkan adalah kata **${idTargetName}** "${targetWordStr}". Jangan mengajarkan kata Bahasa Indonesia.
+- Setiap kata, frasa, atau contoh kalimat dalam **${idTargetName}** WAJIB dibungkus dengan tag <target>...</target> agar sistem audio TTS dan sorotan visual bekerja akurat. Jangan pernah membungkus teks Bahasa Indonesia dengan tag <target>.
+- DILARANG menggunakan emoji di mana pun.
+- Hindari simbol '~' atau tanda baca berlebihan agar terdengar alami saat dibacakan TTS.
+- Setiap "content" harus berisi 3-5 kalimat padat dan benar-benar membantu siswa langsung memakainya dalam percakapan nyata.
+
+Kembalikan HANYA array JSON 8 objek persis dengan struktur berikut (tanpa markdown \`\`\`):
+[
+  {
+    "type": "intro",
+    "title": "Gambaran Inti dan Kesan Pertama",
+    "summary": "Ringkasan 1 baris tentang nuansa utama kata ini dalam Bahasa Indonesia",
+    "content": "Jelaskan dalam Bahasa Indonesia situasi nyata apa yang langsung terbayang oleh penutur asli saat mendengar <target>${targetWordStr}</target>, serta 1 tips pelafalan atau intonasi pentingnya."
+  },
+  {
+    "type": "grammar",
+    "title": "Bedah Akar Kata, Struktur & Kata Turunan",
+    "summary": "Rumus pembentukan kata & 2 kata serumpun penting",
+    "content": "Uraikan kelas kata, akar kata, atau perubahan bentuk dari <target>${targetWordStr}</target> dalam Bahasa Indonesia secara jelas. Tambahkan 2 kata turunan/terkait dalam ${idTargetName} yang dibungkus <target>...</target> beserta artinya."
+  },
+  {
+    "type": "collocation",
+    "title": "Pasangan Kata Wajib Penutur Asli",
+    "summary": "2-3 frasa siap pakai yang paling sering dipasangkan",
+    "content": "Berikan 2-3 pasangan kata (kolokasi) ${idTargetName} yang paling sering dipakai bersama <target>${targetWordStr}</target>, bungkus frasa target dengan <target>...</target>, lalu jelaskan arti dan situasinya dalam Bahasa Indonesia."
+  },
+  {
+    "type": "usage",
+    "title": "Contoh Kalimat Nyata: Formal vs Santai",
+    "summary": "Perbandingan penggunaan resmi dan sehari-hari",
+    "content": "Berikan 1 contoh kalimat formal (kantor/resmi) dan 1 contoh kalimat santai (teman/sehari-hari) dalam ${idTargetName} menggunakan <target>...</target>, lengkap dengan terjemahan Bahasa Indonesia yang natural dan catatan singkat strukturnya."
+  },
+  {
+    "type": "spoken",
+    "title": "Tips Gaya Lisan & Nuansa Percakapan Asli",
+    "summary": "Rahasia terdengar seperti penutur asli",
+    "content": "Jelaskan dalam Bahasa Indonesia bagaimana penutur asli memakai <target>${targetWordStr}</target> dalam obrolan sehari-hari (singkatan, akhiran percakapan, nada bicara) beserta contoh dialog singkat."
+  },
+  {
+    "type": "nuance",
+    "title": "Perbandingan Sinonim & Kesalahan Umum",
+    "summary": "Beda tipis dengan kata mirip + jebakan yang harus dihindari",
+    "content": "Bandingkan <target>${targetWordStr}</target> dengan 1-2 kata ${idTargetName} yang mirip atau berlawanan, dan jelaskan dalam Bahasa Indonesia 1 kesalahan paling umum yang sering dilakukan pelajar."
+  },
+  {
+    "type": "question",
+    "title": "Kuis Cepat Terapan",
+    "summary": "Uji pemahaman nuansa dan penggunaan kata hari ini",
+    "content": "Buat 1 soal kuis pilihan ganda (pilihan 1, 2, 3) dalam Bahasa Indonesia untuk menguji penggunaan <target>${targetWordStr}</target> dalam konteks nyata. JANGAN sebutkan jawabannya di slide ini."
+  },
+  {
+    "type": "answer",
+    "title": "Pembahasan Jawaban & Ringkasan Akhir",
+    "summary": "Alasan jawaban benar + 1 kalimat pengingat",
+    "content": "Ungkap jawaban benar dari kuis tadi, jelaskan singkat dalam Bahasa Indonesia mengapa pilihan itu tepat dan mengapa yang lain kurang cocok, lalu tutup dengan 1 kalimat ringkas agar <target>${targetWordStr}</target> mudah diingat."
+  }
+]
+`;
+  } else if (userLang === 'en') {
+    const enTargetName = safeStudyLang === 'ko' ? 'Korean' : safeStudyLang === 'id' ? 'Indonesian' : 'English';
+    promptText = `
+You are an elite, friendly 1-on-1 language tutor teaching **${enTargetName}** to a native **English** speaker.
+Design a thorough, practical 8-step lesson for the **${enTargetName}** word "${targetWordStr}" (English meaning: ${nativeMeaningStr}${extraContext ? ` | Extra info: ${extraContext}` : ''}).
+
+[STRICT LANGUAGE RULES — 100% MANDATORY]
+- ALL explanations, titles ("title"), summaries ("summary"), and tutor narration ("content") MUST be written 100% in natural **English**! NEVER write explanations in Korean or Indonesian!
+- You are teaching the **${enTargetName}** word "${targetWordStr}". Never teach the English word "${nativeMeaningStr}".
+- Wrap EVERY **${enTargetName}** word, phrase, or example sentence in <target>...</target> tags so TTS pronunciation switching and UI highlights work properly. NEVER wrap English text in <target> tags.
+- ZERO emojis anywhere in the JSON.
+- Avoid '~' or excessive punctuation so TTS reads smoothly.
+- Each "content" should be 3-5 rich, genuinely useful sentences that help the learner use the word in real conversation right away.
+
+Return ONLY a valid JSON array of 8 objects (no markdown backticks \`\`\`):
+[
+  {
+    "type": "intro",
+    "title": "Core Image & First Impression",
+    "summary": "1-line summary of the word's core vibe in English",
+    "content": "Explain in English the vivid mental scene native speakers picture when hearing <target>${targetWordStr}</target>, plus 1 key pronunciation or stress tip."
+  },
+  {
+    "type": "grammar",
+    "title": "Root, Affixes & Word Family",
+    "summary": "Structure formula + 2 high-value derived words",
+    "content": "Break down the part of speech, root (Kata Dasar / stem), and prefix/suffix structure of <target>${targetWordStr}</target> clearly in English. Teach 2 useful related ${enTargetName} words wrapped in <target>...</target> with their English meanings."
+  },
+  {
+    "type": "collocation",
+    "title": "Essential Native Collocations",
+    "summary": "2-3 natural chunks natives always pair together",
+    "content": "Teach 2-3 high-frequency ${enTargetName} collocations with <target>${targetWordStr}</target> wrapped in <target>...</target>, giving natural English translations and when to use each chunk."
+  },
+  {
+    "type": "usage",
+    "title": "Real Examples: Formal vs Casual",
+    "summary": "Polite/professional vs everyday conversation usage",
+    "content": "Provide 1 formal sentence and 1 casual everyday sentence in ${enTargetName} wrapped in <target>...</target>, with natural English translations and a quick structure note."
+  },
+  {
+    "type": "spoken",
+    "title": "Native Spoken Tips & Tone",
+    "summary": "How to sound natural in real street/chat conversation",
+    "content": "Explain in English how native ${enTargetName} speakers actually use, shorten, or soften <target>${targetWordStr}</target> in casual speech, with a short realistic dialogue line."
+  },
+  {
+    "type": "nuance",
+    "title": "Synonym Comparison & Common Mistakes",
+    "summary": "Subtle nuance difference + #1 learner trap",
+    "content": "Compare <target>${targetWordStr}</target> with 1-2 confusingly similar ${enTargetName} words (or antonyms) in English, and point out 1 common mistake foreigners make."
+  },
+  {
+    "type": "question",
+    "title": "Quick Applied Quiz",
+    "summary": "Test your grasp of nuance and real usage",
+    "content": "Give 1 practical multiple-choice quiz (options 1, 2, 3) in English testing <target>${targetWordStr}</target> in context. Do NOT reveal the answer on this slide."
+  },
+  {
+    "type": "answer",
+    "title": "Answer Explanation & Final Recap",
+    "summary": "Why it's right + 1-line memory hook",
+    "content": "Reveal the correct answer, briefly explain in English why it fits best and why the other choices feel off, and finish with a memorable 1-line takeaway for <target>${targetWordStr}</target>."
+  }
+]
+`;
+  } else {
+    promptText = `
 당신은 ${nativeLangName} 사용자를 대상으로 **${targetLangName}**를 가르치는 최정상급 언어 교육 전문가이자 친절한 1:1 전담 튜터입니다.
 학습자가 배우려는 **${targetLangName}** 단어 "${targetWordStr}" (${nativeLangName} 뜻: ${nativeMeaningStr}${extraContext ? ` | 참고정보: ${extraContext}` : ''})를 완벽하게 이해하고 실제 회화에서 바로 써먹을 수 있도록, 체계적이고 깊이 있는 8단계 커리큘럼 강의를 설계해 주세요.
 
@@ -841,6 +976,7 @@ export const generateWordLecture = async (wordData, apiKey, modelName = 'gemini-
   }
 ]
 `;
+  }
 
   try {
     const response = await fetch(endpoint, {
