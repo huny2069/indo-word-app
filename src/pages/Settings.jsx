@@ -221,10 +221,27 @@ const Settings = () => {
   const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
   const SCOPES = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/cloud-platform';
 
+  // 팝업이 차단된 브라우저(PWA/모바일/팝업차단)에서 현재 창 이동으로 Google Cloud(드라이브+HD음성) 연동
+  const redirectGoogleCloudAuth = () => {
+    if (!CLIENT_ID) {
+      alert('Google Client ID가 설정되어 있지 않습니다.');
+      return;
+    }
+    const redirectUri = `${window.location.origin}/`;
+    const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+    authUrl.searchParams.set('client_id', CLIENT_ID);
+    authUrl.searchParams.set('redirect_uri', redirectUri);
+    authUrl.searchParams.set('response_type', 'token');
+    authUrl.searchParams.set('scope', `openid email profile ${SCOPES}`);
+    authUrl.searchParams.set('state', 'gcp_settings');
+    authUrl.searchParams.set('prompt', 'select_account');
+    window.location.href = authUrl.toString();
+  };
+
   const requestFreshGoogleToken = (forcePrompt = false) => {
     return new Promise((resolve, reject) => {
       if (!window.google?.accounts?.oauth2) {
-        reject(new Error(t('msg_google_script_error') || 'Google 인증 스크립트가 준비되지 않았습니다. 새로고침 후 다시 시도해 주세요.'));
+        redirectGoogleCloudAuth();
         return;
       }
       const client = window.google.accounts.oauth2.initTokenClient({
@@ -243,7 +260,11 @@ const Settings = () => {
           }
         },
         error_callback: (err) => {
-          reject(new Error(err?.message || 'Google 로그인 팝업이 차단되었거나 취소되었습니다.'));
+          if (err?.type === 'popup_failed_to_open') {
+            redirectGoogleCloudAuth();
+            return;
+          }
+          reject(new Error(err?.message || err?.type || 'Google 로그인 팝업이 차단되었거나 취소되었습니다.'));
         }
       });
       client.requestAccessToken(forcePrompt ? { prompt: 'consent' } : {});
@@ -276,37 +297,47 @@ const Settings = () => {
   };
 
   const handleGoogleLogin = (isSilent = false) => {
-    if (!window.google) {
-      if (!isSilent) alert(t('msg_google_script_error') || "Google script not ready.");
+    if (!window.google?.accounts?.oauth2) {
+      if (!isSilent) redirectGoogleCloudAuth();
       return;
     }
-    const client = window.google.accounts.oauth2.initTokenClient({
-      client_id: CLIENT_ID,
-      scope: SCOPES,
-      callback: async (tokenResponse) => {
-        if (tokenResponse && tokenResponse.access_token) {
-          const expiresInSec = Number(tokenResponse.expires_in || 3500);
-          localStorage.setItem('gcp_access_token', tokenResponse.access_token);
-          localStorage.setItem('gcp_token_expiry', String(Date.now() + Math.max(60, expiresInSec - 60) * 1000));
-          setGcpAccessToken(tokenResponse.access_token);
-          try {
-            const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-              headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
-            });
-            const userInfo = await userInfoRes.json();
-            if (userInfo.email) {
-              localStorage.setItem('user_email', userInfo.email.toLowerCase().trim());
-              setUserEmail(userInfo.email.toLowerCase().trim());
-            }
-          } catch(e) {}
-          setTtsEngine('google');
-          localStorage.setItem('tts_engine', 'google');
-          alert(t('msg_google_login_done'));
-          window.location.reload();
+    try {
+      const client = window.google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope: SCOPES,
+        callback: async (tokenResponse) => {
+          if (tokenResponse && tokenResponse.access_token) {
+            const expiresInSec = Number(tokenResponse.expires_in || 3500);
+            localStorage.setItem('gcp_access_token', tokenResponse.access_token);
+            localStorage.setItem('gcp_token_expiry', String(Date.now() + Math.max(60, expiresInSec - 60) * 1000));
+            setGcpAccessToken(tokenResponse.access_token);
+            try {
+              const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+              });
+              const userInfo = await userInfoRes.json();
+              if (userInfo.email) {
+                localStorage.setItem('user_email', userInfo.email.toLowerCase().trim());
+                setUserEmail(userInfo.email.toLowerCase().trim());
+              }
+            } catch(e) {}
+            setTtsEngine('google');
+            localStorage.setItem('tts_engine', 'google');
+            alert(t('msg_google_login_done'));
+            window.location.reload();
+          }
+        },
+        error_callback: (err) => {
+          if (!isSilent && (err?.type === 'popup_failed_to_open' || err?.type === 'popup_closed')) {
+            // 팝업 차단 시 무반응 대신 팝업 없는 현재 창 Google 연동으로 자동 전환
+            redirectGoogleCloudAuth();
+          }
         }
-      }
-    });
-    client.requestAccessToken(isSilent ? { prompt: '' } : {});
+      });
+      client.requestAccessToken(isSilent ? { prompt: '' } : {});
+    } catch {
+      if (!isSilent) redirectGoogleCloudAuth();
+    }
   };
 
   useEffect(() => {

@@ -4,17 +4,34 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.55';
+export const CURRENT_VERSION = 'v20.56';
 export const CURRENT_VERSION_DATE = '2026-12-07';
-export const CURRENT_VERSION_SUMMARY = "팝업 차단 환경(popup_failed_to_open) 완벽 대응: 팝업 없는 현재 창 Google OAuth 로그인 및 Google One Tap 자동 지원";
+export const CURRENT_VERSION_SUMMARY = "설정 페이지 Google 클라우드·드라이브·프리미엄 음성 연동 버튼 팝업 차단 무반응 해결(자동 리다이렉트 연동 지원)";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Login Google Tanpa Pop-up (Redirect Halaman Ini) & Google One Tap Otomatis';
-  if (lang === 'en') return 'Zero-Popup Google Redirect Sign-In & Automatic Google One Tap for Popup-Blocked Browsers';
+  if (lang === 'id') return 'Perbaikan Tombol Login Google Cloud/Drive/TTS di Pengaturan agar Berfungsi Tanpa Pop-up';
+  if (lang === 'en') return 'Fixed Unresponsive Google Cloud/Drive/TTS Buttons in Settings with Automatic No-Popup Redirect';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.56',
+    date: '2026-12-07',
+    badge: 'BUGFIX',
+    title: "설정 페이지 Google 클라우드·드라이브·프리미엄 음성 연동 버튼 팝업 차단 무반응 해결(자동 리다이렉트 연동 지원)",
+    title_id: "Perbaikan Tombol Login Google Cloud/Drive/TTS di Pengaturan agar Berfungsi Tanpa Pop-up",
+    title_en: "Fixed Unresponsive Google Cloud/Drive/TTS Buttons in Settings with Automatic No-Popup Redirect",
+    highlights: [
+      "[설정 Google 연동 버튼 무반응 완전 해결] 팝업이 차단된 브라우저/PWA에서 [구글 로그인] 및 [Google 계정 연동하고 프리미엄 음성 켜기] 버튼이 무반응이던 원인을 해결해, 팝업 차단 시 자동으로 현재 창 이동(Redirect) 방식으로 Google 드라이브·프리미엄 음성 연동을 완료하고 설정 화면으로 복귀합니다."
+    ],
+    highlights_id: [
+      "[Perbaikan Tombol Google di Pengaturan] Saat pop-up diblokir, tombol hubungkan Google Drive & Suara HD otomatis beralih ke mode redirect halaman ini."
+    ],
+    highlights_en: [
+      "[Fixed Settings Google Connect Buttons] Automatically falls back to same-tab OAuth redirect when popups are blocked so Drive backup/restore and HD Voice always connect."
+    ]
+  },
   {
     version: 'v20.55',
     date: '2026-12-07',

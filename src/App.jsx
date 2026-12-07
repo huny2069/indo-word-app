@@ -25,6 +25,23 @@ function App() {
   const { user, isOnboarded, loading } = useAuth();
 
   useEffect(() => {
+    // -1. [v20.56] 설정(Google Drive / Cloud TTS) 팝업 없는 리다이렉트 OAuth 복귀 처리
+    try {
+      const hash = window.location.hash || '';
+      if (hash.includes('access_token=') && hash.includes('state=gcp_settings')) {
+        const params = new URLSearchParams(hash.replace(/^#/, ''));
+        const accessToken = params.get('access_token');
+        const expiresInSec = Number(params.get('expires_in') || 3500);
+        if (accessToken) {
+          localStorage.setItem('gcp_access_token', accessToken);
+          localStorage.setItem('gcp_token_expiry', String(Date.now() + Math.max(60, expiresInSec - 60) * 1000));
+          localStorage.setItem('tts_engine', 'google');
+          window.location.replace('/settings');
+          return;
+        }
+      }
+    } catch {}
+
     // 0. [v19.15] localStorage 오염 데이터 빈틈없는 자동 정리
     // 이전 버전에서 잘못 저장된 'gemini-...' 모델명을 TTS 음성으로 사용하던 문제를 완전히 소거합니다.
     ['google_tts_model_ko', 'google_tts_model_id', 'google_tts_model_en'].forEach(key => {
