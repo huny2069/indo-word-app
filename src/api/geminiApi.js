@@ -59,83 +59,61 @@ export const generateWords = async (topic, count, apiKey, modelName = 'gemini-3.
 
   const { specificRules, specificFields } = getLanguageSpecificRulesAndFields(studyLang, nativeLangName, userLang);
 
-  // 단어 생성 프롬프트 빌더 (1만단어 사전의 [AI 정밀 재생성]과 100% 동일한 고품질 1타 강사 기준 적용)
+  // [공통 정밀 기준] AI 정밀 재생성(regenerateWordData)과 100% 동일한 깊이·분량 강제
   const buildBatchPrompt = (batchCount, currentExcludeList) => `
   당신은 ${nativeLangName} 사용자를 대상으로 하는 ${targetLangName} 교육계의 최고 권위 **'1타 스타 강사'**입니다.
-  단순한 단어 나열이 아니라, 1만단어 사전의 [AI 정밀 재생성]과 100% 동일하게 모든 컬럼이 완벽하고 깊이 있는 최상위 학습 데이터를 생성해야 합니다.
+  단순한 사전식 요약이 아니라, **[AI 정밀 재생성]과 100% 동일한 최고 밀도의 학습 데이터**를 생성해야 합니다.
   사용자가 요청한 주제 "${topic}"에 관련된 필수 핵심 ${targetLangName} 단어 ${batchCount}개를 생성해주세요.
-  어느 단어 하나도 요약하거나 축약하지 말고 모든 필드를 100% 충실하고 깊이 있게 작성하세요.
 
-  [ 언어 작성 절대 원칙 - 100% 엄격 준수]
+  [정보량 및 깊이 절대 기준 — 1줄 축약 절대 금지!]
+  * 여러 단어를 생성하더라도 각 단어마다 **단독 정밀 재생성할 때와 똑같은 분량과 깊이**로 작성해야 합니다.
+  * **grammar_rule (핵심 문법)**: 최소 2~3문장 이상! 품사, 어근(인도네시아어 Kata Dasar), 접사 결합·탈락 변형 원리, 파생어 1~2개까지 구체적으로 설명하세요.
+  * **context (상황 및 분위기)**: 최소 2문장 이상! 실제 원어민이 어떤 장소·상대·감정(비즈니스/친구/일상/격식)에서 쓰는지 생생하게 설명하세요.
+  * **caution (주의할 점)**: 최소 1~2문장 이상! 외국인이 자주 하는 발음·철자·뉘앙스 실수나 무례해질 수 있는 주의점을 구체적으로 짚어주세요.
+  * **related (강사팁 및 암기 비법)**: 최소 2문장 이상! 머리에 쏙 박히는 연상 암기법 + 현지 회화 단짝 표현(Collocation) 꿀팁을 함께 제공하세요.
+  * **synonym / antonym**: 단순 단어 나열 금지! 반드시 '단어 (뜻)' 형식으로 ${nativeLangName} 뜻까지 함께 적으세요. (예: "pintar (똑똑한, 영리한)").
+  * **example_formal / example_casual**: 실제 생활에서 바로 써먹을 수 있는 자연스럽고 완성도 높은 1문장씩 작성하고, 각각의 자연스러운 ${nativeLangName} 번역을 반드시 작성하세요.
+  * **word_breakdown**: 격식체와 구어체 예문에 나오는 모든 어절을 공백 기준으로 1단어씩 빠짐없이 쪼개어 각각의 ${nativeLangName} 뜻을 모두 담으세요. (문장 통째로 묶기 절대 금지!)
+  * **이모지 사용 절대 금지**: 어떤 필드에도 이모지를 넣지 마세요.
+
+  [언어 작성 절대 원칙 - 100% 엄격 준수]
   학습자의 모국어(User Native Language): **${nativeLangName}**
   학습 대상 언어(Target Study Language): **${targetLangName}**
   * word, example_formal, example_casual 3가지 필드(타겟 학습 언어)를 제외한
-    모든 필드(meaning, pos, example_formal_kr, example_casual_kr, context, caution, related, grammar_rule, word_breakdown의 모든 meaning)는
+    모든 필드(meaning, pos, example_formal_kr, example_casual_kr, context, caution, related, grammar_rule, etymology, nuance, honorifics, hanja_info, word_breakdown의 모든 meaning)는
     100% 반드시 학습자의 모국어인 **${nativeLangName}**로만 작성해야 합니다!
-  * 만약 학습자 언어가 인도네시아어(userLang: id)라면, 한국어나 영어가 섞이면 안 되며 100% 인도네시아어(Bahasa Indonesia)로만 설명과 뜻을 작성하세요!
-  * 만약 학습자 언어가 영어(userLang: en)라면, 100% 영어(English)로만 설명과 뜻을 작성하세요!
-  * 만약 학습자 언어가 한국어(userLang: ko)라면, 100% 한국어로만 설명과 뜻을 작성하세요!
+  * userLang이 'id'이면 100% Bahasa Indonesia로만, 'en'이면 100% English로만, 'ko'이면 100% 한국어로만 설명과 뜻을 작성하세요!
 
-  [중요 규칙 및 엄격 지침]
-  1. 반드시 유효한 JSON 배열 형식([ { ... }, { ... } ])으로만 응답하며, 마크다운 백틱(\`\`\`)을 일절 포함하지 마세요.
-  2. JSON 표준을 엄격히 준수하고 모든 키와 문자열 값은 반드시 시작과 끝에 큰따옴표(")를 정확하게 닫으세요. 시작 따옴표가 누락되면 안 됩니다!
+  [JSON 형식 규칙]
+  1. 반드시 유효한 JSON 배열([ { ... } ])만 반환하며 마크다운 백틱(\`\`\`)을 넣지 마세요.
+  2. 모든 키와 문자열 값은 큰따옴표(")로 정확히 감싸세요.
   ${specificRules}
 
-  [1타 강사의 컬럼별 필수 작성 기준 - 1만단어 정밀 재생성과 100% 동일한 깊이]
-  - **word**: 주제 "${topic}"의 실전 대화 및 비즈니스에 직결되는 정확한 ${targetLangName} 단어.
-  - **meaning**: ${nativeLangName}의 가장 정확하고 생생한 의미 표기 (반드시 ${nativeLangName}로 작성).
-  - **pos**: 품사 (${nativeLangName}로 명확히 표기).
-  - **root (어근)**: 오직 인도네시아어(studyLang: id)일 때만 필수! 접사(Imbuhan)가 붙은 파생어라면 접사를 제외한 순수 어근(Kata Dasar)을 정확히 기재하고, 단어 자체가 어근인 경우 해당 단어를 그대로 적습니다. 한국어나 영어는 어근이 없으므로 빈 문자열("")로 둡니다.
-  - **grammar_rule (핵심 문법)**:
-    ${targetLangName}의 문법 결합, 접사 변형 파생 메커니즘(인도네시아어의 경우 k/p/t/s 탈락 규칙 등, 한국어의 경우 받침에 따른 조사/어미 활용 등)을 반드시 **${nativeLangName}**로 상세하고 깊이 있게 설명하세요.
-  - **synonym (동의어)** & **antonym (반의어)**:
-    단순 단어만 적지 말고 반드시 '단어 (뜻)'형식으로 ${nativeLangName} 뜻까지 함께 적으세요 (예: "pintar (똑똑한, 영리한)"). 반대되는 단어나 동의어가 마땅치 않은 경우 빈 문자열("")로 두세요.
-  - **context (상황 및 분위기)**:
-    대화 중 어떠한 상황(비즈니스, 일상 대화, 쇼핑, 친구 사이 등)에 어울리며 분위기(정중함, 격식, 친근함 등)는 어떠하고, 실제 원어민이 어떤 맥락에서 쓰는 것이 가장 적절한지 반드시 **${nativeLangName}**로 생생하게 설명하세요.
-  - **caution (주의할 점)**:
-    발음 실수, 구어체 방언과의 혼동, 유사 철자 단어와의 혼동, 잘못 사용할 경우 무례해질 수 있는 뉘앙스 등 실전 학습 주의점을 반드시 **${nativeLangName}**로 꼼꼼히 적으세요.
-  - **related (강사팁 및 암기 비법)**:
-    1타 강사의 머리에 쏙쏙 들어오는 연상 암기 비법, 실전 회화 꿀팁을 반드시 **${nativeLangName}**로 적으세요.
-  - **word_breakdown (단어별 개별 분리 전수 분석 - 절대 문장 전체를 하나로 묶지 마세요!)**:
-    격식체 예문(example_formal)과 구어체 예문(example_casual)에 등장하는 모든 낱단어(어절)를 공백 단위로 1단어씩 완전히 쪼개어 각각의 뜻을 배열에 담으세요.
-     [절대 주의 / 금지사항] 문장 전체나 여러 단어를 통째로 묶어서 하나로 넣지 마세요! 무조건 공백 기준 1단어(1어절) 단위로 분리해야 합니다.
-    [작성 예시]:
-    -  절대 금지: [{"word": "저녁 식사 후에 공원에서 산책합니다.", "meaning": "..."}] (문장 전체 묶음 금지!)
-    - ⭕ 올바른 작성:
-      [
-        {"word": "저녁", "meaning": "${nativeLangName} 뜻"},
-        {"word": "식사", "meaning": "${nativeLangName} 뜻"},
-        {"word": "후에", "meaning": "${nativeLangName} 뜻"},
-        {"word": "공원에서", "meaning": "${nativeLangName} 뜻"},
-        {"word": "산책합니다", "meaning": "${nativeLangName} 뜻"}
-      ]
-     meaning은 반드시 100% **${nativeLangName}**로 작성해야 합니다!
-
-  [각 요소의 JSON 구조]
+  [각 단어의 JSON 구조]
   {
     "word": "${targetLangName} 단어",
-    "meaning": "${nativeLangName} 정확한 의미 (반드시 ${nativeLangName}로 작성)",
-    "pos": "품사 (${nativeLangName}로 표기)",
+    "meaning": "${nativeLangName}의 정확하고 풍부한 핵심 의미 (반드시 ${nativeLangName}로 작성)",
+    "pos": "품사 (${nativeLangName}로 명확히 표기)",
     "topic": "${topic}",
     ${specificFields}
-    "example_formal": "${targetLangName} 격식체 예문",
-    "example_formal_kr": "위 격식체 예문의 ${nativeLangName} 번역 (반드시 ${nativeLangName}로 작성)",
-    "example_casual": "${targetLangName} 비격식체/구어체 예문",
-    "example_casual_kr": "위 구어체 예문의 ${nativeLangName} 번역 (반드시 ${nativeLangName}로 작성)",
-    "antonym": "반대어 ('단어 (뜻)'형식, 뜻은 ${nativeLangName}로 작성, 없을 시 빈 문자열)",
-    "synonym": "유사어 ('단어 (뜻)'형식, 뜻은 ${nativeLangName}로 작성, 없을 시 빈 문자열)",
-    "context": "단어가 쓰이는 구체적인 상황, 분위기, 적절한 활용 맥락 상세 설명 (반드시 ${nativeLangName}로 작성)",
-    "caution": "발음/철자 혼동, 뉘앙스, 사용 시 주의점 상세 설명 (반드시 ${nativeLangName}로 작성)",
-    "related": "1타 강사의 암기 비법 및 실전 활용 팁 (반드시 ${nativeLangName}로 작성)",
-    "grammar_rule": "문법 변형 및 결합 규칙 상세 설명 (반드시 ${nativeLangName}로 작성)",
-    "word_breakdown": [{"word": "예문 속 단어/어절", "meaning": "${nativeLangName} 뜻"}]
+    "example_formal": "${targetLangName} 격식체 실전 예문",
+    "example_formal_kr": "위 격식체 예문의 자연스러운 ${nativeLangName} 번역",
+    "example_casual": "${targetLangName} 비격식체/구어체 실전 예문",
+    "example_casual_kr": "위 구어체 예문의 자연스러운 ${nativeLangName} 번역",
+    "antonym": "반대어 ('단어 (${nativeLangName} 뜻)' 형식, 없을 시 빈 문자열)",
+    "synonym": "유사어 ('단어 (${nativeLangName} 뜻)' 형식, 없을 시 빈 문자열)",
+    "context": "구체적인 사용 상황·대화 분위기·원어민 활용 맥락 상세 설명 (최소 2문장, ${nativeLangName})",
+    "caution": "발음/철자 혼동, 뉘앙스 실수, 사용 시 주의점 상세 설명 (최소 1~2문장, ${nativeLangName})",
+    "related": "연상 암기 비법 + 원어민 필수 단짝 표현(Collocation) 꿀팁 (최소 2문장, ${nativeLangName})",
+    "grammar_rule": "품사·어근·접사 결합·변형 원리 및 파생어 상세 해설 (최소 2~3문장, ${nativeLangName})",
+    "word_breakdown": [{"word": "예문 속 1어절", "meaning": "${nativeLangName} 뜻"}]
   }
 
-  ${currentExcludeList.length >0 ? `제외할 단어 목록(중복 방지): [${currentExcludeList.join(', ')}]` : ''}
+  ${currentExcludeList.length > 0 ? `제외할 단어 목록(중복 방지): [${currentExcludeList.join(', ')}]` : ''}
   `;
 
-  // 토큰 초과 및 응답 압축 방지를 위해 1회 최대 5단어씩 정밀 분할 생성(Micro-Batching)
-  const BATCH_SIZE = 5;
+  // [정밀 품질 보장] AI 정밀 재생성과 동일한 고밀도 출력을 유지하기 위해 1회 최대 2단어씩 정밀 분할 생성
+  const BATCH_SIZE = 2;
   const allEnrichedWords = [];
   const accumulatedUsage = { promptTokenCount: 0, candidatesTokenCount: 0, totalTokenCount: 0 };
   let currentExclude = [...excludeWords];

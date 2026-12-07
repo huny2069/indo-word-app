@@ -4,17 +4,35 @@
  * PATCH_NOTES 배열 최상단에 최신 수정 내역을 추가합니다.
  */
 
-export const CURRENT_VERSION = 'v20.59';
+export const CURRENT_VERSION = 'v20.60';
 export const CURRENT_VERSION_DATE = '2026-12-07';
-export const CURRENT_VERSION_SUMMARY = "단어장 상단 'AI 단어 생성' 바로가기 버튼 및 빈 단어장 Malo AI 생성 유도 카드 추가";
+export const CURRENT_VERSION_SUMMARY = "주제별 AI 단어 생성 정밀도 대폭 강화(AI 정밀 재생성 수준 2단어 정밀 배치 + 최소 문장 깊이 강제) 및 캐시 품질 필터 상향";
 
 export const getVersionSummary = (lang = 'ko') => {
-  if (lang === 'id') return 'Tombol Pintas "Buat Kata AI" di Header Kosakata & Kartu Ajakan Buat Kosakata Pertama';
-  if (lang === 'en') return 'Added "AI Word Gen" Shortcut Button in Wordbook Header & Empty-State AI Creation CTA Card';
+  if (lang === 'id') return 'Peningkatan Kualitas Pembuatan Kata AI (Kedalaman Setara Regenerasi Presisi, Batch 2 Kata)';
+  if (lang === 'en') return 'Upgraded Topic AI Word Generation Depth to Match Precision Regeneration (2-Word Micro-Batches)';
   return CURRENT_VERSION_SUMMARY;
 };
 
 export const PATCH_NOTES = [
+  {
+    version: 'v20.60',
+    date: '2026-12-07',
+    badge: 'UPDATE',
+    title: "주제별 AI 단어 생성 정밀도 대폭 강화(AI 정밀 재생성 수준 2단어 정밀 배치 + 최소 문장 깊이 강제) 및 캐시 품질 필터 상향",
+    title_id: "Peningkatan Kualitas Pembuatan Kata AI (Kedalaman Setara Regenerasi Presisi, Batch 2 Kata)",
+    title_en: "Upgraded Topic AI Word Generation Depth to Match Precision Regeneration (2-Word Micro-Batches)",
+    highlights: [
+      "[AI 단어 생성 정보량 대폭 강화] 기존 5단어 일괄 생성 시 경량 모델이 문법·상황·주의·암기팁을 1줄로 축약하던 현상을 해결하기 위해 1회 2단어 정밀 분할 배치로 전환하고, 각 항목(문법 2~3문장, 상황 2문장, 주의 1~2문장, 암기팁·단짝표현 2문장, 전수 어절 분해)에 AI 정밀 재생성과 동일한 고밀도 작성 기준을 강제했습니다.",
+      "[구버전 저품질 캐시 차단 & defaultPos 스코프 버그 수정] 빈약한 캐시 단어가 유입되지 않도록 품질 기준을 상향하고, 품사 기본값 참조 오류를 함께 수정했습니다."
+    ],
+    highlights_id: [
+      "[Kedalaman Pembuatan Kata AI] Mengubah batch menjadi 2 kata presisi dengan standar penjelasan tata bahasa, konteks, catatan, dan tips hafalan setara Regenerasi Presisi."
+    ],
+    highlights_en: [
+      "[Precision-Grade AI Word Generation] Reduced batch size to 2 words and enforced multi-sentence depth across grammar, context, cautions, memory tips, and full word breakdowns."
+    ]
+  },
   {
     version: 'v20.59',
     date: '2026-12-07',

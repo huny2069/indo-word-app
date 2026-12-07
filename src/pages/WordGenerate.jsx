@@ -290,6 +290,7 @@ const WordGenerate = () => {
         totalTokenCount: 0
       };
       let hasAiCall = false;
+      const defaultPos = userLang === 'id' ? 'Nomina' : userLang === 'en' ? 'Noun' : '명사';
 
       // Supabase 캐시 조회 (1만단어 AI 정밀 재생성과 동일한 고품질 데이터만 엄격 선별)
       setProgressMsg(t('gen_ai_analyzing'));
@@ -297,9 +298,10 @@ const WordGenerate = () => {
         const sharedWords = await fetchSharedWords(topic.trim(), userLang, studyLang);
         const isHighQualityWord = (w) => {
           if (!w || !w.word || !w.meaning || !w.grammar_rule) return false;
-          if (w.grammar_rule.trim().length < 15) return false;
+          if (w.grammar_rule.trim().length < 30) return false;
           if (!w.example_formal || !w.example_casual || !w.context || !w.caution || !w.related) return false;
-          if (!Array.isArray(w.word_breakdown) || w.word_breakdown.length === 0) return false;
+          if ((w.context || '').trim().length < 20 || (w.related || '').trim().length < 15) return false;
+          if (!Array.isArray(w.word_breakdown) || w.word_breakdown.length < 3) return false;
 
           // 비한국어 사용자(인도네시아어/영어)일 때, 문법 설명이나 맥락에 한글이 섞여 있으면 구버전 한국어 캐시이므로 거부
           if (userLang !== 'ko') {
@@ -313,7 +315,6 @@ const WordGenerate = () => {
         );
         const fromCache = uniqueShared.slice(0, count);
         
-        const defaultPos = userLang === 'id' ? 'Nomina' : userLang === 'en' ? 'Noun' : '명사';
         for (const w of fromCache) {
           const { id, created_at, ...cleanWord } = w;
           cleanWord.topic = (cleanWord.topic && cleanWord.topic.trim()) || topic.trim();
